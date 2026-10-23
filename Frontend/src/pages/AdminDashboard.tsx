@@ -3202,49 +3202,78 @@ async function loadGuideLeads() {
             <div className="empty-state">No requests yet.</div>
           ) : null}
 
-          {guideLeads.map((lead) => (
-            <article className="campaign-row affiliate-row" key={lead.id}>
-              <div className="campaign-row__main affiliate-row__main">
-                <div className="campaign-row__id">
-                  <strong>{lead.name || lead.email}</strong>
-                  {!lead.sentAt ? (
-                    // MailService never throws, so a lead is stored even when
-                    // the send fails. This is the only thing that says so.
-                    <StatusBadge tone="danger">Not sent</StatusBadge>
-                  ) : lead.openedAt ? (
-                    <StatusBadge tone="good">Opened</StatusBadge>
-                  ) : (
-                    // Asked and never looked — the gap between the two is the
-                    // number worth knowing about a lead magnet.
-                    <StatusBadge tone="attention">Not opened</StatusBadge>
-                  )}
-                </div>
-                <a className="affiliate-row__email" href={`mailto:${lead.email}`}>{lead.email}</a>
-                <div className="affiliate-row__facts">
-                  <span><em>Asked</em> {new Date(lead.createdAt).toLocaleDateString()}</span>
-                  <span><em>Key</em> {lead.accessKey}</span>
-                  {lead.source ? <span><em>From</em> {lead.source}</span> : null}
-                  {lead.campaignCode ? <span><em>Via</em> {lead.campaignCode}</span> : null}
-                  {lead.followUpCount ? <span><em>Follow-ups</em> {lead.followUpCount} of 2</span> : null}
-                  {lead.applicationStatus ? (
-                    <span>
-                      <em>Applied</em> {lead.appliedAt ? new Date(lead.appliedAt).toLocaleDateString() : ''} ·{' '}
-                      <StatusBadge tone={toneForStatus(lead.applicationStatus)}>{lead.applicationStatus}</StatusBadge>
-                    </span>
-                  ) : null}
-                </div>
-              </div>
-
-              <div className="campaign-row__actions">
-                <button className="compact-button" onClick={() => void resendGuideKey(lead)}>
-                  {lead.sentAt ? 'Resend key' : 'Send key'}
-                </button>
-                <button className="compact-button applicant-action--danger" onClick={() => void deleteGuideLead(lead)}>
-                  Delete
-                </button>
-              </div>
-            </article>
-          ))}
+          {guideLeads.length > 0 ? (
+            <div className="units-table-wrap">
+              <table className="units-table">
+                <thead>
+                  <tr>
+                    <th>Email</th>
+                    <th>Status</th>
+                    <th>Asked</th>
+                    <th>Key</th>
+                    <th>From</th>
+                    <th>Follow-ups</th>
+                    <th>Applied</th>
+                    <th aria-label="Actions" />
+                  </tr>
+                </thead>
+                <tbody>
+                  {guideLeads.map((lead) => (
+                    <tr key={lead.id}>
+                      <td>
+                        <a href={`mailto:${lead.email}`}>{lead.email}</a>
+                        {lead.name && lead.name !== lead.email ? (
+                          <div className="units-table__muted">{lead.name}</div>
+                        ) : null}
+                      </td>
+                      <td>
+                        {!lead.sentAt ? (
+                          // MailService never throws, so a lead is stored even when
+                          // the send fails. This is the only thing that says so.
+                          <StatusBadge tone="danger">Not sent</StatusBadge>
+                        ) : lead.openedAt ? (
+                          <StatusBadge tone="good">Opened</StatusBadge>
+                        ) : (
+                          // Asked and never looked — the gap between the two is the
+                          // number worth knowing about a lead magnet.
+                          <StatusBadge tone="attention">Not opened</StatusBadge>
+                        )}
+                      </td>
+                      <td>{new Date(lead.createdAt).toLocaleDateString()}</td>
+                      <td><code>{lead.accessKey}</code></td>
+                      <td>
+                        {lead.source ?? <span className="units-table__muted">—</span>}
+                        {lead.campaignCode ? <div className="units-table__muted">via {lead.campaignCode}</div> : null}
+                      </td>
+                      <td>{lead.followUpCount ? `${lead.followUpCount} of 2` : <span className="units-table__muted">—</span>}</td>
+                      <td>
+                        {lead.applicationStatus ? (
+                          <>
+                            <StatusBadge tone={toneForStatus(lead.applicationStatus)}>{lead.applicationStatus}</StatusBadge>
+                            {lead.appliedAt ? (
+                              <div className="units-table__muted">{new Date(lead.appliedAt).toLocaleDateString()}</div>
+                            ) : null}
+                          </>
+                        ) : (
+                          <span className="units-table__muted">—</span>
+                        )}
+                      </td>
+                      <td>
+                        <div className="units-table__actions">
+                          <button className="compact-button" onClick={() => void resendGuideKey(lead)}>
+                            {lead.sentAt ? 'Resend key' : 'Send key'}
+                          </button>
+                          <button className="compact-button applicant-action--danger" onClick={() => void deleteGuideLead(lead)}>
+                            Delete
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : null}
         </section>
         ) : null}
 
