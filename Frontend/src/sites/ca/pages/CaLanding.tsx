@@ -64,6 +64,7 @@ export function CaLanding() {
             openAccount: leaveFor(mainSiteUrl('/account')),
             openLogin: leaveFor(mainSiteUrl('/login')),
             openAffiliate: leaveFor(mainSiteUrl('/affiliate')),
+            affiliateHref: mainSiteUrl('/affiliate'),
           }}
         >
           <div

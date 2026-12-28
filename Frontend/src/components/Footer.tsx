@@ -1,4 +1,4 @@
-import { useAccountNav, useApplyNav } from "@/lib/applyNav";
+import { inAppClick, useAccountNav, useApplyNav } from "@/lib/applyNav";
 import { Mail, ArrowUpRight } from "lucide-react";
 import logo from "@/assets/logo.svg";
 
@@ -28,7 +28,7 @@ type FooterProps = {
 
 const Footer = ({ showEvents = true, comeBuild = false }: FooterProps = {}) => {
   const openApply = useApplyNav();
-  const { openAffiliate } = useAccountNav();
+  const { openAffiliate, affiliateHref = "/affiliate" } = useAccountNav();
 
   return (
     <>
@@ -142,16 +142,16 @@ const Footer = ({ showEvents = true, comeBuild = false }: FooterProps = {}) => {
                   {link.label}
                 </a>
               ))}
-              {/* A button, not an anchor: the affiliate page is another route,
-                  and an href would reload the bundle to reach it. */}
-              <button
-                type="button"
-                onClick={openAffiliate}
+              {/* A real link for crawlers and new tabs; a plain click stays
+                  in-app rather than reloading the bundle. */}
+              <a
+                href={affiliateHref}
+                onClick={inAppClick(openAffiliate)}
                 className="block text-sm hover:opacity-70 transition-opacity text-left"
-                style={{ color: textWhite, background: "none", border: "none", padding: 0, cursor: "pointer" }}
+                style={{ color: textWhite }}
               >
                 Affiliate programme
-              </button>
+              </a>
             </div>
           </div>
 

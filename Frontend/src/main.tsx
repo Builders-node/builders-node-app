@@ -7,6 +7,7 @@ import { isCaSite } from './sites/ca/site';
 import { queryClient } from './lib/queryClient';
 import { captureReferralFromUrl } from './lib/referral';
 import { captureCampaignFromUrl } from './lib/campaign';
+import { removePrerender } from './lib/prerender';
 import './tailwind.css';
 import './styles.css';
 
@@ -50,6 +51,8 @@ window.addEventListener('vite:preloadError', (event) => {
  */
 const CaSite = lazy(() => import('./sites/ca/CaSite').then((m) => ({ default: m.CaSite })));
 const site = isCaSite() ? 'ca' : 'main';
+// The prerendered markup is the main landing's; the CA site draws its own.
+if (site === 'ca') removePrerender();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

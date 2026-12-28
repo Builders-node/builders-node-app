@@ -1,4 +1,4 @@
-import { createContext, useContext, type ReactNode } from 'react';
+import { createContext, useContext, type MouseEvent, type ReactNode } from 'react';
 
 // Lets landing components trigger navigation to the dedicated Apply page
 // without threading props through every section.
@@ -23,6 +23,8 @@ type AccountNav = {
    * bundle to reach a page React already has.
    */
   openAffiliate: () => void;
+  /** Where the affiliate link points, for crawlers and new-tab clicks. */
+  affiliateHref?: string;
 };
 
 const AccountNavContext = createContext<AccountNav>({
@@ -38,4 +40,19 @@ export function AccountNavProvider({ value, children }: { value: AccountNav; chi
 
 export function useAccountNav() {
   return useContext(AccountNavContext);
+}
+
+/**
+ * onClick for an `<a href>` that the app handles itself.
+ *
+ * The href is for search engines and for "open in new tab"; a plain left click
+ * stays in-app, as the button it replaced did, rather than reloading the
+ * bundle. Modified clicks (cmd/ctrl/shift/middle) are left to the browser.
+ */
+export function inAppClick(go: () => void) {
+  return (event: MouseEvent<HTMLAnchorElement>) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    go();
+  };
 }

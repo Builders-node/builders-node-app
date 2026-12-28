@@ -3,20 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="preconnect" href="https://www.googletagmanager.com" />
 
-    <!-- Primary meta. Canonical host: https://buildersnode.com -->
-    <title>Builders Node — Startup Society in Próspera</title>
+    <!--
+      Search + share metadata. Everything between the seo markers is rewritten
+      per page at build time by scripts/prerender.mjs (from src/seo/site.ts),
+      and on client-side navigation by App.tsx. What's here is the homepage's,
+      for the dev server. Canonical host: https://buildersnode.com
+    -->
+    <!--seo:start-->
+    <title>Coliving for Founders in Próspera, Roatán — Builders Node</title>
     <meta
       name="description"
-      content="Builders Node is a startup society in Próspera for builders, founders, and content creators — $1,950/mo including accommodation, gym, food, and 24/7 coworking. First batch starts September 1, 2026."
+      content="Coliving community for founders, builders and creators in Próspera on Roatán, Honduras. Private apartment, coworking, pool and gym for $999/month. Stays of 1+ month."
     />
-    <meta
-      name="keywords"
-      content="Builders Node, startup society, Próspera, network state, coliving, founders, builders, content creators, E-Residency, Roatán, Honduras"
-    />
-    <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#EA5404" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <link rel="canonical" href="https://buildersnode.com/" />
+    <!--seo:end-->
+    <meta name="theme-color" content="#EA5404" />
 
     <!--
       The landing hero's poster is the largest thing in the first paint, but
@@ -49,32 +53,6 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Builders Node" />
     <meta name="mobile-web-app-capable" content="yes" />
-
-    <!-- Open Graph (Facebook, LinkedIn, etc.) -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Builders Node" />
-    <meta property="og:title" content="Builders Node — Startup Society in Próspera" />
-    <meta
-      property="og:description"
-      content="A startup society for builders, founders, and content creators in Próspera. $1,950/mo — accommodation, gym, food, and 24/7 coworking. First batch: September 1, 2026."
-    />
-    <meta property="og:url" content="https://buildersnode.com/" />
-    <meta property="og:image" content="https://buildersnode.com/og-cover.jpg" />
-    <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Members working together in the Builders Node coworking lounge in Próspera" />
-    <meta property="og:locale" content="en_US" />
-
-    <!-- Twitter / X -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Builders Node — Startup Society in Próspera" />
-    <meta
-      name="twitter:description"
-      content="A startup society for builders, founders, and content creators in Próspera. $1,950/mo — accommodation, gym, food, and 24/7 coworking."
-    />
-    <meta name="twitter:image" content="https://buildersnode.com/og-cover.jpg" />
-    <meta name="twitter:image:alt" content="Members working together in the Builders Node coworking lounge in Próspera" />
 
     <!--
       Analytics. All three load here in <head> so they cover every page — this
@@ -143,26 +121,6 @@
          <img> there fails HTML parsing outright (the build rejects it). -->
     <!-- End Meta Pixel Code -->
 
-    <!-- Structured data -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Organization",
-            "name": "Builders Node",
-            "url": "https://buildersnode.com/",
-            "logo": "https://buildersnode.com/terminus-logo.svg",
-            "description": "A startup society in Próspera for builders, founders, and content creators."
-          },
-          {
-            "@type": "WebSite",
-            "name": "Builders Node",
-            "url": "https://buildersnode.com/"
-          }
-        ]
-      }
-    </script>
   </head>
   <body>
     <!-- Meta Pixel no-JS fallback. The pixel's script half is in <head>; this

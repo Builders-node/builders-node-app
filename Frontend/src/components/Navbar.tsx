@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
-import { useApplyNav, useAccountNav } from "@/lib/applyNav";
+import { inAppClick, useApplyNav, useAccountNav } from "@/lib/applyNav";
 import logo from "@/assets/logo.svg";
 
 const useScrollProgress = () => {
@@ -32,7 +32,7 @@ const navItems: NavItem[] = [
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const openApply = useApplyNav();
-  const { currentUserId, openAccount, openLogin, openAffiliate } = useAccountNav();
+  const { currentUserId, openAccount, openLogin, openAffiliate, affiliateHref = "/affiliate" } = useAccountNav();
   const [scrolled, setScrolled] = useState(false);
   const progress = useScrollProgress();
   const textColor = scrolled ? "hsl(0 0% 10%)" : "hsl(0 0% 100%)";
@@ -88,16 +88,16 @@ const Navbar = () => {
         <div className="hidden md:flex items-center gap-8">
           {navItems.map((item) =>
             item.page ? (
-              <button
+              <a
                 key={item.label}
-                type="button"
-                onClick={openAffiliate}
+                href={affiliateHref}
+                onClick={inAppClick(openAffiliate)}
                 className="text-sm hover:opacity-70 transition-opacity tracking-wide"
-                style={{ color: textColor, background: "none", border: "none", padding: 0, cursor: "pointer" }}
+                style={{ color: textColor }}
               >
                 <span className="text-[10px] mr-1" style={{ color: mutedColor }}>{item.num}</span>
                 <span className="font-medium">{item.label}</span>
-              </button>
+              </a>
             ) : (
               <a
                 key={item.label}
@@ -111,9 +111,10 @@ const Navbar = () => {
             ),
           )}
           <div className="ml-2 flex items-center gap-2">
-            <button
-              onClick={openApply}
-              className="px-5 py-2 text-sm font-semibold tracking-wide rounded-full transition-all duration-300 hover:scale-105"
+            <a
+              href="/apply"
+              onClick={inAppClick(openApply)}
+              className="inline-block px-5 py-2 text-sm font-semibold tracking-wide rounded-full transition-all duration-300 hover:scale-105"
               style={{
                 backgroundColor: "#EA5404",
                 color: "hsl(0 0% 100%)",
@@ -121,7 +122,7 @@ const Navbar = () => {
               }}
             >
               Apply
-            </button>
+            </a>
             <button
               onClick={currentUserId ? openAccount : openLogin}
               className="px-5 py-2 text-sm font-medium tracking-wide rounded-full transition-all duration-300 hover:scale-105 border"
@@ -176,16 +177,16 @@ const Navbar = () => {
             <div className="flex flex-col gap-8 mt-8">
               {navItems.map((item) =>
                 item.page ? (
-                  <button
+                  <a
                     key={item.label}
-                    type="button"
+                    href={affiliateHref}
                     className="block text-2xl tracking-wide font-light text-left"
-                    style={{ color: "hsl(0 0% 10%)", background: "none", border: "none", padding: 0 }}
-                    onClick={() => { openAffiliate(); setMobileOpen(false); }}
+                    style={{ color: "hsl(0 0% 10%)" }}
+                    onClick={inAppClick(() => { openAffiliate(); setMobileOpen(false); })}
                   >
                     <span className="text-xs mr-3" style={{ color: "hsl(0 0% 45%)" }}>{item.num}</span>
                     {item.label}
-                  </button>
+                  </a>
                 ) : (
                   <a
                     key={item.label}
@@ -201,13 +202,14 @@ const Navbar = () => {
               )}
             </div>
             <div className="mt-auto flex flex-col gap-3">
-              <button
-                onClick={() => { openApply(); setMobileOpen(false); }}
-                className="w-full px-5 py-4 text-sm font-semibold tracking-wide rounded-full"
+              <a
+                href="/apply"
+                onClick={inAppClick(() => { openApply(); setMobileOpen(false); })}
+                className="block w-full px-5 py-4 text-sm font-semibold tracking-wide rounded-full text-center"
                 style={{ backgroundColor: "#EA5404", color: "hsl(0 0% 100%)" }}
               >
                 Apply
-              </button>
+              </a>
               <button
                 onClick={() => { (currentUserId ? openAccount : openLogin)(); setMobileOpen(false); }}
                 className="w-full px-5 py-4 text-sm font-medium tracking-wide rounded-full border"

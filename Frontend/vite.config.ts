@@ -3,9 +3,12 @@ import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import path from 'path';
 
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [
     react(),
+    // Not in the prerender's server build (see scripts/prerender.mjs): it has
+    // no service worker to make, and would overwrite the client's.
+    !isSsrBuild &&
     VitePWA({
       // Auto-update the SW: new content installs in the background and swaps in
       // on next visit — no update prompt needed for a first PWA rollout.
@@ -21,11 +24,13 @@ export default defineConfig({
         // read, and download them into every visitor's browser besides.
         globIgnores: ['g/**'],
         // App shell fallback so the app opens offline / on flaky mobile.
-        navigateFallback: '/index.html',
+        // The plain shell, not index.html: index.html is the prerendered
+        // landing, and its markup would flash on every other page.
+        navigateFallback: '/app.html',
         // Static pages served from /public that must NOT hit the SPA shell.
         // The guides too: no longer precached, so without this a returning
         // visitor's service worker would answer them with the app shell.
-        navigateFallbackDenylist: [/^\/(privacy|terms)\.html$/, /^\/(robots\.txt|sitemap\.xml|site\.webmanifest)$/, /^\/g\//],
+        navigateFallbackDenylist: [/^\/(privacy|terms)\.html$/, /^\/(robots\.txt|sitemap\.xml|llms\.txt|site\.webmanifest)$/, /^\/g\//],
         // Runtime image cache so photos load fast on repeat visits.
         runtimeCaching: [
           {
@@ -72,4 +77,4 @@ export default defineConfig({
     // rejects unknown Host headers unless they're listed here.
     allowedHosts: ['.localhost'],
   },
-});
+}));
