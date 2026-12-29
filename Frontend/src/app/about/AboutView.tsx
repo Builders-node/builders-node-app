@@ -6,6 +6,7 @@ import { colors } from '../blog/_components/format';
 import { COMPANY_PAGES } from '@/seo/pages';
 import { AUDIENCE_LINKS, GLOSSARY_LINKS, GUIDE_LINKS } from '@/seo/links';
 import { contentPageData } from '@/seo/site';
+import { DARK_PANEL, H2, Marker, PILL, PhotoHero, StatsStrip } from '../_components/landingKit';
 import poolParty from '@/assets/gallery-1.jpg';
 import dinner from '@/assets/life/community-dinner.webp';
 import diving from '@/assets/life/diving.webp';
@@ -17,14 +18,6 @@ import diving from '@/assets/life/diving.webp';
  */
 
 const page = COMPANY_PAGES.about;
-const dark = 'hsl(24 14% 9%)';
-
-const STATS = [
-  { value: '$999', label: 'a month, private apartment included' },
-  { value: '1 month', label: 'minimum stay' },
-  { value: '260 Mbps', label: 'internet in the coworking' },
-  { value: '40 min', label: 'to register a company in Próspera' },
-];
 
 const PRINCIPLES = [
   {
@@ -55,17 +48,9 @@ const PEOPLE: { href: string; label: string; img: string }[] = [
   { href: '/coliving/digital-nomads', label: 'Digital nomads', img: '/coliving/nomads.jpg' },
 ];
 
-const eyebrow = 'text-xs tracking-[0.25em] uppercase font-semibold';
-const h2 = 'text-4xl md:text-6xl font-light tracking-tight leading-[1.05]';
-const pill = 'inline-flex items-center justify-center rounded-full px-8 py-4 text-xs tracking-[0.25em] uppercase font-semibold transition-all duration-300 hover:scale-105';
-
-function Marker({ n, label, light = false }: { n: string; label: string; light?: boolean }) {
-  return (
-    <p className={eyebrow} style={{ color: light ? 'hsl(0 0% 100% / 0.6)' : colors.muted }}>
-      <span style={{ color: colors.accent }}>/{n}</span>&nbsp;&nbsp;{label}
-    </p>
-  );
-}
+const h2 = H2;
+const pill = PILL;
+const dark = DARK_PANEL;
 
 export function AboutView() {
   return (
@@ -79,64 +64,15 @@ export function AboutView() {
         })}
       />
       <main>
-        {/* Hero: full-width photo with the heading over it. */}
-        <header className="px-4 md:px-6 pt-4">
-          <div className="relative overflow-hidden rounded-3xl min-h-[78vh] md:min-h-[82vh] flex items-center justify-center">
-            <img
-              src={poolParty}
-              width={1200}
-              height={800}
-              alt="Residents talking in the pool at Duna Tower"
-              className="absolute inset-0 w-full h-full object-cover"
-              fetchPriority="high"
-            />
-            <span
-              aria-hidden="true"
-              className="absolute inset-0"
-              style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.5) 50%, rgba(0,0,0,0.4) 100%)' }}
-            />
-            <div className="relative px-8 md:px-12 py-16 max-w-4xl text-white text-center flex flex-col items-center">
-              <p className="text-xs tracking-[0.25em] uppercase font-semibold" style={{ color: 'hsl(0 0% 100% / 0.75)' }}>
-                About us
-              </p>
-              <h1 className="mt-6 text-5xl sm:text-6xl md:text-7xl font-light tracking-tight leading-[1.02]">{page.h1}</h1>
-              <p className="mt-6 text-lg md:text-xl font-light leading-relaxed max-w-2xl mx-auto" style={{ color: 'hsl(0 0% 100% / 0.85)' }}>
-                {page.intro}
-              </p>
-              <div className="mt-10 flex flex-wrap justify-center gap-4">
-                <Link
-                  href="/apply"
-                  className={`${pill} text-white`}
-                  style={{ backgroundColor: colors.accent, boxShadow: '0 10px 28px rgba(234, 84, 4, 0.5)' }}
-                >
-                  Apply
-                </Link>
-                <Link href="/pricing" className={`${pill} border text-white hover:bg-white hover:text-black`} style={{ borderColor: 'hsl(0 0% 100% / 0.5)' }}>
-                  See pricing
-                </Link>
-              </div>
-            </div>
-          </div>
-        </header>
-
-        {/* Numbers. */}
-        <section aria-label="Builders Node in numbers" className="px-8 md:px-12 pt-12 md:pt-16">
-          <dl className="grid grid-cols-2 lg:grid-cols-4 border-t" style={{ borderColor: colors.border }}>
-            {STATS.map((s, i) => (
-              <div
-                key={s.value}
-                className={`py-8 pr-6 ${i % 2 === 1 ? 'pl-6 border-l' : ''} ${i >= 2 ? 'border-t lg:border-t-0' : ''} ${i === 2 ? 'lg:pl-6 lg:border-l' : ''}`}
-                style={{ borderColor: colors.border }}
-              >
-                <dt className="sr-only">{s.label}</dt>
-                <dd className="m-0">
-                  <span className="block text-3xl md:text-5xl font-light tracking-tight whitespace-nowrap">{s.value}</span>
-                  <span className="mt-3 block text-sm font-light leading-snug" style={{ color: colors.muted }}>{s.label}</span>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </section>
+        <PhotoHero
+          image={poolParty}
+          alt="Residents talking in the pool at Duna Tower"
+          eyebrow="About us"
+          title={page.h1}
+          intro={page.intro}
+          secondary={{ label: 'See pricing', href: '/pricing' }}
+        />
+        <StatsStrip />
 
         {/* Manifesto. */}
         <section className="px-8 md:px-12 py-24 md:py-32 grid gap-12 lg:grid-cols-12" aria-labelledby="why">

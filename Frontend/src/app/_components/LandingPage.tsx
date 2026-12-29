@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SiteChrome } from './SiteChrome';
+import { ColivingLanding } from './ColivingLanding';
 import { JsonLd } from './JsonLd';
 import { colors } from '../blog/_components/format';
 import { KIND_META, landingPath, type Landing } from '@/seo/landings';
@@ -13,7 +14,7 @@ export function landingMetadata(page: Landing): Metadata {
   return contentPageMetadata({ path: landingPath(page), title: page.title, description: page.description, image: page.cover });
 }
 
-function crumbsFor(page: Landing) {
+export function crumbsFor(page: Landing) {
   const meta = KIND_META[page.kind];
   return [
     { name: meta.hubLabel, path: meta.hub },
@@ -22,7 +23,7 @@ function crumbsFor(page: Landing) {
 }
 
 /** Related links: the page's own picks, then the rest of its group, then guides. */
-function relatedFor(page: Landing): SiteLink[] {
+export function relatedFor(page: Landing): SiteLink[] {
   const self = landingPath(page);
   const seen = new Set([self]);
   const out: SiteLink[] = [];
@@ -77,9 +78,10 @@ export function LinkGrid({ title, links }: { title: string; links: SiteLink[] })
 }
 
 export function LandingPage({ page }: { page: Landing }) {
+  if (page.kind === 'audience' || page.kind === 'country') return <ColivingLanding page={page} />;
   const crumbs = crumbsFor(page);
   const related = relatedFor(page);
-  const hub = HUBS[page.kind === 'country' || page.kind === 'audience' ? 'coliving' : page.kind];
+  const hub = HUBS[page.kind];
 
   return (
     <SiteChrome>
