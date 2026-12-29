@@ -88,7 +88,8 @@ export function ColivingLanding({ page }: { page: Landing }) {
   const lead = first?.p?.[0];
   const note = first?.p?.slice(1).join(' ') || undefined;
   const sections = lead ? (first.list ? [{ h: first.h, list: first.list }, ...all.slice(1)] : all.slice(1)) : all;
-  const photos = photosFor(page.slug, sections.length);
+  // A photo under every other section, so longer pages don't repeat the pool.
+  const photos = photosFor(page.slug, Math.ceil(sections.length / 2));
 
   return (
     <SiteChrome>
@@ -116,7 +117,7 @@ export function ColivingLanding({ page }: { page: Landing }) {
         {lead ? <Statement label={first.h} text={lead} note={note} /> : null}
 
         {sections.map((s, i) => (
-          <SectionRow key={s.h} section={s} photo={photos[i]} />
+          <SectionRow key={s.h} section={s} photo={i % 2 === 0 ? photos[i / 2] : undefined} />
         ))}
 
         {/* What every stay includes: the homepage's own pricing card. */}

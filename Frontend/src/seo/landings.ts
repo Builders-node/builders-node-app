@@ -5,6 +5,10 @@
  * travel facts match the Roatán travel guide on the blog.
  */
 import type { FAQ } from '@/components/FAQSection';
+import { AUDIENCE_EXTRA } from './extra/audiences';
+import { COUNTRY_EXTRA } from './extra/countries';
+import { COMPARE_EXTRA } from './extra/compare';
+import { GLOSSARY_EXTRA } from './extra/glossary';
 import { AUDIENCE_LINKS, COMPARE_LINKS, COUNTRY_LINKS, GLOSSARY_LINKS, GUIDE_LINKS, type SiteLink } from './links';
 
 export type LandingKind = 'audience' | 'country' | 'compare' | 'glossary';
@@ -889,7 +893,31 @@ const glossary: Landing[] = [
   },
 ];
 
-export const LANDINGS: Landing[] = [...audiences, ...countries, ...comparisons, ...glossary];
+const EXTRA: Record<LandingKind, Record<string, { sections: Section[]; faq: FAQ[]; rows?: NonNullable<Landing['table']> }>> = {
+  audience: AUDIENCE_EXTRA,
+  country: COUNTRY_EXTRA,
+  compare: COMPARE_EXTRA,
+  glossary: GLOSSARY_EXTRA,
+};
+
+/** Sections that close a page and stay last when the longer copy is added. */
+const CLOSING = new Set(['What is included', 'Living at Builders Node']);
+
+/** Each page's own copy, with the longer copy from ./extra added before its closing section. */
+function withExtra(page: Landing): Landing {
+  const extra = EXTRA[page.kind][page.slug];
+  if (!extra) return page;
+  const closing = page.sections.filter((s) => CLOSING.has(s.h));
+  const body = page.sections.filter((s) => !CLOSING.has(s.h));
+  return {
+    ...page,
+    sections: [...body, ...extra.sections, ...closing],
+    faq: [...page.faq, ...extra.faq],
+    table: page.table && extra.rows ? [...page.table, ...extra.rows] : page.table,
+  };
+}
+
+export const LANDINGS: Landing[] = [...audiences, ...countries, ...comparisons, ...glossary].map(withExtra);
 
 export const landingsOf = (kind: LandingKind) => LANDINGS.filter((l) => l.kind === kind);
 
