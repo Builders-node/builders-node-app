@@ -81,7 +81,7 @@ export function AboutView() {
       <main>
         {/* Hero: full-width photo with the heading over it. */}
         <header className="px-4 md:px-6 pt-4">
-          <div className="relative overflow-hidden rounded-3xl min-h-[78vh] md:min-h-[82vh] flex items-end">
+          <div className="relative overflow-hidden rounded-3xl min-h-[78vh] md:min-h-[82vh] flex items-center justify-center">
             <img
               src={poolParty}
               width={1200}
@@ -93,17 +93,17 @@ export function AboutView() {
             <span
               aria-hidden="true"
               className="absolute inset-0"
-              style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.45) 50%, rgba(0,0,0,0.2) 100%)' }}
+              style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.5) 50%, rgba(0,0,0,0.4) 100%)' }}
             />
-            <div className="relative px-8 md:px-12 pb-12 md:pb-16 max-w-4xl text-white">
+            <div className="relative px-8 md:px-12 py-16 max-w-4xl text-white text-center flex flex-col items-center">
               <p className="text-xs tracking-[0.25em] uppercase font-semibold" style={{ color: 'hsl(0 0% 100% / 0.75)' }}>
                 About us
               </p>
               <h1 className="mt-6 text-5xl sm:text-6xl md:text-7xl font-light tracking-tight leading-[1.02]">{page.h1}</h1>
-              <p className="mt-6 text-lg md:text-xl font-light leading-relaxed max-w-2xl" style={{ color: 'hsl(0 0% 100% / 0.85)' }}>
+              <p className="mt-6 text-lg md:text-xl font-light leading-relaxed max-w-2xl mx-auto" style={{ color: 'hsl(0 0% 100% / 0.85)' }}>
                 {page.intro}
               </p>
-              <div className="mt-10 flex flex-wrap gap-4">
+              <div className="mt-10 flex flex-wrap justify-center gap-4">
                 <Link
                   href="/apply"
                   className={`${pill} text-white`}
