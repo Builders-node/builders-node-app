@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { ArrowRight, CheckCircle2, Minus, Plus, Share2, UserPlus, Wallet } from 'lucide-react';
+import { CheckCircle2, Minus, Plus, Share2, UserPlus, Wallet } from 'lucide-react';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { Toaster } from '@/components/ui/toaster';
 import Footer from '@/components/Footer';
@@ -201,20 +201,18 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
                     <button
                       type="button"
                       onClick={getMyLink}
-                      className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-xs tracking-[0.25em] uppercase font-semibold transition-transform hover:scale-105"
-                      style={{ backgroundColor: accent, color: '#fff', boxShadow: '0 10px 28px rgba(234, 84, 4, 0.45)' }}
+                      className="inline-flex items-center justify-center rounded-full px-8 py-4 text-xs tracking-[0.25em] uppercase font-semibold transition-all duration-300 hover:scale-105 cursor-pointer"
+                      style={{ backgroundColor: accent, color: '#fff', border: 'none', boxShadow: '0 10px 28px rgba(234, 84, 4, 0.45)' }}
                     >
-                      <UserPlus size={14} aria-hidden="true" />
                       {currentUserId ? 'Open my affiliate page' : 'Sign up & get my link'}
                     </button>
                     <button
                       type="button"
                       onClick={scrollToTerms}
-                      className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-xs tracking-[0.25em] uppercase font-semibold border transition-colors hover:bg-black/5"
-                      style={{ borderColor: 'hsl(0 0% 10% / 0.25)', color: textDark }}
+                      className="inline-flex items-center justify-center rounded-full px-8 py-4 text-xs tracking-[0.25em] uppercase font-semibold transition-all duration-300 hover:scale-105 cursor-pointer bg-transparent hover:bg-white"
+                      style={{ border: '1px solid hsl(0 0% 10% / 0.25)', color: textDark }}
                     >
                       How it works
-                      <ArrowRight size={14} aria-hidden="true" />
                     </button>
                   </div>
                   <p className="mt-4 text-sm" style={{ color: textMuted }}>
@@ -411,10 +409,9 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
                 <button
                   type="button"
                   onClick={getMyLink}
-                  className="mt-9 inline-flex items-center gap-2 rounded-full px-8 py-4 text-xs tracking-[0.25em] uppercase font-semibold transition-transform hover:scale-105"
-                  style={{ backgroundColor: accent, color: '#fff', boxShadow: '0 10px 28px rgba(234, 84, 4, 0.45)' }}
+                  className="mt-9 inline-flex items-center justify-center rounded-full px-8 py-4 text-xs tracking-[0.25em] uppercase font-semibold transition-all duration-300 hover:scale-105 cursor-pointer"
+                  style={{ backgroundColor: accent, color: '#fff', border: 'none', boxShadow: '0 10px 28px rgba(234, 84, 4, 0.45)' }}
                 >
-                  <UserPlus size={14} aria-hidden="true" />
                   {currentUserId ? 'Open my affiliate page' : 'Sign up & get my link'}
                 </button>
                 <p className="mt-6 text-sm" style={{ color: textMuted }}>
