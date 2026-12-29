@@ -104,6 +104,11 @@ export function Security({ currentUserId, setCurrentUserId, setActivePage }: Sec
         {message ? <p className="form-success">{message}</p> : null}
         {error ? <p className="form-error">{error}</p> : null}
         <button className="primary-button" onClick={() => void changePassword()}>Change password</button>
+      </section>
+
+      {/* Its own block: signing out has nothing to do with changing the password. */}
+      <section className="panel form-panel">
+        <h2 className="panel-title">Session</h2>
         <button
           className="ghost-button"
           onClick={() => {

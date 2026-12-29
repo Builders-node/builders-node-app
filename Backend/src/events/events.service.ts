@@ -1,4 +1,5 @@
 import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import { RESIDENCE_TIME_ZONE } from '../common/residence-time';
 import { PrismaService } from '../database/prisma.service';
 import { NotificationsService } from '../notifications/notifications.service';
 
@@ -272,6 +273,8 @@ export class EventsService {
         weekday: 'short',
         month: 'short',
         day: 'numeric',
+        // The server runs in UTC; an 8 PM event in Roatán is already tomorrow there.
+        timeZone: RESIDENCE_TIME_ZONE,
       });
       await this.notifications.broadcast({
         type: 'info',

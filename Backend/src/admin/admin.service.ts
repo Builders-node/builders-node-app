@@ -1,4 +1,5 @@
 import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import { residencePeriodStart } from '../common/residence-time';
 import * as bcrypt from 'bcryptjs';
 import { randomUUID } from 'crypto';
 import { buildCredentialInvitation } from '../auth/invitation';
@@ -154,9 +155,10 @@ export class AdminService {
 
   async overview() {
     const now = new Date();
-    const weekStart = this.startOfWeek(now);
-    const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
-    const yearStart = new Date(now.getFullYear(), 0, 1);
+    // Periods start at midnight in Roatán, not in UTC (the server's clock).
+    const weekStart = residencePeriodStart(now, 'week');
+    const monthStart = residencePeriodStart(now, 'month');
+    const yearStart = residencePeriodStart(now, 'year');
 
     const [applications, users, paidPayments, pendingResidency, openTickets, overduePayments, openMaintenance] = await Promise.all([
       // Never the setup token: whoever holds it can set the applicant's
@@ -2756,13 +2758,6 @@ export class AdminService {
     finishDate.setFullYear(finishDate.getFullYear() + 1);
 
     return { startingDate, dueDate, finishDate };
-  }
-
-  private startOfWeek(date: Date) {
-    const start = new Date(date);
-    start.setHours(0, 0, 0, 0);
-    start.setDate(start.getDate() - start.getDay());
-    return start;
   }
 
   private buildIncomeSummary(

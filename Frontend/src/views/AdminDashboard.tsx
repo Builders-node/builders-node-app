@@ -16,6 +16,7 @@ import { Units } from './Units';
 import { apiRequest } from '../lib/api';
 import { useEscapeToClose } from '../lib/useModalA11y';
 import { formatCalendarDay } from '../lib/calendar-day';
+import { csvCell, residenceDay, residenceToday } from '../lib/residence-time';
 
 type AdminOverview = {
   metrics: {
@@ -192,6 +193,41 @@ type AdminNotificationLog = {
   readAt?: string | null;
   createdAt: string;
 };
+
+/**
+ * One announcement to every member is stored as one row per member. Shown
+ * as-is, a single broadcast to 40 people filled the log with 40 identical
+ * cards; consecutive rows with the same content sent within a few seconds are
+ * one send, so they are shown as one card with the count.
+ */
+type NotificationSend = AdminNotificationLog & { recipients: AdminNotificationLog[] };
+
+function groupNotificationSends(items: AdminNotificationLog[]): NotificationSend[] {
+  const sends: NotificationSend[] = [];
+  for (const item of items) {
+    const last = sends[sends.length - 1];
+    const sameSend =
+      last &&
+      last.title === item.title &&
+      (last.body ?? '') === (item.body ?? '') &&
+      (last.link ?? '') === (item.link ?? '') &&
+      last.type === item.type &&
+      Math.abs(new Date(last.createdAt).getTime() - new Date(item.createdAt).getTime()) < 10_000;
+    if (sameSend) last.recipients.push(item);
+    else sends.push({ ...item, recipients: [item] });
+  }
+  return sends;
+}
+
+const NOTIFICATION_TYPE_LABEL: Record<AdminNotificationLog['type'], string> = {
+  info: 'Info',
+  success: 'Success',
+  warning: 'Warning',
+};
+
+function formatSentAt(iso: string) {
+  return new Date(iso).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+}
 
 type ResidencyReview = {
   userId: string;
@@ -699,7 +735,8 @@ function buildFunnel(overview: AdminOverview | null): FunnelStage[] {
       label: 'Apply',
       detail: 'Form submitted',
       count: applications.length,
-      waiting: applications.filter((application) => application.status === 'SUBMITTED').length,
+      // The submitted ones are waiting on the first check, and are counted there.
+      waiting: 0,
     },
     {
       key: 'first',
@@ -741,9 +778,15 @@ function percentOfTotal(count: number, total: number) {
   return `${Math.round((count / total) * 100)}%`;
 }
 
+/**
+ * The share of the previous stage that left the pipeline here. People still
+ * waiting on this stage have not dropped off — counting them did, so three
+ * fresh applications read as "100% drop-off" at the first check.
+ */
 function dropOffFromPrevious(stage: FunnelStage, previous?: FunnelStage) {
   if (!previous || previous.count === 0) return '0%';
-  return `${Math.max(0, Math.round(((previous.count - stage.count) / previous.count) * 100))}%`;
+  const dropped = previous.count - stage.count - stage.waiting;
+  return `${Math.max(0, Math.round((dropped / previous.count) * 100))}%`;
 }
 
 export function AdminDashboard({ currentUserRole, setActivePage, adminPage }: AdminDashboardProps) {
@@ -987,10 +1030,10 @@ export function AdminDashboard({ currentUserRole, setActivePage, adminPage }: Ad
   }, [applicantView, overview]);
 
   const metrics = [
-    { label: 'Applications', value: overview?.metrics.applications ?? 0, tone: 'neutral' as StatusTone },
-    { label: 'Users', value: overview?.metrics.users ?? 0, tone: 'good' as StatusTone },
-    { label: 'Pending setup', value: overview?.metrics.pendingSetup ?? 0, tone: 'attention' as StatusTone },
-    { label: 'Active members', value: overview?.metrics.activeMembers ?? 0, tone: 'good' as StatusTone },
+    { label: 'Applications', value: overview?.metrics.applications ?? 0 },
+    { label: 'Users', value: overview?.metrics.users ?? 0 },
+    { label: 'Pending setup', value: overview?.metrics.pendingSetup ?? 0 },
+    { label: 'Active members', value: overview?.metrics.activeMembers ?? 0 },
   ];
   const incomeCards = [
     {
@@ -1376,24 +1419,23 @@ async function loadGuideLeads() {
   /** The list as a CSV, for a newsletter tool or a spreadsheet. */
   function exportGuideLeads() {
     const header = ['email', 'name', 'site', 'campaign', 'asked', 'opened', 'applied', 'application_status'];
-    const quote = (value: unknown) => `"${String(value ?? '').replace(/"/g, '""')}"`;
     const rows = guideLeads.map((lead) =>
       [
         lead.email,
         lead.name,
         lead.source ?? 'main',
         lead.campaignCode,
-        lead.createdAt.slice(0, 10),
-        lead.openedAt?.slice(0, 10),
-        lead.appliedAt?.slice(0, 10),
+        residenceDay(lead.createdAt),
+        residenceDay(lead.openedAt),
+        residenceDay(lead.appliedAt),
         lead.applicationStatus,
-      ].map(quote).join(','),
+      ].map(csvCell).join(','),
     );
     const blob = new Blob([[header.join(','), ...rows].join('\n')], { type: 'text/csv' });
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement('a');
     anchor.href = url;
-    anchor.download = `guide-leads-${new Date().toISOString().slice(0, 10)}.csv`;
+    anchor.download = `guide-leads-${residenceToday()}.csv`;
     anchor.click();
     URL.revokeObjectURL(url);
   }
@@ -2167,10 +2209,14 @@ async function loadGuideLeads() {
     ? { title: 'Inbox', description: 'Everything waiting on an admin decision, in one place.' }
     : inSettings
       ? { title: 'Settings', description: 'Community plans, landing batch, and the shared resources members can book.' }
-      : {
-          title: 'Admin Dashboard',
-          description: `Role access: ${roleLabel(currentUserRole ?? 'MEMBER')}. Manage applicants, members, designations, and operations from the same dashboard.`,
-        };
+      : currentPage === 'adminNotifications'
+        ? { title: 'Notifications', description: 'Announcements to members, and a log of everything the platform has sent.' }
+        : currentPage === 'adminDesignations'
+          ? { title: 'Designations', description: 'Apartment, meals and cleaning for each member.' }
+          : {
+              title: 'Overview',
+              description: `What needs you today, income, and how applicants move through the pipeline. Signed in as ${roleLabel(currentUserRole ?? 'MEMBER')}.`,
+            };
 
   return (
     <div className="admin-shell">
@@ -2221,11 +2267,9 @@ async function loadGuideLeads() {
         <>
         <section className="status-grid admin-metrics" id="admin-overview">
           {metrics.map((metric) => (
-            <article className="status-card" key={metric.label}>
-              <div className="status-card__top">
-                <span>{metric.label}</span>
-                <StatusBadge tone={metric.tone}>{String(metric.value)}</StatusBadge>
-              </div>
+            <article className="status-card admin-metric" key={metric.label}>
+              <span className="admin-metric__label">{metric.label}</span>
+              <strong className="admin-metric__value">{metric.value}</strong>
             </article>
           ))}
         </section>
@@ -2288,7 +2332,7 @@ async function loadGuideLeads() {
         <section className="panel funnel-panel">
           <div className="admin-panel__head">
             <div>
-              <h2>Application Funnel</h2>
+              <h2>Application funnel</h2>
               <p>Live stage status from applications, payment checks, and E-Residency records.</p>
             </div>
             <div className="funnel-summary">
@@ -2312,7 +2356,7 @@ async function loadGuideLeads() {
                 const height = index === 0 ? 100 : Math.max(12, totalApplications ? (stage.count / totalApplications) * 100 : 0);
 
                 return (
-                  <article className={`funnel-bar-stage ${index === 2 ? 'funnel-bar-stage--active' : ''}`} key={stage.key}>
+                  <article className={`funnel-bar-stage ${stage.waiting > 0 ? 'funnel-bar-stage--active' : ''}`} key={stage.key}>
                     <div className="funnel-bar-stage__head">
                       <span>{stage.label}</span>
                       <strong>{stage.count}</strong>
@@ -2323,10 +2367,12 @@ async function loadGuideLeads() {
                       </div>
                     </div>
                     <div className="funnel-bar-stage__foot">
-                      <StatusBadge tone={stage.waiting > 0 ? 'attention' : 'good'}>
-                        {stage.waiting > 0 ? `${stage.waiting} waiting` : 'Clear'}
-                      </StatusBadge>
-                      <small>{stagePercent} conversion{index > 0 ? `, ${dropOff} drop-off` : ''}</small>
+                      {index > 0 ? (
+                        <StatusBadge tone={stage.waiting > 0 ? 'attention' : 'good'}>
+                          {stage.waiting > 0 ? `${stage.waiting} waiting` : 'Clear'}
+                        </StatusBadge>
+                      ) : null}
+                      <small>{index === 0 ? 'Everyone who applied' : `${stagePercent} passed, ${dropOff} dropped off`}</small>
                     </div>
                   </article>
                 );
@@ -2459,7 +2505,7 @@ async function loadGuideLeads() {
                                 </button>
                               ))}
                               <button
-                                className="compact-button applicant-action--danger"
+                                className="pipeline-card__delete"
                                 title="Delete this application. The account, if any, is untouched."
                                 disabled={isApplicantBusy}
                                 onClick={() => void deleteApplication(app)}
@@ -2479,7 +2525,7 @@ async function loadGuideLeads() {
           ) : (
           <>
           {selectedApplicantIds.size > 0 ? (
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 14px', marginBottom: 12, background: 'rgba(229, 84, 31, 0.06)', border: '1px solid rgba(229, 84, 31, 0.28)', borderRadius: 12 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 14px', marginBottom: 12, background: 'rgba(234, 84, 4, 0.06)', border: '1px solid rgba(234, 84, 4, 0.28)', borderRadius: 12 }}>
               <strong style={{ fontSize: '0.9rem' }}>{selectedApplicantIds.size} selected</strong>
               <button className="primary-button compact-button" disabled={isBulkRunning} onClick={() => void runBulkAction('first-check', { approved: true }, 'Approve first check')}>
                 Approve first check
@@ -2780,7 +2826,7 @@ async function loadGuideLeads() {
                   </button>
                 ))}
               </div>
-              <button className="primary-button compact-button" onClick={() => setInvoiceForm({ userId: '', amountCents: '', description: '', dueDate: new Date().toISOString().slice(0, 10), payUrl: '' })}>
+              <button className="primary-button compact-button" onClick={() => setInvoiceForm({ userId: '', amountCents: '', description: '', dueDate: residenceToday(), payUrl: '' })}>
                 + New invoice
               </button>
             </div>
@@ -2890,24 +2936,32 @@ async function loadGuideLeads() {
             <div className="admin-panel__head">
               <div>
                 <h2>Recent notifications</h2>
-                <p>Everything delivered, newest first — system + admin-composed.</p>
+                <p>Everything sent, newest first: automatic and written by an admin.</p>
               </div>
             </div>
             <div className="maintenance-admin-list">
               {notifRecent.length === 0 ? <div className="empty-state">No notifications yet.</div> : null}
-              {notifRecent.map((n) => (
-                <article className="maintenance-admin-card" key={n.id}>
-                  <div className="maintenance-admin-card__top">
-                    <div>
-                      <strong>{n.title}</strong>
-                      <span>→ {n.recipient} ({n.recipientEmail}) · {new Date(n.createdAt).toLocaleString()}{n.readAt ? ' · read' : ' · unread'}</span>
+              {groupNotificationSends(notifRecent).map((n) => {
+                const many = n.recipients.length > 1;
+                const read = n.recipients.filter((r) => r.readAt).length;
+                return (
+                  <article className="maintenance-admin-card" key={n.id}>
+                    <div className="maintenance-admin-card__top">
+                      <div>
+                        <strong>{n.title}</strong>
+                        <span>
+                          {many ? `To ${n.recipients.length} members` : `To ${n.recipient} (${n.recipientEmail})`}
+                          {' · '}{formatSentAt(n.createdAt)}
+                          {' · '}{many ? `${read} of ${n.recipients.length} read` : n.readAt ? 'read' : 'unread'}
+                        </span>
+                      </div>
+                      <StatusBadge tone={n.type === 'success' ? 'good' : n.type === 'warning' ? 'attention' : 'neutral'}>{NOTIFICATION_TYPE_LABEL[n.type] ?? n.type}</StatusBadge>
                     </div>
-                    <StatusBadge tone={n.type === 'success' ? 'good' : n.type === 'warning' ? 'attention' : 'neutral'}>{n.type}</StatusBadge>
-                  </div>
-                  {n.body ? <p className="maintenance-admin-card__desc">{n.body}</p> : null}
-                  {n.link ? <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>Link: {n.link}</p> : null}
-                </article>
-              ))}
+                    {n.body ? <p className="maintenance-admin-card__desc">{n.body}</p> : null}
+                    {n.link ? <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>Opens {n.link}</p> : null}
+                  </article>
+                );
+              })}
             </div>
 
             {notifPageCount > 1 ? (
@@ -3495,8 +3549,8 @@ async function loadGuideLeads() {
               <h2>Vehicles</h2>
               <p>Community cars members can rent for free.</p>
             </div>
-            <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
-              <input placeholder="Search…" value={vehiclesSearch} onChange={(event) => setVehiclesSearch(event.target.value)} style={{ minWidth: 180 }} />
+            <div className="admin-panel__tools">
+              <input placeholder="Search…" value={vehiclesSearch} onChange={(event) => setVehiclesSearch(event.target.value)} />
               <button className="primary-button compact-button" onClick={() => setVehicleForm({ name: '', description: '', active: true })}>Add vehicle</button>
             </div>
           </div>
@@ -3818,7 +3872,7 @@ async function loadGuideLeads() {
                 placeholder="200"
               />
             </label>
-            <button className="primary-button" disabled={isSavingAffiliate} onClick={() => void saveAffiliateReward()}>
+            <button className="primary-button compact-button" disabled={isSavingAffiliate} onClick={() => void saveAffiliateReward()}>
               {isSavingAffiliate ? 'Saving…' : 'Save reward'}
             </button>
           </div>

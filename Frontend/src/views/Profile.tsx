@@ -13,6 +13,9 @@ import { BillingSection } from '../components/BillingSection';
 import { SupportSection } from '../components/SupportSection';
 import { formatCalendarDay, formatCalendarDayLong } from '../lib/calendar-day';
 
+const ONBOARDING_HIDDEN_KEY = 'bn_onboarding_hidden_until';
+const ONBOARDING_HIDE_MS = 3 * 24 * 60 * 60 * 1000;
+
 type ProfileProps = {
   currentUserId: string | null;
   setActivePage?: (page: PageId) => void;
@@ -76,6 +79,23 @@ export function Profile({ currentUserId, setActivePage }: ProfileProps) {
   useEscapeToClose(beachClubPassOpen, () => setBeachClubPassOpen(false));
   const [passUrl, setPassUrl] = useState<string | null>(null);
   const [passRotating, setPassRotating] = useState(false);
+  // The floating "Get started" pill sits over the page; a member can put it
+  // away for a few days. The full checklist stays one tap away in the modal.
+  const [onboardingHidden, setOnboardingHidden] = useState(() => {
+    try {
+      return Number(localStorage.getItem(ONBOARDING_HIDDEN_KEY) ?? 0) > Date.now();
+    } catch {
+      return false;
+    }
+  });
+  function hideOnboarding() {
+    try {
+      localStorage.setItem(ONBOARDING_HIDDEN_KEY, String(Date.now() + ONBOARDING_HIDE_MS));
+    } catch {
+      /* private mode: hide for this visit only */
+    }
+    setOnboardingHidden(true);
+  }
 
   // Fetch (and lazily mint) the member's pass token the first time they open it.
   useEffect(() => {
@@ -287,7 +307,8 @@ export function Profile({ currentUserId, setActivePage }: ProfileProps) {
     },
   ].filter((step) => step.show);
   const onboardingDone = onboardingSteps.filter((step) => step.done).length;
-  const showOnboarding = Boolean(profile) && onboardingDone < onboardingSteps.length && !onboardingModalOpen;
+  const showOnboarding =
+    Boolean(profile) && onboardingDone < onboardingSteps.length && !onboardingModalOpen && !onboardingHidden;
 
   return (
     <div className="page-stack">
@@ -310,7 +331,6 @@ export function Profile({ currentUserId, setActivePage }: ProfileProps) {
         // the full checklist in a modal.
         const nextStep = onboardingSteps.find((step) => !step.done);
         const percent = Math.round((onboardingDone / onboardingSteps.length) * 100);
-        const currentIndex = nextStep ? onboardingSteps.indexOf(nextStep) + 1 : onboardingSteps.length;
         return (
           <div className="onboarding-toast" role="region" aria-label="Onboarding">
             <button
@@ -325,11 +345,11 @@ export function Profile({ currentUserId, setActivePage }: ProfileProps) {
                 aria-hidden="true"
               >
                 <span className="onboarding-toast__ring-num">
-                  {currentIndex}<em>/{onboardingSteps.length}</em>
+                  {onboardingDone}<em>/{onboardingSteps.length}</em>
                 </span>
               </span>
               <span className="onboarding-toast__text">
-                <small>Get started</small>
+                <small>Next step · {onboardingDone} of {onboardingSteps.length} done</small>
                 <strong>{nextStep?.label ?? 'All set'}</strong>
               </span>
             </button>
@@ -340,6 +360,15 @@ export function Profile({ currentUserId, setActivePage }: ProfileProps) {
               aria-label="See all steps"
             >
               <ChevronRight size={18} />
+            </button>
+            <button
+              type="button"
+              className="onboarding-toast__close onboarding-toast__dismiss"
+              onClick={hideOnboarding}
+              aria-label="Hide for now"
+              title="Hide for now"
+            >
+              <X size={16} />
             </button>
           </div>
         );

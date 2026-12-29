@@ -65,7 +65,12 @@ export function AppShell({
 
   // A grouped item (Inbox / Settings) owns several sub-pages — match on those too.
   const isNavActive = (item: NavItem) => (item.matches ?? [item.id]).includes(activePage);
-  const currentLabel = allNavItems.find(isNavActive)?.label ?? 'Dashboard';
+  // Pages reached from the avatar menu rather than the nav have no nav label;
+  // name them rather than falling back to a "Dashboard" that isn't there.
+  const currentLabel =
+    allNavItems.find(isNavActive)?.label ??
+    ({ myProfile: 'Your profile', security: 'Settings', pass: 'Member pass' } as Partial<Record<PageId, string>>)[activePage] ??
+    'Home';
 
   // Pending counts for the sidebar badges. Admin-only, refreshed on the same
   // cadence as notifications.

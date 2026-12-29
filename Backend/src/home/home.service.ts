@@ -1,4 +1,5 @@
 import { randomBytes } from 'node:crypto';
+import { RESIDENCE_UTC_OFFSET_HOURS } from '../common/residence-time';
 import { BadRequestException, Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { resolveFrontendBaseUrl } from '../common/frontend-url';
 import { MailService } from '../mail/mail.service';
@@ -29,12 +30,8 @@ const DEFAULT_CLEANING_SLOTS: Array<{ startTime: string; endTime: string | null 
 /** Sunday-first, matching JS `Date.getDay()`. */
 export const WEEKDAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
-/**
- * Próspera is UTC-6 with no DST, so a fixed offset is exact. The slot the member
- * picks is a wall-clock time at the residence — where the cleaner actually
- * turns up — not a time in whatever timezone their laptop is set to.
- */
-const RESIDENCE_UTC_OFFSET_HOURS = -6;
+// Cleaning slots are wall-clock times at the residence (RESIDENCE_UTC_OFFSET_HOURS),
+// where the cleaner actually turns up, not in whatever timezone a laptop is set to.
 
 /** Long enough for door codes and pet instructions, short enough to stay a note. */
 const MAX_MEMBER_NOTE = 500;

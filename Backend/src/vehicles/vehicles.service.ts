@@ -1,4 +1,5 @@
 import { BadRequestException, ForbiddenException, Injectable, NotFoundException, PayloadTooLargeException } from '@nestjs/common';
+import { RESIDENCE_UTC_OFFSET_HOURS } from '../common/residence-time';
 import { PrismaService } from '../database/prisma.service';
 import { NotificationsService } from '../notifications/notifications.service';
 
@@ -17,12 +18,9 @@ const MAX_PHOTO_BASE64_LENGTH = 3_500_000; // ~2.5 MB
  */
 export const MAX_BOOKING_HOURS = 3;
 
-/**
- * Próspera does not observe DST, so a fixed offset is exact rather than an
- * approximation. The day that matters is the day where the car physically is:
- * a member booking from another timezone still gets the residence's day.
- */
-const RESIDENCE_UTC_OFFSET_HOURS = -6;
+// The day that matters is the day where the car physically is
+// (RESIDENCE_UTC_OFFSET_HOURS): a member booking from another timezone still
+// gets the residence's day.
 
 /** Start of the residence-local day containing `instant`, as a UTC instant. */
 function residenceDayStart(instant: Date): Date {
