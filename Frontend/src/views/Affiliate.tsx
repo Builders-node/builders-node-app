@@ -163,17 +163,19 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
             <div style={{ height: 76 }} aria-hidden="true" />
 
             {/* Hero */}
-            <section className="px-8 md:px-12 pt-16 md:pt-24 pb-16">
-              <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-12 lg:gap-16 items-center">
-                <div>
-                  <p className="text-xs tracking-[0.25em] uppercase mb-5" style={{ color: textMuted }}>
+            {/* Centred heading, buttons and numbers, with the photo across the
+                full width underneath. */}
+            <section className="px-4 md:px-6 pt-16 md:pt-24 pb-16">
+              <div className="px-4 md:px-6 text-center">
+                <div className="mx-auto max-w-5xl">
+                  <p className="text-xs tracking-[0.25em] uppercase font-semibold mb-6" style={{ color: '#B13B0A' }}>
                     Affiliate programme
                   </p>
                   {/* Not rendered until the payout is known — see titleRef. */}
                   {reward.isSettled ? (
                     <h1
                       ref={titleRef}
-                      className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light tracking-tight leading-[1.03]"
+                      className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-light tracking-tight leading-[1.02] [text-wrap:balance]"
                       style={{ color: textDark }}
                     >
                       Earn {reward.amount} for everyone you send
@@ -186,7 +188,7 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
                       <span className="sr-only">Builders Node affiliate programme: earn a reward for everyone you send</span>
                     </h1>
                   )}
-                  <p className="mt-6 text-base md:text-lg font-light leading-relaxed max-w-xl" style={{ color: textMuted }}>
+                  <p className="mx-auto mt-8 text-base md:text-lg font-light leading-relaxed max-w-2xl" style={{ color: textMuted }}>
                     Builders Node is a startup society in Próspera, Roatán — rooms, meals, coworking, gym and a community of
                     founders, from {startingPrice}/month. If you know the people who belong here, share your link and get paid
                     for each one who joins.
@@ -195,7 +197,7 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
                       referral code, so this button is the whole funnel. The
                       form below is for the payout, not for access — which is
                       why it sits second rather than competing here. */}
-                  <div className="mt-9 flex flex-wrap items-center gap-3">
+                  <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
                     <button
                       type="button"
                       onClick={getMyLink}
@@ -234,17 +236,17 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
                     )}
                   </p>
 
-                  <div className="mt-12 grid grid-cols-3 gap-6 max-w-lg">
+                  <div className="mx-auto mt-14 grid grid-cols-3 max-w-3xl border-t" style={{ borderColor: borderLight }}>
                     {[
                       { value: reward.isSettled ? reward.amount : '—', label: 'Per person who joins' },
                       { value: 'No cap', label: 'On how many you send' },
                       { value: '30 days', label: 'Your link stays credited' },
                     ].map((stat) => (
-                      <div key={stat.label}>
-                        <div className="text-2xl md:text-3xl font-light" style={{ color: textDark }}>
+                      <div key={stat.label} className="pt-6 px-2 border-l first:border-l-0" style={{ borderColor: borderLight }}>
+                        <div className="text-2xl sm:text-3xl md:text-5xl font-light tracking-tight whitespace-nowrap" style={{ color: textDark }}>
                           {stat.value}
                         </div>
-                        <div className="mt-1 text-[11px] tracking-[0.12em] uppercase leading-tight" style={{ color: textMuted }}>
+                        <div className="mt-2 text-[11px] tracking-[0.2em] uppercase leading-tight" style={{ color: textMuted }}>
                           {stat.label}
                         </div>
                       </div>
@@ -252,9 +254,9 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
                   </div>
                 </div>
 
-                <div className="relative h-72 sm:h-96 lg:h-[30rem] rounded-sm overflow-hidden">
-                  <img src={heroImage} alt="Builders Node community in Próspera" className="w-full h-full object-cover" />
-                </div>
+              </div>
+              <div className="relative mt-16 md:mt-20 h-[320px] sm:h-[480px] lg:h-[680px] rounded-3xl overflow-hidden">
+                <img src={heroImage} alt="Builders Node community in Próspera" className="w-full h-full object-cover" />
               </div>
             </section>
 
