@@ -2,7 +2,8 @@ import Link from 'next/link';
 import { SiteChrome } from './SiteChrome';
 import { JsonLd } from './JsonLd';
 import { LinkGrid, crumbsFor, relatedFor } from './LandingPage';
-import { DARK_PANEL, H2, Marker, PILL, PhotoHero, Statement, StatsStrip } from './landingKit';
+import { CompanySections } from './CompanySections';
+import { H2, Marker, PhotoHero, Statement, StatsStrip } from './landingKit';
 import { colors } from '../blog/_components/format';
 import { INCLUDED, landingPath, type Landing, type Section } from '@/seo/landings';
 import { contentPageData } from '@/seo/site';
@@ -12,11 +13,13 @@ import diving from '@/assets/life/diving.webp';
 import trip from '@/assets/life/weekend-trip.webp';
 import beach from '@/assets/life/beach-club.webp';
 import gym from '@/assets/gallery-3.jpg';
+import coworking from '@/assets/adv-coworking.jpg';
+import room from '@/assets/adv-room.jpg';
 
 /**
  * The "coliving for …" and "coliving from …" pages as landing pages rather
  * than articles: photo hero, numbers, the page's own sections as alternating
- * rows, what's included on a dark panel, a photo pair, and the FAQ.
+ * centred sections each with a photo, the homepage pricing card, and the FAQ.
  * Copy comes unchanged from seo/landings.ts.
  */
 
@@ -27,37 +30,49 @@ const PHOTOS: { src: string; alt: string }[] = [
   { src: trip, alt: 'A weekend trip around Roatán' },
   { src: beach, alt: 'An afternoon at the beach club' },
   { src: gym, alt: 'The gym in Duna Tower' },
+  { src: coworking, alt: 'The coworking space in Duna Tower' },
+  { src: room, alt: 'A studio with a sea view in Duna Tower' },
 ];
 
-function photosFor(slug: string) {
+/** A photo for each section, starting from a point picked by the slug, so
+ *  neighbouring pages don't open on the same pictures. */
+function photosFor(slug: string, count: number) {
   let h = 0;
   for (const c of slug) h = (h * 31 + c.charCodeAt(0)) % 997;
-  return [PHOTOS[h % PHOTOS.length], PHOTOS[(h + 2) % PHOTOS.length]];
+  return Array.from({ length: count }, (_, i) => PHOTOS[(h + i) % PHOTOS.length]);
 }
 
 const body = 'text-base md:text-lg font-light leading-relaxed';
 
-function SectionRow({ section }: { section: Section }) {
+/** One section, centred: heading, text, then a wide photo under it. */
+function SectionRow({ section, photo }: { section: Section; photo?: { src: string; alt: string } }) {
   return (
-    <section className="px-8 md:px-12 py-16 md:py-24 grid gap-10 lg:grid-cols-12 border-t" style={{ borderColor: colors.border }}>
-      <div className="lg:col-span-5">
-        <h2 className="mt-0 text-3xl md:text-5xl font-light tracking-tight leading-[1.1]">{section.h}</h2>
-      </div>
-      <div className="lg:col-span-7">
+    <section className="px-8 md:px-12 py-16 md:py-24 text-center">
+      <h2 className="mx-auto mt-0 max-w-3xl text-3xl md:text-5xl font-light tracking-tight leading-[1.1] [text-wrap:balance]">{section.h}</h2>
+      <div className="mx-auto mt-8 max-w-2xl">
         {section.p?.map((para) => (
           <p key={para.slice(0, 40)} className={`${body} mt-0 mb-5`} style={{ color: colors.muted }}>{para}</p>
         ))}
-        {section.list ? (
-          <ul className="mt-2 grid gap-4 sm:grid-cols-2 list-none p-0">
-            {section.list.map((item) => (
-              <li key={item} className="rounded-2xl border p-6 text-base font-light leading-relaxed bg-white/40" style={{ borderColor: colors.border }}>
-                <span aria-hidden="true" className="block mb-3 h-1.5 w-6 rounded-full" style={{ backgroundColor: colors.accent }} />
-                {item}
-              </li>
-            ))}
-          </ul>
-        ) : null}
       </div>
+      {section.list ? (
+        <ul className="mx-auto mt-6 grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-3 list-none p-0 text-left">
+          {section.list.map((item) => (
+            <li key={item} className="rounded-2xl p-6 text-base font-light leading-relaxed" style={{ backgroundColor: 'hsl(0 0% 100% / 0.35)' }}>
+              <span aria-hidden="true" className="block mb-3 h-1.5 w-1.5 rounded-full" style={{ backgroundColor: colors.accent }} />
+              {item}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {photo ? (
+        <img
+          src={photo.src}
+          alt={photo.alt}
+          loading="lazy"
+          decoding="async"
+          className="mt-12 md:mt-16 w-full h-[260px] sm:h-[380px] md:h-[520px] object-cover rounded-3xl"
+        />
+      ) : null}
     </section>
   );
 }
@@ -73,8 +88,7 @@ export function ColivingLanding({ page }: { page: Landing }) {
   const lead = first?.p?.[0];
   const note = first?.p?.slice(1).join(' ') || undefined;
   const sections = lead ? (first.list ? [{ h: first.h, list: first.list }, ...all.slice(1)] : all.slice(1)) : all;
-  const [photoA, photoB] = photosFor(page.slug);
-  const split = Math.min(2, sections.length);
+  const photos = photosFor(page.slug, sections.length);
 
   return (
     <SiteChrome>
@@ -101,50 +115,18 @@ export function ColivingLanding({ page }: { page: Landing }) {
 
         {lead ? <Statement label={first.h} text={lead} note={note} /> : null}
 
-        <div>
-          {sections.slice(0, split).map((s) => (
-            <SectionRow key={s.h} section={s} />
-          ))}
+        {sections.map((s, i) => (
+          <SectionRow key={s.h} section={s} photo={photos[i]} />
+        ))}
+
+        {/* What every stay includes: the homepage's own pricing card. */}
+        <section className="px-8 md:px-12 pt-16 md:pt-24 text-center" aria-labelledby="included">
+          <Marker label="Every stay includes" />
+          <h2 id="included" className={`mx-auto mt-6 ${H2} max-w-3xl`}>Everything for $999 a month</h2>
+        </section>
+        <div className="-mt-12 md:-mt-16">
+          <CompanySections sections={['pricing']} />
         </div>
-
-        {/* Photo pair. */}
-        <section aria-hidden="true" className="px-8 md:px-12 py-8 grid grid-cols-2 gap-4">
-          <img src={photoA.src} alt="" loading="lazy" className="w-full h-[240px] md:h-[460px] object-cover rounded-2xl" />
-          <img src={photoB.src} alt="" loading="lazy" className="w-full h-[240px] md:h-[460px] object-cover rounded-2xl md:mt-16" />
-        </section>
-
-        {sections.length > split ? (
-          <div className="mt-8">
-            {sections.slice(split).map((s) => (
-              <SectionRow key={s.h} section={s} />
-            ))}
-          </div>
-        ) : null}
-
-        {/* What every stay includes. */}
-        <section className="px-4 md:px-6 py-16 md:py-24" aria-labelledby="included">
-          <div className="rounded-3xl px-8 md:px-12 py-20 md:py-28 text-white" style={{ backgroundColor: DARK_PANEL }}>
-            <Marker label="Every stay includes" light />
-            <div className="mt-6 flex flex-wrap items-end justify-between gap-8">
-              <h2 id="included" className={`${H2} max-w-3xl`}>Everything for $999 a month</h2>
-              <Link
-                href="/apply"
-                className={`${PILL} text-white`}
-                style={{ backgroundColor: colors.accent, boxShadow: '0 10px 28px rgba(234, 84, 4, 0.5)' }}
-              >
-                Apply
-              </Link>
-            </div>
-            <ol className="mt-16 grid gap-px sm:grid-cols-2 lg:grid-cols-3 list-none p-0 rounded-2xl overflow-hidden" style={{ backgroundColor: 'hsl(0 0% 100% / 0.1)' }}>
-              {INCLUDED.map((item) => (
-                <li key={item} className="p-8" style={{ backgroundColor: DARK_PANEL }}>
-                  <span aria-hidden="true" className="block h-1.5 w-6 rounded-full" style={{ backgroundColor: colors.accent }} />
-                  <p className="mt-5 mb-0 text-lg md:text-xl font-light leading-snug">{item}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
 
         {/* FAQ. */}
         <section className="px-8 md:px-12 pb-24 md:pb-32 grid gap-10 lg:grid-cols-12" aria-labelledby="faq">
