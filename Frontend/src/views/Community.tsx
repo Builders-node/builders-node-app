@@ -70,10 +70,12 @@ export function Community({ currentUserId, setActivePage }: { currentUserId?: st
         title="Community"
         description="The people building alongside you, and what's happening this week."
         action={
-          mine && tab === 'members' ? (
+          // Not in the directory yet: the banner below already asks, so a
+          // second "Add your profile" button up here only repeated it.
+          mine?.directoryOptIn && tab === 'members' ? (
             <button className="ghost-button" onClick={() => setActivePage?.('myProfile')}>
               <UserRound size={16} />
-              {mine.directoryOptIn ? 'Edit your profile' : 'Add your profile'}
+              Edit your profile
             </button>
           ) : undefined
         }

@@ -245,16 +245,21 @@ export function CarsSection({ currentUserId }: { currentUserId: string }) {
           <span className="compact-section__icon"><Car size={16} /></span>
           <span className="compact-section__title">Cars</span>
           {activeCount > 0 ? <span className="compact-section__count">{activeCount}</span> : null}
-          <span
-            className={`primary-button compact-button compact-section__cta${noCars ? ' compact-section__cta--disabled' : ''}`}
-            onClick={(event) => { if (noCars) return; event.stopPropagation(); openModal(); }}
-            role="button"
-            tabIndex={noCars ? -1 : 0}
-            aria-disabled={noCars}
-            onKeyDown={(event) => { if (!noCars && (event.key === 'Enter' || event.key === ' ')) { event.stopPropagation(); openModal(); } }}
-          >
-            {noCars ? 'None yet' : 'Rent'}
-          </span>
+          {/* With no cars there is nothing to rent: a plain note, not a faded
+              button that looks broken. */}
+          {noCars ? (
+            <span className="compact-section__note">No cars available yet</span>
+          ) : (
+            <span
+              className="primary-button compact-button compact-section__cta"
+              onClick={(event) => { event.stopPropagation(); openModal(); }}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.stopPropagation(); openModal(); } }}
+            >
+              Rent
+            </span>
+          )}
         </button>
         {message ? <p className="form-success compact-section__msg">{message}</p> : null}
         {showList && bookings.length > 0 ? (

@@ -11,6 +11,13 @@ type ConsentWindow = Window & {
 export const OPEN_CONSENT_EVENT = 'bn:consent-open';
 
 /**
+ * The member app, the admin panel and the sign-in screens. The banner is about
+ * the marketing site's analytics, which never load there, and on these screens
+ * it sat over the content and the action buttons.
+ */
+const APP_PATH = /^\/(admin|account|users|security|profile|community|resources|pass|login|signup|setup-password|reset-password|forgot-password|verify-email|admin-login|apply-thanks)(\/|$)/;
+
+/**
  * The cookie banner. Shown until the visitor chooses, and again from the
  * footer's "Cookie settings". The choice itself is applied by the inline
  * analytics script in the root layout (window.bnSetConsent).
@@ -26,7 +33,7 @@ export function ConsentBanner() {
   useEffect(() => {
     const w = window as ConsentWindow;
     setOptIn(w.bnConsent?.optIn ?? true);
-    if (!w.bnConsent?.stored) setOpen(true);
+    if (!w.bnConsent?.stored && !APP_PATH.test(window.location.pathname)) setOpen(true);
     const reopen = () => setOpen(true);
     window.addEventListener(OPEN_CONSENT_EVENT, reopen);
     return () => window.removeEventListener(OPEN_CONSENT_EVENT, reopen);

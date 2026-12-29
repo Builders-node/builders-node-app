@@ -42,8 +42,19 @@ export function Pass() {
 
   useEffect(() => {
     if (!token) {
-      setError('This pass link is missing its code.');
-      return;
+      // A member opening /pass itself (a bookmark, the address typed in) wants
+      // their own pass, not a red "Not valid" screen. Fetch their pass link
+      // and go there; only a signed-out visitor sees the missing-code message.
+      const userId = localStorage.getItem('terminus_user_id');
+      if (!userId) {
+        setError('This pass link is missing its code. Members can open their pass from their account.');
+        return;
+      }
+      let alive = true;
+      apiRequest<{ url: string }>(`/users/${encodeURIComponent(userId)}/pass`)
+        .then(({ url }) => { if (alive) window.location.replace(url); })
+        .catch(() => { if (alive) setError('Could not open your pass. Open it from your account instead.'); });
+      return () => { alive = false; };
     }
     let alive = true;
     apiRequest<PassData>(`/public/pass/${encodeURIComponent(token)}`)

@@ -88,8 +88,13 @@ function gtag(){dataLayer.push(arguments);}
   var state = function (on) { var v = on ? 'granted' : 'denied'; return { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v }; };
   gtag('consent', 'default', Object.assign(state(granted), { wait_for_update: 500 }));
   gtag('js', new Date());
-  gtag('config', 'G-R8TK8WED2W');
   window.__bnPrivatePath = /^\\/(admin|account|users|security|profile|community|resources|pass)(\\/|$)/.test(location.pathname);
+  // Pages whose address carries a secret: a password-setup or reset token, an
+  // email-verification token, or a member pass code (which opens doors). GA
+  // would record the full URL, token included, so it is not configured on a
+  // visit that starts on one of these or anywhere in the member app/admin.
+  var secretPath = /^\\/(setup-password|reset-password|verify-email|admin-login)(\\/|$)/.test(location.pathname);
+  if (!window.__bnPrivatePath && !secretPath) gtag('config', 'G-R8TK8WED2W');
   var loaded = false;
   function loadTrackers() {
     if (loaded || window.__bnPrivatePath) return;
