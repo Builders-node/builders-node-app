@@ -2,6 +2,9 @@
 title: "How to Get to Roatán from the US and Canada: Flights, Entry and Time Zone"
 description: "Nonstop flights to Roatán (RTB) from Miami, Houston, Dallas, Atlanta, Toronto and Montreal, what you need to enter Honduras, and why the time zone works for North American teams."
 date: 2026-12-29
+category: Travel
+cover: /blog/roatan.jpg
+coverAlt: "Pool overlooking the Caribbean Sea on Roatán"
 tags: [Roatán, Honduras travel, flights to Roatán, remote work, coliving Caribbean]
 ---
 

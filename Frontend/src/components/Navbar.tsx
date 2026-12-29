@@ -30,11 +30,23 @@ const navItems: NavItem[] = [
   { num: "/05", label: "Contact", href: "#contact" },
 ];
 
-const Navbar = () => {
+type NavbarProps = {
+  /**
+   * Off the homepage (the blog): always the solid, dark-text bar — there is
+   * no hero photo underneath for the transparent one to sit on — and the
+   * section links point back at the homepage's sections.
+   */
+  standalone?: boolean;
+};
+
+const Navbar = ({ standalone = false }: NavbarProps = {}) => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const openApply = useApplyNav();
   const { currentUserId, openAccount, openLogin, openAffiliate, affiliateHref = "/affiliate" } = useAccountNav();
-  const [scrolled, setScrolled] = useState(false);
+  const [scrolledPast, setScrolled] = useState(false);
+  const scrolled = standalone || scrolledPast;
+  /** In-page section links, from the homepage when this isn't it. */
+  const sectionHref = (href: string) => (standalone && href.startsWith("#") ? `/${href}` : href);
   const progress = useScrollProgress();
   const textColor = scrolled ? "hsl(0 0% 10%)" : "hsl(0 0% 100%)";
   const mutedColor = scrolled ? "hsl(0 0% 45%)" : "hsl(0 0% 100% / 0.6)";
@@ -77,7 +89,7 @@ const Navbar = () => {
       </div>
 
       <div className="flex items-center justify-between px-8 md:px-12 py-4">
-        <a href="#home" className="flex items-center" aria-label="Builders Node">
+        <a href={standalone ? "/" : "#home"} className="flex items-center" aria-label="Builders Node">
           <img
             src={logo}
             alt="Builders Node"
@@ -102,7 +114,7 @@ const Navbar = () => {
             ) : (
               <a
                 key={item.label}
-                href={item.href}
+                href={sectionHref(item.href!)}
                 className="text-sm hover:opacity-70 transition-opacity tracking-wide"
                 style={{ color: textColor }}
               >
@@ -191,7 +203,7 @@ const Navbar = () => {
                 ) : (
                   <a
                     key={item.label}
-                    href={item.href}
+                    href={sectionHref(item.href!)}
                     className="block text-2xl tracking-wide font-light"
                     style={{ color: "hsl(0 0% 10%)" }}
                     onClick={() => setMobileOpen(false)}

@@ -234,7 +234,17 @@ export const BLOG = {
     'Guides from Builders Node on coliving for founders, life and business in Próspera, getting to Roatán from the US and Canada, and building a company abroad.',
 };
 
-type PostLike = { slug: string; title: string; description: string; date: string; updated?: string; tags: string[] };
+type PostLike = {
+  slug: string;
+  title: string;
+  description: string;
+  date: string;
+  updated?: string;
+  tags: string[];
+  cover?: string;
+  author?: string;
+  category?: string;
+};
 
 const blogPostUrl = (slug: string) => `${SITE_ORIGIN}${BLOG.path}/${slug}`;
 
@@ -333,8 +343,9 @@ export function blogPostData(post: PostLike): object {
         dateModified: post.updated ?? post.date,
         inLanguage: 'en',
         keywords: post.tags.join(', '),
-        image: OG_IMAGE,
-        author: publisherRef(),
+        image: [`${url}/opengraph-image`, ...(post.cover ? [SITE_ORIGIN + post.cover] : [])],
+        articleSection: post.category,
+        author: { '@type': 'Organization', name: post.author ?? `${SITE_NAME} Team`, url: `${SITE_ORIGIN}/` },
         publisher: publisherRef(),
         isPartOf: { '@id': `${SITE_ORIGIN}${BLOG.path}#blog` },
       },
