@@ -1,4 +1,5 @@
 import tailwindcssAnimate from 'tailwindcss-animate';
+import typography from '@tailwindcss/typography';
 
 /** @type {import('tailwindcss').Config} */
 export default {
@@ -6,17 +7,19 @@ export default {
   // Only generate utilities for the landing sources to keep the dashboard untouched.
   content: [
     './src/components/**/*.{ts,tsx}',
-    './src/pages/Landing.tsx',
-    './src/pages/Apply.tsx',
-    './src/pages/ApplyThanks.tsx',
-    './src/pages/Affiliate.tsx',
-    './src/pages/Guide.tsx',
-    './src/pages/NotFound.tsx',
-    './src/pages/legal/**/*.{ts,tsx}',
+    './src/views/Landing.tsx',
+    './src/views/Apply.tsx',
+    './src/views/ApplyThanks.tsx',
+    './src/views/Affiliate.tsx',
+    './src/views/Guide.tsx',
+    './src/views/NotFound.tsx',
+    './src/views/legal/**/*.{ts,tsx}',
     // The ca.buildersnode.com site. A whole subtree rather than named files:
     // it is a marketing site that will grow pages, and a missing entry here
     // renders with half its utilities and no error anywhere.
     './src/sites/**/*.{ts,tsx}',
+    // The Next.js routes (blog and the marketing wrappers).
+    './src/app/**/*.{ts,tsx}',
   ],
   prefix: '',
   // Preflight is OFF so Tailwind's global reset does not affect the existing
@@ -70,5 +73,5 @@ export default {
       },
     },
   },
-  plugins: [tailwindcssAnimate],
+  plugins: [tailwindcssAnimate, typography],
 };

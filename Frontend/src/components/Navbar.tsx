@@ -26,7 +26,8 @@ const navItems: NavItem[] = [
   { num: "/01", label: "Home", href: "#home" },
   { num: "/02", label: "About", href: "#about" },
   { num: "/03", label: "Affiliates", page: "affiliate" },
-  { num: "/04", label: "Contact", href: "#contact" },
+  { num: "/04", label: "Blog", href: "/blog" },
+  { num: "/05", label: "Contact", href: "#contact" },
 ];
 
 const Navbar = () => {

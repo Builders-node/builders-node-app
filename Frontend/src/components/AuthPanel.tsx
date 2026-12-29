@@ -23,7 +23,7 @@ export function AuthPanel({ mode, setActivePage, setCurrentUserId, setCurrentUse
   const isLogin = mode === 'login';
   // Setup and reset are the same mechanic: a token from an email + a new password.
   const isTokenPassword = isSetup || isReset;
-  const googleEnabled = Boolean(import.meta.env.VITE_GOOGLE_CLIENT_ID);
+  const googleEnabled = Boolean(process.env.VITE_GOOGLE_CLIENT_ID);
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');

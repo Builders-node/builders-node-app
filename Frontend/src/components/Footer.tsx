@@ -127,9 +127,11 @@ const Footer = ({ showEvents = true, comeBuild = false }: FooterProps = {}) => {
             </h4>
             <div className="space-y-3">
               {[
-                { label: "Home", href: "#home" },
-                { label: "About", href: "#about" },
-                ...(showEvents ? [{ label: "Events", href: "#events" }] : []),
+                // From the root, so they work from the blog and /affiliate too.
+                { label: "Home", href: "/#home" },
+                { label: "About", href: "/#about" },
+                ...(showEvents ? [{ label: "Events", href: "/#events" }] : []),
+                { label: "Blog", href: "/blog" },
                 { label: "Privacy Policy", href: "/privacy.html" },
                 { label: "Terms of Service", href: "/terms.html" },
               ].map((link) => (

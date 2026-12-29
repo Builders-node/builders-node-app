@@ -1,5 +1,4 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
-import { removePrerender } from '@/lib/prerender';
 
 type Props = { children: ReactNode };
 type State = { failed: boolean };
@@ -27,8 +26,6 @@ export class ErrorBoundary extends Component<Props, State> {
   componentDidCatch(error: Error, info: ErrorInfo) {
     // Still reach the console, so the cause isn't swallowed along with the crash.
     console.error('Render error caught by ErrorBoundary', error, info.componentStack);
-    // The prerendered copy of the page would otherwise sit over this screen.
-    removePrerender();
   }
 
   render() {

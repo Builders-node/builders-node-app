@@ -1,9 +1,8 @@
 # Builders Node — https://buildersnode.com
 #
 # Search engines and AI assistants are welcome on the public pages: the
-# homepage, /apply, /affiliate and the legal pages. Each is served as real
-# HTML (prerendered at build time), and /llms.txt summarises the site for
-# language models.
+# homepage, /apply, /affiliate, the blog and the legal pages, all served as
+# server-rendered HTML. /llms.txt summarises the site for language models.
 
 User-agent: *
 Allow: /
@@ -35,8 +34,5 @@ Disallow: /guide-file
 # The application thank-you page. Kept out of the index so organic arrivals
 # can't land on a conversion URL that ad platforms count as a completed apply.
 Disallow: /apply-thanks
-
-# The bare app shell — every non-public path is served from it.
-Disallow: /app.html
 
 Sitemap: https://buildersnode.com/sitemap.xml

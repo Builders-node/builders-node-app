@@ -1,15 +1,11 @@
 /**
- * Search and share metadata for the public pages — one place, read by two:
- *
- *  - App.tsx, which swaps the head on client-side navigation (tabs, history,
- *    and crawlers that run JavaScript);
- *  - the build's prerender step (scripts/prerender.mjs, via
- *    src/entry-prerender.tsx), which writes each public page out as real HTML
- *    with its own head, so crawlers that don't run JavaScript — Bing, social
- *    previews, AI assistants — read the same page a visitor sees.
+ * Search and share metadata for the public pages, in one place. Read by the
+ * Next.js routes (metadata, JSON-LD, sitemap, llms.txt) and by App.tsx, which
+ * swaps the head when the member app moves between views on the client.
  *
  * Only metadata lives here. The visible copy stays in the page components.
  */
+import type { Metadata } from 'next';
 import type { FAQ } from '@/components/FAQSection';
 
 export const SITE_ORIGIN = 'https://buildersnode.com';
@@ -23,13 +19,11 @@ export const SAME_AS = [
   'https://t.me/buildersnodecom',
 ];
 
-/** The pages that are prerendered and listed in the sitemap. */
+/** The server-rendered marketing pages, each listed in the sitemap. */
 export type PublicRoute = 'landing' | 'apply' | 'affiliate';
 
 export type RouteMeta = {
   path: string;
-  /** The output file the prerender writes, relative to dist/. */
-  file: string;
   title: string;
   description: string;
   /** Breadcrumb label; the homepage has none. */
@@ -41,7 +35,6 @@ export type RouteMeta = {
 export const ROUTES: Record<PublicRoute, RouteMeta> = {
   landing: {
     path: '/',
-    file: 'index.html',
     title: 'Coliving for Founders in Próspera, Roatán — Builders Node',
     description:
       'Coliving community for founders, builders and creators in Próspera on Roatán, Honduras. Private apartment, coworking, pool and gym for $999/month. Stays of 1+ month.',
@@ -50,7 +43,6 @@ export const ROUTES: Record<PublicRoute, RouteMeta> = {
   },
   apply: {
     path: '/apply',
-    file: 'apply.html',
     title: 'Apply for Founder Coliving in Próspera — Builders Node',
     description:
       'Apply to Builders Node, a coliving community in Próspera for builders, founders and content creators. Five minutes; every application is read by a person.',
@@ -60,7 +52,6 @@ export const ROUTES: Record<PublicRoute, RouteMeta> = {
   },
   affiliate: {
     path: '/affiliate',
-    file: 'affiliate.html',
     title: 'Affiliate Program: Refer Founders to Coliving in Próspera — Builders Node',
     description:
       'Earn a reward for every founder you send to Builders Node, a coliving community in Próspera. Sign up, share your link, get paid when they join.',
@@ -202,4 +193,159 @@ export function structuredData(route: PublicRoute, opts: { faq?: FAQ[] } = {}): 
   }
 
   return { '@context': 'https://schema.org', '@graph': graph };
+}
+
+/** Next.js metadata for a marketing page: title, description, canonical, social. */
+export function pageMetadata(route: PublicRoute): Metadata {
+  const meta = ROUTES[route];
+  return {
+    title: meta.title,
+    description: meta.description,
+    alternates: {
+      canonical: meta.path,
+      // One English site, written for these regions. All point at the same URL.
+      languages: Object.fromEntries(HREFLANGS.map((lang) => [lang, meta.path])),
+    },
+    robots: INDEXABLE_ROBOTS,
+    openGraph: { url: meta.path, title: meta.title, description: meta.description },
+    twitter: { title: meta.title, description: meta.description },
+  };
+}
+
+export const HREFLANGS = ['en', 'en-US', 'en-CA', 'en-GB', 'en-AU', 'x-default'];
+
+export const INDEXABLE_ROBOTS: Metadata['robots'] = {
+  index: true,
+  follow: true,
+  googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 },
+};
+
+/** JSON-LD as a script tag's contents, safe against `</script>` in any string. */
+export function jsonLdString(data: object): string {
+  return JSON.stringify(data).replace(/</g, '\\u003c');
+}
+
+// --- Blog --------------------------------------------------------------------
+
+export const BLOG = {
+  path: '/blog',
+  title: 'Blog: Coliving, Próspera and Building a Startup Abroad — Builders Node',
+  description:
+    'Guides from Builders Node on coliving for founders, life and business in Próspera, getting to Roatán from the US and Canada, and building a company abroad.',
+};
+
+type PostLike = { slug: string; title: string; description: string; date: string; updated?: string; tags: string[] };
+
+const blogPostUrl = (slug: string) => `${SITE_ORIGIN}${BLOG.path}/${slug}`;
+
+const publisherRef = () => ({ '@id': ORG_ID });
+
+export function blogIndexMetadata(): Metadata {
+  return {
+    title: BLOG.title,
+    description: BLOG.description,
+    alternates: {
+      canonical: BLOG.path,
+      languages: Object.fromEntries(HREFLANGS.map((lang) => [lang, BLOG.path])),
+      types: { 'application/rss+xml': `${BLOG.path}/rss.xml` },
+    },
+    robots: INDEXABLE_ROBOTS,
+    openGraph: { url: BLOG.path, title: BLOG.title, description: BLOG.description },
+    twitter: { title: BLOG.title, description: BLOG.description },
+  };
+}
+
+export function blogPostMetadata(post: PostLike): Metadata {
+  const url = `${BLOG.path}/${post.slug}`;
+  const title = `${post.title} — Builders Node`;
+  return {
+    title,
+    description: post.description,
+    keywords: post.tags.length ? post.tags.join(', ') : undefined,
+    alternates: { canonical: url, languages: Object.fromEntries(HREFLANGS.map((lang) => [lang, url])) },
+    robots: INDEXABLE_ROBOTS,
+    openGraph: {
+      type: 'article',
+      url,
+      title,
+      description: post.description,
+      publishedTime: post.date,
+      modifiedTime: post.updated ?? post.date,
+      tags: post.tags,
+    },
+    twitter: { title, description: post.description },
+  };
+}
+
+export function blogIndexData(posts: PostLike[]): object {
+  const url = SITE_ORIGIN + BLOG.path;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Blog',
+        '@id': `${url}#blog`,
+        url,
+        name: `${SITE_NAME} Blog`,
+        description: BLOG.description,
+        inLanguage: 'en',
+        publisher: publisherRef(),
+        blogPost: posts.map((post) => ({
+          '@type': 'BlogPosting',
+          headline: post.title,
+          url: blogPostUrl(post.slug),
+          datePublished: post.date,
+          dateModified: post.updated ?? post.date,
+        })),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: SITE_NAME, item: `${SITE_ORIGIN}/` },
+          { '@type': 'ListItem', position: 2, name: 'Blog', item: url },
+        ],
+      },
+    ],
+  };
+}
+
+export function blogPostData(post: PostLike): object {
+  const url = blogPostUrl(post.slug);
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': ORG_ID,
+        name: SITE_NAME,
+        url: `${SITE_ORIGIN}/`,
+        logo: { '@type': 'ImageObject', url: `${SITE_ORIGIN}/icon-512.png`, width: 512, height: 512 },
+        sameAs: SAME_AS,
+      },
+      {
+        '@type': 'BlogPosting',
+        '@id': `${url}#article`,
+        headline: post.title,
+        description: post.description,
+        url,
+        mainEntityOfPage: url,
+        datePublished: post.date,
+        dateModified: post.updated ?? post.date,
+        inLanguage: 'en',
+        keywords: post.tags.join(', '),
+        image: OG_IMAGE,
+        author: publisherRef(),
+        publisher: publisherRef(),
+        isPartOf: { '@id': `${SITE_ORIGIN}${BLOG.path}#blog` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: SITE_NAME, item: `${SITE_ORIGIN}/` },
+          { '@type': 'ListItem', position: 2, name: 'Blog', item: SITE_ORIGIN + BLOG.path },
+          { '@type': 'ListItem', position: 3, name: post.title, item: url },
+        ],
+      },
+    ],
+  };
 }

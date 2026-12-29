@@ -1,4 +1,4 @@
-# Production stack: API (NestJS) + web (static React). Database is external
+# Production stack: API (NestJS) + web (Next.js). Database is external
 # (Supabase / any Postgres) via DATABASE_URL + DIRECT_URL.
 # Usage:
 #   cp .env.example .env   # fill in secrets + Postgres URLs

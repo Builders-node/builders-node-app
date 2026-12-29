@@ -28,7 +28,7 @@ type GoogleSignInButtonProps = {
 };
 
 export function GoogleSignInButton({ onCredential, text = 'continue_with' }: GoogleSignInButtonProps) {
-  const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID as string | undefined;
+  const clientId = process.env.VITE_GOOGLE_CLIENT_ID || undefined;
   const containerRef = useRef<HTMLDivElement>(null);
   const callbackRef = useRef(onCredential);
   callbackRef.current = onCredential;
@@ -76,7 +76,7 @@ export function GoogleSignInButton({ onCredential, text = 'continue_with' }: Goo
    * identical to a working one, so say so where only developers will see it.
    */
   useEffect(() => {
-    if (!clientId && import.meta.env.DEV) {
+    if (!clientId && process.env.NODE_ENV !== 'production') {
       console.warn(
         '[GoogleSignInButton] VITE_GOOGLE_CLIENT_ID is not set — the Google button is hidden. ' +
           'See Frontend/.env.example; the same value must also be set as GOOGLE_CLIENT_ID on the API.',

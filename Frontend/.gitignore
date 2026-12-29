@@ -1,1 +1,2 @@
-.prerender
+.next/
+next-env.d.ts

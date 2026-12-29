@@ -1,4 +1,6 @@
-/** Also preloaded from index.html, so it can paint before any script runs. */
+import { useEffect, useState } from "react";
+
+/** Also preloaded by the homepage route, so it can paint before any script runs. */
 export const HERO_POSTER = "/media/hero-poster.jpg";
 
 /**
@@ -7,8 +9,8 @@ export const HERO_POSTER = "/media/hero-poster.jpg";
  * Not with Data Saver on — the visitor has asked for exactly this kind of
  * download to be skipped, and the poster says the same thing for free. Not
  * with reduced motion either: a full-screen moving background is the motion
- * that setting is about. Read once at render; neither changes mid-visit often
- * enough to be worth listening for.
+ * that setting is about. Read once, after hydration — the server can't know
+ * either, so it renders the poster alone and the video joins on the client.
  */
 function wantsVideo(): boolean {
   if (typeof window === "undefined") return false;
@@ -31,6 +33,9 @@ function wantsVideo(): boolean {
  *    with the page's own scripts and fonts on a phone connection.
  */
 export function HeroVideo() {
+  const [playVideo, setPlayVideo] = useState(false);
+  useEffect(() => setPlayVideo(wantsVideo()), []);
+
   return (
     <>
       {/* Poster as a background too: shown until the video plays, when it
@@ -40,7 +45,7 @@ export function HeroVideo() {
         style={{ backgroundImage: `url('${HERO_POSTER}')` }}
       />
 
-      {wantsVideo() ? (
+      {playVideo ? (
         <video
           autoPlay
           muted

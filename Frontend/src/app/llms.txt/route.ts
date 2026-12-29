@@ -1,0 +1,36 @@
+import { getAllPosts } from '@/lib/blog';
+import { MAIN_FAQ } from '@/components/MainFaq';
+import { BLOG, CONTACT_EMAIL, ROUTES, SAME_AS, SITE_NAME, SITE_ORIGIN, type PublicRoute } from '@/seo/site';
+
+/** /llms.txt (https://llmstxt.org): the site in brief, for AI assistants. */
+export const dynamic = 'force-static';
+
+export function GET() {
+  const posts = getAllPosts();
+  const lines = [
+    `# ${SITE_NAME}`,
+    '',
+    `> ${ROUTES.landing.description}`,
+    '',
+    '## Pages',
+    '',
+    ...(Object.keys(ROUTES) as PublicRoute[]).map(
+      (route) => `- [${ROUTES[route].title}](${SITE_ORIGIN}${ROUTES[route].path}): ${ROUTES[route].description}`,
+    ),
+    '',
+    '## Blog',
+    '',
+    `- [Blog](${SITE_ORIGIN}${BLOG.path}): ${BLOG.description}`,
+    ...posts.map((post) => `- [${post.title}](${SITE_ORIGIN}${BLOG.path}/${post.slug}): ${post.description}`),
+    '',
+    '## FAQ',
+    '',
+    ...MAIN_FAQ.flatMap((item) => [`### ${item.q}`, '', item.a, '']),
+    '## Contact',
+    '',
+    `- Email: ${CONTACT_EMAIL}`,
+    ...SAME_AS.map((url) => `- ${url}`),
+    '',
+  ];
+  return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+}
