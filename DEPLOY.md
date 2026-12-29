@@ -7,7 +7,7 @@ Three moving parts:
 | Part | Tech | Runtime | Notes |
 |------|------|---------|-------|
 | **API** (`Backend/`) | NestJS + Prisma | Node.js server | REST API on port `3000` |
-| **Web** (`Frontend/`) | React + Vite | Static files | SPA served by any static host / nginx |
+| **Web** (`Frontend/`) | Next.js | Node.js server (Vercel) | Server-rendered marketing pages + blog; member/admin app client-side |
 | **Database** | Postgres (Supabase or any) | Managed / external | via `DATABASE_URL` + `DIRECT_URL` |
 
 The browser loads the static **Web** app, which calls the **API** at `VITE_API_BASE_URL`.
@@ -46,8 +46,8 @@ docker-compose.yml       Local-dev Postgres (use for local development)
 | `GOOGLE_CLIENT_ID` | no | Google login (empty = disabled) |
 | `PROSPERA_SUB_API_KEY` | no | server-side secret — never expose to the browser |
 
-**Web** (`Frontend/.env`) — see `Frontend/.env.example`. These are **build-time** (Vite
-inlines them), so they must be set when you build the web image, not at runtime:
+**Web** (`Frontend/.env`) — see `Frontend/.env.example`. These are **build-time** (next.config.mjs
+inlines them into the client bundle; the VITE_ names are kept from the Vite days), so they must be set when you build the web image, not at runtime:
 
 | Var | Purpose |
 |-----|---------|
@@ -74,10 +74,13 @@ docker compose -f docker-compose.prod.yml up -d --build
   - Build: `npm ci && npm run build`
   - Start: `npm run prisma:deploy && npm run start:prod`
   - Set all `Backend/.env` vars, including `DATABASE_URL` (pooled) + `DIRECT_URL` (direct).
-- **Web** on Vercel / Netlify / Cloudflare Pages:
-  - Root: `Frontend/` · Build: `npm run build` · Output: `dist`
-  - Set `VITE_API_BASE_URL` + `VITE_GOOGLE_CLIENT_ID` as build env vars.
-  - Add an SPA rewrite (all paths → `/index.html`) so `/apply` deep links work.
+- **Web** on Vercel (or any host that runs Next.js):
+  - Root: `Frontend/` · Framework: Next.js (set in `vercel.json`) · Build: `npm run build`
+  - Set `VITE_API_BASE_URL` + `VITE_GOOGLE_CLIENT_ID` (+ `VITE_MAIN_SITE_URL`) as build env vars.
+  - Routing is Next.js: `/`, `/apply`, `/affiliate` and `/blog` are server-rendered; every
+    other path is the member/admin app (`src/app/[...slug]`). `ca.buildersnode.com` is
+    mapped onto `/ca` by `src/proxy.ts`.
+  - Blog posts are Markdown files in `Frontend/content/blog/` — add a file, deploy.
 
 ## Pre-flight checklist
 
@@ -183,7 +186,7 @@ header actually deindexes. To let the subdomain be indexed later, drop the
 `headers` block and the meta rewrite in `src/sites/ca/CaSite.tsx`, and give it a
 canonical of its own.
 
-**Working on it locally.** `http://localhost:5173/?site=ca` renders the CA site
+**Working on it locally.** `http://ca.localhost:5173` or `http://localhost:5173/?site=ca` renders the CA site
 (the query is ignored on the apex domain, so a stray link cannot replace the
 real homepage). Set `VITE_MAIN_SITE_URL` in `Frontend/.env` to keep its buttons
 on your dev server instead of production.

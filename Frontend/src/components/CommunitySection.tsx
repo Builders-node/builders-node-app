@@ -1,5 +1,5 @@
 const textDark = "hsl(0 0% 10%)";
-const textMuted = "hsl(0 0% 45%)";
+const textMuted = "hsl(0 0% 36%)";
 const borderLight = "hsl(0 0% 10% / 0.12)";
 
 const items = [

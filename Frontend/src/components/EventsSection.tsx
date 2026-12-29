@@ -74,8 +74,8 @@ const EventCard = ({ event }: { event: EventType }) => (
       <div>
         <h3 className="text-lg md:text-xl font-light leading-tight" style={{ color: "hsl(0 0% 10%)" }}>{event.title}</h3>
         <span className="text-xs tracking-[0.2em] uppercase mt-1 block" style={{ color: "hsl(0 0% 40%)" }}>{event.category}</span>
-        <span className="text-[11px] tracking-wide mt-1 block" style={{ color: "hsl(0 0% 55%)" }}>{event.date}{event.location ? ` · ${event.location}` : ""}</span>
-        <p className="text-xs font-light mt-2 line-clamp-3" style={{ color: "hsl(0 0% 45%)" }}>{event.description}</p>
+        <span className="text-[11px] tracking-wide mt-1 block" style={{ color: "hsl(0 0% 36%)" }}>{event.date}{event.location ? ` · ${event.location}` : ""}</span>
+        <p className="text-xs font-light mt-2 line-clamp-3" style={{ color: "hsl(0 0% 36%)" }}>{event.description}</p>
       </div>
       <ArrowUpRight className="w-4 h-4 flex-shrink-0 mt-1" style={{ color: "hsl(0 0% 10%)" }} />
     </div>
@@ -114,7 +114,7 @@ const EventsSection = () => {
               onClick={() => handleTabChange(tab)}
               className="text-xs tracking-[0.2em] uppercase pb-1 transition-all border-b-2"
               style={{
-                color: activeTab === tab ? "hsl(0 0% 10%)" : "hsl(0 0% 50%)",
+                color: activeTab === tab ? "hsl(0 0% 10%)" : "hsl(0 0% 36%)",
                 borderColor: activeTab === tab ? "hsl(0 0% 10%)" : "transparent",
               }}
             >

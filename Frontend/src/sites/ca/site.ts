@@ -30,7 +30,7 @@ const CA_DEV_HOST = 'ca.localhost';
  * Overridable so the site can be worked on locally against a dev server —
  * without it, every button on localhost would jump to production.
  */
-const MAIN_SITE_URL = (import.meta.env.VITE_MAIN_SITE_URL ?? 'https://buildersnode.com').replace(/\/+$/, '');
+const MAIN_SITE_URL = (process.env.VITE_MAIN_SITE_URL || 'https://buildersnode.com').replace(/\/+$/, '');
 
 /**
  * True when this document is being served as the CA site.

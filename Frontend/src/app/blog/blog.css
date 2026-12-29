@@ -1,0 +1,25 @@
+/* Article typography on top of @tailwindcss/typography, in the site's palette. */
+.blog-prose.prose {
+  --tw-prose-body: hsl(0 0% 18%);
+  --tw-prose-headings: hsl(0 0% 10%);
+  --tw-prose-links: #c2410c;
+  --tw-prose-bold: hsl(0 0% 10%);
+  --tw-prose-bullets: #ea5404;
+  --tw-prose-counters: #ea5404;
+  --tw-prose-quotes: hsl(0 0% 10%);
+  --tw-prose-quote-borders: #ea5404;
+  --tw-prose-hr: hsl(0 0% 10% / 0.12);
+}
+.blog-prose h2,
+.blog-prose h3 {
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  scroll-margin-top: 96px;
+}
+.blog-prose h2 { font-size: 2rem; line-height: 1.15; margin-top: 2.4em; }
+.blog-prose p,
+.blog-prose li { font-weight: 300; }
+.blog-prose strong { font-weight: 600; }
+.blog-prose a { color: #B13B0A; font-weight: 500; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.blog-prose .heading-anchor { color: inherit; text-decoration: none; }
+.blog-prose .heading-anchor:hover::after { content: ' #'; color: #ea5404; }

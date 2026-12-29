@@ -7,10 +7,12 @@ import { ADMIN_SUB_PAGES, canonicalPathFor, pageForPath, pathForPage, type PageI
 import { ApiError, isTokenExpired } from './lib/api';
 import { useProfile } from './lib/queries';
 import { queryClient } from './lib/queryClient';
+import { MAIN_FAQ } from './components/MainFaq';
+import { ROUTES, SITE_NAME, SITE_ORIGIN, structuredData, type PublicRoute } from './seo/site';
 
 // Eager: the member home is the first paint after login, so lazy-loading it
 // would only add a round trip to the most common path.
-import { Profile } from './pages/Profile';
+import { Profile } from './views/Profile';
 
 /**
  * Everything else is split out. A member never opens the admin panel, an admin
@@ -21,32 +23,31 @@ import { Profile } from './pages/Profile';
  * exports, and only the explicit `.then(m => ({ default: m.X }))` form lets
  * TypeScript keep each component's prop types.
  */
-const AdminDashboard = lazy(() => import('./pages/AdminDashboard').then((m) => ({ default: m.AdminDashboard })));
-const AllUsers = lazy(() => import('./pages/AllUsers').then((m) => ({ default: m.AllUsers })));
-const Units = lazy(() => import('./pages/Units').then((m) => ({ default: m.Units })));
-const Landing = lazy(() => import('./pages/Landing').then((m) => ({ default: m.Landing })));
-const Apply = lazy(() => import('./pages/Apply').then((m) => ({ default: m.Apply })));
-const ApplyThanks = lazy(() => import('./pages/ApplyThanks').then((m) => ({ default: m.ApplyThanks })));
-const Affiliate = lazy(() => import('./pages/Affiliate').then((m) => ({ default: m.Affiliate })));
-const Guide = lazy(() => import('./pages/Guide').then((m) => ({ default: m.Guide })));
-const AffiliateHub = lazy(() => import('./pages/AffiliateHub').then((m) => ({ default: m.AffiliateHub })));
-const AdminLogin = lazy(() => import('./pages/AdminLogin').then((m) => ({ default: m.AdminLogin })));
-const Security = lazy(() => import('./pages/Security').then((m) => ({ default: m.Security })));
-const Resources = lazy(() => import('./pages/Resources').then((m) => ({ default: m.Resources })));
-const Community = lazy(() => import('./pages/Community').then((m) => ({ default: m.Community })));
-const MyProfile = lazy(() => import('./pages/MyProfile').then((m) => ({ default: m.MyProfile })));
-const Pass = lazy(() => import('./pages/Pass').then((m) => ({ default: m.Pass })));
-const VerifyEmail = lazy(() => import('./pages/VerifyEmail').then((m) => ({ default: m.VerifyEmail })));
-const NotFound = lazy(() => import('./pages/NotFound').then((m) => ({ default: m.NotFound })));
+const AdminDashboard = lazy(() => import('./views/AdminDashboard').then((m) => ({ default: m.AdminDashboard })));
+const AllUsers = lazy(() => import('./views/AllUsers').then((m) => ({ default: m.AllUsers })));
+const Units = lazy(() => import('./views/Units').then((m) => ({ default: m.Units })));
+const Landing = lazy(() => import('./views/Landing').then((m) => ({ default: m.Landing })));
+const Apply = lazy(() => import('./views/Apply').then((m) => ({ default: m.Apply })));
+const ApplyThanks = lazy(() => import('./views/ApplyThanks').then((m) => ({ default: m.ApplyThanks })));
+const Affiliate = lazy(() => import('./views/Affiliate').then((m) => ({ default: m.Affiliate })));
+const Guide = lazy(() => import('./views/Guide').then((m) => ({ default: m.Guide })));
+const AffiliateHub = lazy(() => import('./views/AffiliateHub').then((m) => ({ default: m.AffiliateHub })));
+const AdminLogin = lazy(() => import('./views/AdminLogin').then((m) => ({ default: m.AdminLogin })));
+const Security = lazy(() => import('./views/Security').then((m) => ({ default: m.Security })));
+const Resources = lazy(() => import('./views/Resources').then((m) => ({ default: m.Resources })));
+const Community = lazy(() => import('./views/Community').then((m) => ({ default: m.Community })));
+const MyProfile = lazy(() => import('./views/MyProfile').then((m) => ({ default: m.MyProfile })));
+const Pass = lazy(() => import('./views/Pass').then((m) => ({ default: m.Pass })));
+const VerifyEmail = lazy(() => import('./views/VerifyEmail').then((m) => ({ default: m.VerifyEmail })));
+const NotFound = lazy(() => import('./views/NotFound').then((m) => ({ default: m.NotFound })));
 
 const ADMIN_ROLES = ['SUPER_ADMIN', 'MODERATOR', 'COMMUNITY_LEADER'];
 
-const SITE_NAME = 'Builders Node';
 const PAGE_TITLES: Partial<Record<PageId, string>> = {
-  landing: 'Builders Node — Startup Society in Próspera',
-  apply: 'Apply — Builders Node',
+  landing: ROUTES.landing.title,
+  apply: ROUTES.apply.title,
   applyThanks: 'Thank you — Builders Node',
-  affiliate: 'Affiliate programme — Builders Node',
+  affiliate: ROUTES.affiliate.title,
   guide: 'The private guide — Builders Node',
   login: 'Log in — Builders Node',
   signup: 'Create your account — Builders Node',
@@ -83,7 +84,6 @@ const PAGE_TITLES: Partial<Record<PageId, string>> = {
   notFound: 'Page not found — Builders Node',
 };
 
-const SITE_ORIGIN = 'https://buildersnode.com';
 
 /**
  * The pages a search engine should know about. Each is canonical at its own
@@ -94,18 +94,17 @@ const PUBLIC_PAGES: PageId[] = ['landing', 'apply', 'affiliate', 'applyThanks', 
 
 /**
  * Descriptions for the public pages that are worth a search snippet of their
- * own. The landing keeps index.html's (read back below), which is written for
- * it; every other view falls back to the same.
+ * own, from src/seo/site.ts (the same text the server-rendered routes carry).
+ * Every other view falls back to index.html's, read back below.
  */
 const PAGE_DESCRIPTIONS: Partial<Record<PageId, string>> = {
-  apply:
-    'Apply to Builders Node, a startup society in Próspera for builders, founders and content creators. Five minutes; every application is read by a person.',
-  affiliate:
-    'Earn a reward for every founder you send to Builders Node, a startup society in Próspera. Sign up, share your link, get paid when they join.',
+  landing: ROUTES.landing.description,
+  apply: ROUTES.apply.description,
+  affiliate: ROUTES.affiliate.description,
 };
 
 /** Pages whose og:url should be their own address rather than the homepage. */
-const OG_URL_PAGES: PageId[] = ['landing', 'apply', 'affiliate'];
+const OG_URL_PAGES: PageId[] = Object.keys(ROUTES) as PublicRoute[];
 
 /**
  * index.html's own values, read once so a view without an override can put
@@ -116,6 +115,29 @@ const HEAD_DEFAULTS = {
   description: document.querySelector<HTMLMetaElement>('meta[name="description"]')?.content ?? '',
   robots: document.querySelector<HTMLMetaElement>('meta[name="robots"]')?.content ?? 'index, follow',
 };
+
+const INDEXABLE = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+
+/**
+ * The tab title for the current view.
+ *
+ * Next.js renders the route's own <title> and may write it again after App has
+ * set its view title (its metadata resolves on its own schedule, and App moves
+ * between views without Next knowing). So the title App wants is kept here,
+ * and put back whenever something else rewrites it.
+ */
+let wantedTitle: string | null = null;
+let titleObserver: MutationObserver | null = null;
+function setDocumentTitle(title: string) {
+  wantedTitle = title;
+  if (document.title !== title) document.title = title;
+  if (!titleObserver) {
+    titleObserver = new MutationObserver(() => {
+      if (wantedTitle && document.title !== wantedTitle) document.title = wantedTitle;
+    });
+    titleObserver.observe(document.head, { subtree: true, childList: true, characterData: true });
+  }
+}
 
 function setHeadAttr(selector: string, attr: 'content' | 'href', value: string) {
   document.querySelector(selector)?.setAttribute(attr, value);
@@ -179,19 +201,35 @@ function App() {
   // Per-view head for tabs, history, and JS-rendering crawlers: the title,
   // the canonical URL, the description and og:url, and noindex on a 404.
   useEffect(() => {
-    document.title = PAGE_TITLES[activePage] ?? SITE_NAME;
+    setDocumentTitle(PAGE_TITLES[activePage] ?? SITE_NAME);
 
     const isPublic = PUBLIC_PAGES.includes(activePage);
     setHeadAttr('link[rel="canonical"]', 'href', SITE_ORIGIN + (isPublic ? pathForPage(activePage) : '/'));
     setHeadAttr('meta[name="description"]', 'content', PAGE_DESCRIPTIONS[activePage] ?? HEAD_DEFAULTS.description);
-    setHeadAttr(
-      'meta[property="og:url"]',
-      'content',
-      SITE_ORIGIN + (OG_URL_PAGES.includes(activePage) ? pathForPage(activePage) : '/'),
-    );
+    const shareUrl = SITE_ORIGIN + (OG_URL_PAGES.includes(activePage) ? pathForPage(activePage) : '/');
+    setHeadAttr('meta[property="og:url"]', 'content', shareUrl);
+    const shareTitle = PAGE_TITLES[OG_URL_PAGES.includes(activePage) ? activePage : 'landing'] ?? SITE_NAME;
+    const shareDescription = PAGE_DESCRIPTIONS[OG_URL_PAGES.includes(activePage) ? activePage : 'landing'] ?? HEAD_DEFAULTS.description;
+    setHeadAttr('meta[property="og:title"]', 'content', shareTitle);
+    setHeadAttr('meta[name="twitter:title"]', 'content', shareTitle);
+    setHeadAttr('meta[property="og:description"]', 'content', shareDescription);
+    setHeadAttr('meta[name="twitter:description"]', 'content', shareDescription);
+    // The server-rendered pages carry their own JSON-LD; keep it matching the page
+    // after a client-side move between them.
+    const ldScript = document.querySelector('script[type="application/ld+json"]');
+    if (ldScript && OG_URL_PAGES.includes(activePage)) {
+      const route = activePage as PublicRoute;
+      ldScript.textContent = JSON.stringify(structuredData(route, { faq: route === 'landing' ? MAIN_FAQ : undefined }));
+    }
     // A 404 served as a 200 (all an SPA can do) is a "soft 404" to Google;
     // noindex is what keeps it from being indexed as a real page.
-    setHeadAttr('meta[name="robots"]', 'content', activePage === 'notFound' ? 'noindex' : HEAD_DEFAULTS.robots);
+    // The public pages are indexable whatever file the visit started on — the
+    // app shell (app.html) is noindex, and a client-side move keeps its head.
+    setHeadAttr(
+      'meta[name="robots"]',
+      'content',
+      activePage === 'notFound' ? 'noindex' : OG_URL_PAGES.includes(activePage) ? INDEXABLE : HEAD_DEFAULTS.robots,
+    );
   }, [activePage]);
 
   // Keep the address bar in sync with the active page so every view is

@@ -31,7 +31,7 @@ type GuideCtaProps = {
   description?: string | null;
 };
 
-const CA_HEADING = 'Get the complete Buildersnode founder guide';
+const CA_HEADING = 'Get the complete Builders Node founder guide';
 const CA_DESCRIPTION =
   'Everything you need to know before deciding: the program, pricing, the vibe, what a day here looks like and flights from Canada.';
 

@@ -5,7 +5,7 @@ Full-stack Builders Node member/applicant account system with real local auth, a
 ## Structure
 
 - `Backend` — NestJS API with Prisma and a Postgres database (Supabase in production).
-- `Frontend` — React + Vite dashboard UI.
+- `Frontend` — Next.js web app: server-rendered marketing pages and blog, plus the member and admin app.
 
 ## Backend
 
@@ -54,7 +54,7 @@ npm run dev
 
 Open `http://localhost:5173`.
 
-If 5173 is already in use, Vite will print the next available port, such as `http://localhost:5174`.
+If 5173 is already in use, change the port in `Frontend/package.json` (`next dev -p 5173`) and add it to the API's CORS list.
 
 ## Current Integration State
 

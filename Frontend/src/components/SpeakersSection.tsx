@@ -101,7 +101,10 @@ const SpeakersSection = () => {
         </div>
 
         {/* Mobile: horizontal slider / Desktop: grid */}
-        <div className="md:hidden flex overflow-x-auto gap-4 snap-x snap-mandatory scrollbar-hide pb-4 pl-8" style={{ scrollPaddingLeft: '2rem' }}>
+        <div tabIndex={0}
+          role="region"
+          aria-label="Speakers"
+          className="md:hidden flex overflow-x-auto gap-4 snap-x snap-mandatory scrollbar-hide pb-4 pl-8" style={{ scrollPaddingLeft: '2rem' }}>
           {speakers.map((speaker, i) => {
             const gradients = [
               "linear-gradient(135deg, hsl(350 60% 40%), hsl(280 40% 30%))",

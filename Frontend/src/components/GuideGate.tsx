@@ -8,7 +8,7 @@ import { storedCampaignCode } from '@/lib/campaign';
 import logo from '@/assets/logo.svg';
 
 const textDark = 'hsl(0 0% 10%)';
-const textMuted = 'hsl(0 0% 45%)';
+const textMuted = 'hsl(0 0% 36%)';
 const accent = '#EA5404';
 
 /**
@@ -155,7 +155,7 @@ export function GuideGate({ site, homeHref, applyHref }: GuideGateProps) {
       style={{ minHeight: '100vh', backgroundColor: 'hsl(30 30% 96%)', color: textDark }}
     >
       <header className="border-b" style={{ borderColor: 'hsl(0 0% 88%)' }}>
-        <div className="flex items-center justify-between px-6 sm:px-10 md:px-12" style={{ height: 68 }}>
+        <div className="flex items-center justify-between px-8 md:px-12" style={{ height: 68 }}>
           <a href={homeHref} className="flex items-center" aria-label="Builders Node">
             <img src={logo} alt="Builders Node" className="h-6 w-auto" />
           </a>
@@ -177,7 +177,7 @@ export function GuideGate({ site, homeHref, applyHref }: GuideGateProps) {
           </p>
         </main>
       ) : (
-        <main className="px-6 sm:px-10 md:px-12 py-16 sm:py-24">
+        <main className="px-8 md:px-12 py-16 sm:py-24">
           <div className="max-w-md mx-auto text-center">
             <div
               className="mx-auto mb-7 flex items-center justify-center rounded-full"
@@ -238,7 +238,7 @@ export function GuideGate({ site, homeHref, applyHref }: GuideGateProps) {
 
             <div className="my-10 flex items-center gap-4">
               <span className="h-px flex-1" style={{ backgroundColor: 'hsl(0 0% 10% / 0.12)' }} />
-              <span className="text-xs tracking-[0.2em] uppercase" style={{ color: textMuted }}>
+              <span className="text-xs tracking-[0.25em] uppercase" style={{ color: textMuted }}>
                 No key?
               </span>
               <span className="h-px flex-1" style={{ backgroundColor: 'hsl(0 0% 10% / 0.12)' }} />

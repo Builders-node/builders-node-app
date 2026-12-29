@@ -90,7 +90,10 @@ const WeekSection = () => {
 
       <div
         ref={sliderRef}
-        className="flex gap-5 overflow-x-auto pb-4 snap-x snap-mandatory scroll-pl-8 md:scroll-pl-12"
+        tabIndex={0}
+          role="region"
+          aria-label="A week at Builders Node"
+          className="flex gap-5 overflow-x-auto pb-4 snap-x snap-mandatory scroll-pl-8 md:scroll-pl-12"
         style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
       >
         <div className="flex-shrink-0 w-3 md:w-7" />
@@ -99,7 +102,7 @@ const WeekSection = () => {
             <div className="rounded-2xl overflow-hidden aspect-[3/4]">
               <img src={item.image} alt={item.moment} loading="lazy" decoding="async" className="w-full h-full object-cover" />
             </div>
-            <p className="mt-5 text-[11px] tracking-[0.2em] uppercase" style={{ color: "hsl(16 90% 45%)" }}>
+            <p className="mt-5 text-[11px] tracking-[0.2em] uppercase" style={{ color: "hsl(16 90% 38%)" }}>
               {item.day}
             </p>
             <p className="mt-2 text-xl md:text-2xl font-light" style={{ color: textDark }}>

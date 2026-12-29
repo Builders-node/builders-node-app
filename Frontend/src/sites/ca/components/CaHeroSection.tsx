@@ -27,10 +27,10 @@ const CaHeroSection = ({ onRequestGuide }: CaHeroSectionProps) => {
         {/* The offer up top, what the month is actually like underneath — and
             no price: the guide block right below is what this landing asks for. */}
         <h1 ref={titleRef} className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.75rem] font-light leading-[1.05] text-white max-w-4xl tracking-tight">
-          Spend the winter at Buildersnode
+          Spend the winter at Builders Node
         </h1>
         <p className="text-base md:text-lg text-white/70 max-w-2xl leading-relaxed">
-          A community of founders in the world&apos;s first startup city
+          A community of founders in Próspera, a startup city on Roatán
         </p>
         {/* Two ways in, ranked. The guide is the cheap first step and the ask
             this landing is built around; applying is the commitment, so it sits

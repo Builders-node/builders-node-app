@@ -382,7 +382,7 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
             <User className="w-6 h-6" />
           </div>
           <h2 className="text-2xl sm:text-3xl font-light tracking-tight">Create your password</h2>
-          <p className="mt-3 text-sm sm:text-base" style={{ color: "hsl(0 0% 40%)" }}>
+          <p className="mt-3 text-sm sm:text-base" style={{ color: "hsl(0 0% 36%)" }}>
             Email confirmed. Set a password to finish and access your Builders Node account.
           </p>
 
@@ -423,7 +423,7 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
             <Button
               type="submit"
               disabled={isCreatingAccount}
-              className="w-full h-12 text-sm tracking-[0.15em] uppercase font-medium rounded-lg"
+              className="w-full h-12 text-xs tracking-[0.25em] uppercase font-semibold rounded-full transition-all duration-300 hover:scale-[1.02]"
               style={{ backgroundColor: "hsl(0 0% 10%)", color: "hsl(30 30% 93%)" }}
             >
               {isCreatingAccount ? (
@@ -449,7 +449,7 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
             <Mail className="w-6 h-6" />
           </div>
           <h2 className="text-2xl sm:text-3xl font-light tracking-tight">Confirm your email</h2>
-          <p className="mt-3 text-sm sm:text-base" style={{ color: "hsl(0 0% 40%)" }}>
+          <p className="mt-3 text-sm sm:text-base" style={{ color: "hsl(0 0% 36%)" }}>
             We sent a 6-digit code to <strong style={{ color: "hsl(0 0% 15%)" }}>{email}</strong>.
             Enter it below to submit your application.
           </p>
@@ -477,7 +477,7 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
             <Button
               type="submit"
               disabled={isVerifying || code.length !== 6}
-              className="w-full h-12 text-sm tracking-[0.15em] uppercase font-medium rounded-lg"
+              className="w-full h-12 text-xs tracking-[0.25em] uppercase font-semibold rounded-full transition-all duration-300 hover:scale-[1.02]"
               style={{ backgroundColor: "hsl(0 0% 10%)", color: "hsl(30 30% 93%)" }}
             >
               {isVerifying ? (
@@ -494,7 +494,7 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
           {/* A resumed application's code came in the reminder email, and
               resending needs the form this tab never saw. */}
           {resumeEmail ? null : (
-          <div className="mt-6 text-sm" style={{ color: "hsl(0 0% 45%)" }}>
+          <div className="mt-6 text-sm" style={{ color: "hsl(0 0% 36%)" }}>
             Didn&apos;t get it?{" "}
             <button
               type="button"
@@ -512,7 +512,7 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
             type="button"
             onClick={() => setStep("form")}
             className="mt-6 inline-flex items-center gap-2 text-sm"
-            style={{ color: "hsl(0 0% 45%)" }}
+            style={{ color: "hsl(0 0% 36%)" }}
           >
             <ArrowLeft className="w-4 h-4" />
             Use a different email
@@ -532,7 +532,7 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
                 Email <span className="text-red-500">*</span>
               </Label>
               <div className="relative">
-                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "hsl(0 0% 45%)" }} />
+                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "hsl(0 0% 36%)" }} />
                 <Input
                   id="email"
                   type="email"
@@ -551,7 +551,7 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
                 Full name <span className="text-red-500">*</span>
               </Label>
               <div className="relative">
-                <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "hsl(0 0% 45%)" }} />
+                <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "hsl(0 0% 36%)" }} />
                 <Input
                   id="fullname"
                   type="text"
@@ -573,7 +573,7 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
               WhatsApp number <span className="text-red-500">*</span>
             </Label>
             <div className="relative">
-              <MessageCircle className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "hsl(0 0% 45%)" }} />
+              <MessageCircle className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "hsl(0 0% 36%)" }} />
               {/* type="tel" rather than a pattern: people write +504 9999-9999,
                   00504…, or with spaces, and a browser-level rejection would
                   block the form on a number we can read perfectly well. */}
@@ -590,7 +590,7 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
                 style={{ borderColor: "hsl(0 0% 80%)", color: "hsl(0 0% 10%)" }}
               />
             </div>
-            <p className="text-xs" style={{ color: "hsl(0 0% 45%)" }}>
+            <p className="text-xs" style={{ color: "hsl(0 0% 36%)" }}>
               Include your country code — this is how we reach you about your call.
             </p>
           </div>
@@ -618,7 +618,7 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
               How long do you want to stay? <span className="text-red-500">*</span>
             </Label>
             <Select value={stayDuration} onValueChange={setStayDuration}>
-              <SelectTrigger className="border-0 bg-white shadow-sm" style={{ borderColor: "hsl(0 0% 80%)", color: "hsl(0 0% 10%)" }}>
+              <SelectTrigger aria-label="How long do you want to stay?" className="border-0 bg-white shadow-sm" style={{ borderColor: "hsl(0 0% 80%)", color: "hsl(0 0% 10%)" }}>
                 <SelectValue placeholder="Select..." />
               </SelectTrigger>
               <SelectContent>
@@ -627,7 +627,7 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
                 ))}
               </SelectContent>
             </Select>
-            <p className="text-xs" style={{ color: "hsl(0 0% 45%)" }}>The minimum stay is one month.</p>
+            <p className="text-xs" style={{ color: "hsl(0 0% 36%)" }}>The minimum stay is one month.</p>
           </div>
 
           {/* Gender */}
@@ -653,7 +653,7 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
               Membership plan <span className="text-red-500">*</span>
             </Label>
             <RadioGroup value={selectedPlan?.id ?? ""} onValueChange={setPlan} className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {plansLoading ? <p className="text-xs" style={{ color: "hsl(0 0% 45%)" }}>Loading plans…</p> : null}
+              {plansLoading ? <p className="text-xs" style={{ color: "hsl(0 0% 36%)" }}>Loading plans…</p> : null}
               {plans.map((option) => (
                 <label
                   key={option.id}
@@ -682,7 +682,7 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
             <Label className="text-sm font-medium" style={{ color: "hsl(0 0% 10%)" }}>
               Your socials
             </Label>
-            <p className="text-xs" style={{ color: "hsl(0 0% 45%)" }}>
+            <p className="text-xs" style={{ color: "hsl(0 0% 36%)" }}>
               Optional — they help us get to know you faster.
             </p>
             {/* Plain text, not type="url": the browser refuses to submit a form
@@ -717,7 +717,7 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
               How did you hear about us?
             </Label>
             <Select value={referralSource} onValueChange={setReferralSource}>
-              <SelectTrigger className="border-0 bg-white shadow-sm" style={{ borderColor: "hsl(0 0% 80%)", color: "hsl(0 0% 10%)" }}>
+              <SelectTrigger aria-label="How did you hear about us?" className="border-0 bg-white shadow-sm" style={{ borderColor: "hsl(0 0% 80%)", color: "hsl(0 0% 10%)" }}>
                 <SelectValue placeholder="Select..." />
               </SelectTrigger>
               <SelectContent>
@@ -745,7 +745,7 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
             {/* Say where it came from, so a filled-in field doesn't look like
                 something they typed and forgot. */}
             {arrivedWithReferral ? (
-              <p className="text-xs" style={{ color: "hsl(0 0% 45%)" }}>
+              <p className="text-xs" style={{ color: "hsl(0 0% 36%)" }}>
                 Filled in from the invite link you followed.
               </p>
             ) : null}
@@ -766,7 +766,7 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
               className="min-h-[120px] border-0 bg-white shadow-sm focus-visible:ring-1 resize-none"
               style={{ borderColor: "hsl(0 0% 80%)", color: "hsl(0 0% 10%)" }}
             />
-            <p className="text-xs text-right" style={{ color: "hsl(0 0% 45%)" }}>
+            <p className="text-xs text-right" style={{ color: "hsl(0 0% 36%)" }}>
               {maxChars - aboutText.length} characters left
             </p>
           </div>
@@ -775,7 +775,7 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="w-full h-12 text-sm tracking-[0.15em] uppercase font-medium rounded-lg"
+            className="w-full h-12 text-xs tracking-[0.25em] uppercase font-semibold rounded-full transition-all duration-300 hover:scale-[1.02]"
             style={{ backgroundColor: "hsl(0 0% 10%)", color: "hsl(30 30% 93%)" }}
           >
             {isSubmitting ? (

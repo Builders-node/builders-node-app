@@ -79,8 +79,9 @@
     display: inline;
   }
   /* Preflight is off, so restore its anchor reset (removes default underline).
-     Explicit Tailwind `underline` utilities still win (utilities layer). */
-  .landing-root a {
+     :where() keeps its specificity at a bare `a`, so text colour and
+     underline utilities on a link still win. */
+  :where(.landing-root) a {
     color: inherit;
     text-decoration: inherit;
   }

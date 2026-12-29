@@ -10,7 +10,7 @@ import govSecurity from "@/assets/governance-security.jpg";
 import govAccess from "@/assets/governance-access.jpg";
 
 const textDark = "hsl(0 0% 10%)";
-const textMuted = "hsl(0 0% 45%)";
+const textMuted = "hsl(0 0% 36%)";
 const borderLight = "hsl(0 0% 10% / 0.12)";
 
 const governanceItems = [
@@ -168,6 +168,7 @@ const MissionSection = ({
             </div>
             <div className="flex items-center gap-3">
               <button
+                aria-label="Scroll left"
                 onClick={() => scroll("left")}
                 className="w-10 h-10 rounded-full border flex items-center justify-center transition-all duration-300 hover:bg-[hsl(0_0%_10%)] hover:text-white"
                 style={{
@@ -179,6 +180,7 @@ const MissionSection = ({
                 <ChevronLeft className="w-4 h-4" />
               </button>
               <button
+                aria-label="Scroll right"
                 onClick={() => scroll("right")}
                 className="w-10 h-10 rounded-full border flex items-center justify-center transition-all duration-300 hover:bg-[hsl(0_0%_10%)] hover:text-white"
                 style={{
@@ -194,6 +196,9 @@ const MissionSection = ({
         </div>
         <div
           ref={sliderRef}
+          tabIndex={0}
+          role="region"
+          aria-label="How Builders Node supports builders"
           className="flex gap-5 overflow-x-auto pb-4"
           style={{
             scrollbarWidth: "none",
@@ -209,7 +214,7 @@ const MissionSection = ({
                 className="group relative rounded-2xl overflow-hidden cursor-default flex flex-col justify-between flex-shrink-0"
                 style={{
                   background: i % 2 === 0
-                    ? "linear-gradient(180deg, hsl(0 0% 8%) 0%, hsl(8 80% 30%) 50%, hsl(16 90% 45%) 100%)"
+                    ? "linear-gradient(180deg, hsl(0 0% 8%) 0%, hsl(8 80% 30%) 50%, hsl(16 90% 38%) 100%)"
                     : "linear-gradient(180deg, hsl(0 0% 8%) 0%, hsl(12 85% 35%) 60%, hsl(25 95% 55%) 100%)",
                   width: "min(420px, 75vw)",
                   height: `${governanceCardHeight}px`,
@@ -259,6 +264,7 @@ const MissionSection = ({
             </div>
             <div className="flex items-center gap-3">
               <button
+                aria-label="Scroll left"
                 onClick={() => scroll2("left")}
                 className="w-10 h-10 rounded-full border flex items-center justify-center transition-all duration-300 hover:bg-[hsl(0_0%_10%)] hover:text-white"
                 style={{
@@ -270,6 +276,7 @@ const MissionSection = ({
                 <ChevronLeft className="w-4 h-4" />
               </button>
               <button
+                aria-label="Scroll right"
                 onClick={() => scroll2("right")}
                 className="w-10 h-10 rounded-full border flex items-center justify-center transition-all duration-300 hover:bg-[hsl(0_0%_10%)] hover:text-white"
                 style={{
@@ -285,6 +292,9 @@ const MissionSection = ({
         </div>
         <div
           ref={slider2Ref}
+          tabIndex={0}
+          role="region"
+          aria-label="Startups and opportunities"
           className="flex gap-5 overflow-x-auto pb-4"
           style={{
             scrollbarWidth: "none",
@@ -302,7 +312,7 @@ const MissionSection = ({
                 className={`group relative rounded-2xl overflow-hidden flex flex-col justify-between flex-shrink-0 ${item.url ? 'cursor-pointer' : 'cursor-default'}`}
                 style={{
                   background: i % 2 === 0
-                    ? "linear-gradient(180deg, hsl(0 0% 8%) 0%, hsl(8 80% 30%) 50%, hsl(16 90% 45%) 100%)"
+                    ? "linear-gradient(180deg, hsl(0 0% 8%) 0%, hsl(8 80% 30%) 50%, hsl(16 90% 38%) 100%)"
                     : "linear-gradient(180deg, hsl(0 0% 8%) 0%, hsl(12 85% 35%) 60%, hsl(25 95% 55%) 100%)",
                   width: "min(420px, 75vw)",
                   height: "520px",

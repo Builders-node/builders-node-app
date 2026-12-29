@@ -1,6 +1,8 @@
-import { useAccountNav, useApplyNav } from "@/lib/applyNav";
+import { inAppClick, useAccountNav, useApplyNav } from "@/lib/applyNav";
 import { Mail, ArrowUpRight } from "lucide-react";
 import logo from "@/assets/logo.svg";
+import { OPEN_CONSENT_EVENT } from "@/app/_components/ConsentBanner";
+import { AUDIENCE_LINKS, COMPARE_LINKS, COUNTRY_LINKS, GLOSSARY_LINKS, GUIDE_LINKS, HUBS, type SiteLink } from "@/seo/links";
 
 const textWhite = "hsl(0 0% 100%)";
 const textWhiteMuted = "hsl(0 0% 100% / 0.6)";
@@ -20,22 +22,44 @@ type FooterProps = {
   /** `false` on pages without an events section, so the link isn't dead. */
   showEvents?: boolean;
   /**
-   * The main landing's ask: "Come build with us." with Apply, WhatsApp and
-   * the contact address, in place of the "Let's talk" line.
+   * The site's closing ask: "Come build with us." with Apply, WhatsApp and
+   * the contact address (default). `false` shows the shorter "Let's talk".
    */
   comeBuild?: boolean;
+  /** The columns of guide, comparison and glossary links. Off on the CA site,
+   * whose host doesn't serve those pages. */
+  seoLinks?: boolean;
 };
 
-const Footer = ({ showEvents = true, comeBuild = false }: FooterProps = {}) => {
+function FooterColumn({ title, links }: { title: string; links: SiteLink[] }) {
+  return (
+    <div>
+      <h4 className="text-[11px] tracking-[0.25em] uppercase mb-4" style={{ color: textWhiteMuted }}>
+        {title}
+      </h4>
+      <ul className="space-y-3 list-none p-0 m-0">
+        {links.map((link) => (
+          <li key={link.href}>
+            <a href={link.href} className="block text-sm hover:opacity-70 transition-opacity" style={{ color: textWhite }}>
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+const Footer = ({ showEvents = true, comeBuild = true, seoLinks = true }: FooterProps = {}) => {
   const openApply = useApplyNav();
-  const { openAffiliate } = useAccountNav();
+  const { openAffiliate, affiliateHref = "/affiliate" } = useAccountNav();
 
   return (
     <>
     <footer
       id="contact"
       className="px-8 md:px-12 pt-20 pb-12"
-      style={{ background: "linear-gradient(135deg, hsl(16 90% 45%), hsl(25 100% 50%))" }}
+      style={{ background: "linear-gradient(135deg, hsl(16 90% 38%), hsl(25 100% 50%))" }}
     >
       <div>
         {/* Big CTA */}
@@ -103,11 +127,12 @@ const Footer = ({ showEvents = true, comeBuild = false }: FooterProps = {}) => {
         </div>
         )}
 
-        {/* Footer columns */}
-        <div className="grid md:grid-cols-3 gap-12 mb-16">
-          <div>
+        {/* Footer columns: the brand, then every content page, grouped, so
+            each page on the site is one link from any other. */}
+        <div className="grid gap-12 mb-16 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
+          <div className="sm:col-span-2 md:col-span-3 lg:col-span-1">
             <h3 className="mb-4" aria-label="Builders Node">
-              <img
+              <img loading="lazy" decoding="async"
                 src={logo}
                 alt="Builders Node"
                 className="h-7 w-auto"
@@ -121,15 +146,57 @@ const Footer = ({ showEvents = true, comeBuild = false }: FooterProps = {}) => {
             </p>
           </div>
 
+          {seoLinks ? (
+            <>
+              <FooterColumn title="Coliving for" links={[...AUDIENCE_LINKS, HUBS.coliving]} />
+              <FooterColumn title="Coliving from" links={COUNTRY_LINKS} />
+              <FooterColumn title="Compare" links={[...COMPARE_LINKS, HUBS.compare]} />
+              <FooterColumn title="Resources" links={[HUBS.blog, ...GUIDE_LINKS, HUBS.glossary, ...GLOSSARY_LINKS.filter((link) => link.href !== "/glossary/prospera").slice(0, 4)]} />
+            </>
+          ) : null}
+
           <div>
             <h4 className="text-[11px] tracking-[0.25em] uppercase mb-4" style={{ color: textWhiteMuted }}>
-              Navigation
+              Builders Node
             </h4>
             <div className="space-y-3">
               {[
-                { label: "Home", href: "#home" },
-                { label: "About", href: "#about" },
-                ...(showEvents ? [{ label: "Events", href: "#events" }] : []),
+                // From the root, so they work from the blog and /affiliate too.
+                { label: "Home", href: "/#home" },
+                ...(seoLinks
+                  ? [
+                      { label: "About", href: "/about" },
+                      { label: "Pricing", href: "/pricing" },
+                      { label: "Life at Builders Node", href: "/life" },
+                      { label: "Location", href: "/location" },
+                      { label: "FAQ", href: "/faq" },
+                      { label: "Contact", href: "/contact" },
+                    ]
+                  : [{ label: "About", href: "/#about" }]),
+                ...(showEvents ? [{ label: "Events", href: "/#events" }] : []),
+                { label: "Apply", href: "/apply" },
+                ...(seoLinks ? [] : [{ label: "Blog", href: "/blog" }]),
+              ].map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  className="block text-sm hover:opacity-70 transition-opacity"
+                  style={{ color: textWhite }}
+                >
+                  {link.label}
+                </a>
+              ))}
+              {/* A real link for crawlers and new tabs; a plain click stays
+                  in-app rather than reloading the bundle. */}
+              <a
+                href={affiliateHref}
+                onClick={inAppClick(openAffiliate)}
+                className="block text-sm hover:opacity-70 transition-opacity text-left"
+                style={{ color: textWhite }}
+              >
+                Affiliate programme
+              </a>
+              {[
                 { label: "Privacy Policy", href: "/privacy.html" },
                 { label: "Terms of Service", href: "/terms.html" },
               ].map((link) => (
@@ -142,21 +209,17 @@ const Footer = ({ showEvents = true, comeBuild = false }: FooterProps = {}) => {
                   {link.label}
                 </a>
               ))}
-              {/* A button, not an anchor: the affiliate page is another route,
-                  and an href would reload the bundle to reach it. */}
               <button
                 type="button"
-                onClick={openAffiliate}
+                onClick={() => window.dispatchEvent(new Event(OPEN_CONSENT_EVENT))}
                 className="block text-sm hover:opacity-70 transition-opacity text-left"
-                style={{ color: textWhite, background: "none", border: "none", padding: 0, cursor: "pointer" }}
+                style={{ color: textWhite }}
               >
-                Affiliate programme
+                Cookie settings
               </button>
             </div>
-          </div>
 
-          <div>
-            <h4 className="text-[11px] tracking-[0.25em] uppercase mb-4" style={{ color: textWhiteMuted }}>
+            <h4 className="text-[11px] tracking-[0.25em] uppercase mt-10 mb-4" style={{ color: textWhiteMuted }}>
               Social
             </h4>
             <div className="space-y-3">
@@ -164,6 +227,7 @@ const Footer = ({ showEvents = true, comeBuild = false }: FooterProps = {}) => {
                 <a
                   key={link.label}
                   href={link.href}
+                  {...(link.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   className="group/link flex items-center gap-2 text-sm hover:opacity-70 transition-opacity"
                   style={{ color: textWhite }}
                 >

@@ -1,19 +1,35 @@
+# Builders Node — https://buildersnode.com
+#
+# Search engines and AI assistants are welcome on the public pages: the
+# homepage, /apply, /affiliate, the blog and the legal pages, all served as
+# server-rendered HTML. /llms.txt summarises the site for language models.
+
 User-agent: *
 Allow: /
+Allow: /llms.txt
 
-# Keep authenticated app views and auth screens out of the index.
+# Authenticated app views and auth screens.
 Disallow: /account
 Disallow: /admin
 Disallow: /admin-login
 Disallow: /users
 Disallow: /units
 Disallow: /security
+Disallow: /profile
+Disallow: /community
+Disallow: /resources
+Disallow: /pass
 Disallow: /login
 Disallow: /signup
 Disallow: /forgot-password
 Disallow: /reset-password
 Disallow: /verify-email
 Disallow: /setup-password
+
+# The private guide (gated by key) and its files.
+Disallow: /guide
+Disallow: /g/
+Disallow: /guide-file
 
 # The application thank-you page. Kept out of the index so organic arrivals
 # can't land on a conversion URL that ad platforms count as a completed apply.

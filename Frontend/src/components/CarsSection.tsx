@@ -21,7 +21,7 @@ type Booking = {
   vehicle: { id: string; name: string };
 };
 
-const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:3000').replace(/[/.]+$/, '');
+const API_BASE = (process.env.VITE_API_BASE_URL || 'http://localhost:3000').replace(/[/.]+$/, '');
 
 /** The bookable window. Slots start on the hour; the last one ends at DAY_END. */
 const DAY_START_HOUR = 7;
