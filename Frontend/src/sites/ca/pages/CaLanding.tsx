@@ -88,7 +88,7 @@ export function CaLanding() {
             <FAQSection />
             {/* And again at the end, for the reader who went all the way. */}
             <GuideCta />
-            <Footer />
+            <Footer seoLinks={false} />
           </div>
         </AccountNavProvider>
       </ApplyNavProvider>

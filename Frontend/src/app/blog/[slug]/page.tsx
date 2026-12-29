@@ -10,6 +10,8 @@ import { BlogGuideCta } from '../_components/BlogGuideCta';
 import { colors, formatDate } from '../_components/format';
 import { getAllPosts, getPost } from '@/lib/blog';
 import { BLOG, SITE_ORIGIN, blogPostData, blogPostMetadata } from '@/seo/site';
+import { LinkGrid } from '../../_components/LandingPage';
+import { AUDIENCE_LINKS, COMPARE_LINKS, COUNTRY_LINKS, GLOSSARY_LINKS } from '@/seo/links';
 import '../blog.css';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -41,6 +43,13 @@ function ApplyCard() {
     </div>
   );
 }
+
+/** Landing pages that fit each topic, linked under every post. */
+const EXPLORE: Record<string, typeof AUDIENCE_LINKS> = {
+  Coliving: [...AUDIENCE_LINKS, GLOSSARY_LINKS[0], COUNTRY_LINKS[0]],
+  Travel: [...COUNTRY_LINKS, ...COMPARE_LINKS.slice(0, 5)],
+  'Próspera': [...GLOSSARY_LINKS.slice(1), AUDIENCE_LINKS[0], AUDIENCE_LINKS[3]],
+};
 
 export default async function BlogPostPage({ params }: Props) {
   const post = getPost((await params).slug);
@@ -171,6 +180,8 @@ export default async function BlogPostPage({ params }: Props) {
             </div>
           </section>
         ) : null}
+
+        <LinkGrid title="Explore" links={(EXPLORE[post.category] ?? AUDIENCE_LINKS).slice(0, 9)} />
 
         <BlogGuideCta />
       </main>

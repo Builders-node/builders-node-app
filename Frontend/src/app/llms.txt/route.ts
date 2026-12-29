@@ -1,5 +1,6 @@
 import { getAllPosts } from '@/lib/blog';
 import { MAIN_FAQ } from '@/components/MainFaq';
+import { HUB_PAGES, landingPath, landingsOf, type LandingKind } from '@/seo/landings';
 import { BLOG, CONTACT_EMAIL, ROUTES, SAME_AS, SITE_NAME, SITE_ORIGIN, type PublicRoute } from '@/seo/site';
 
 /** /llms.txt (https://llmstxt.org): the site in brief, for AI assistants. */
@@ -22,6 +23,19 @@ export function GET() {
     '',
     `- [Blog](${SITE_ORIGIN}${BLOG.path}): ${BLOG.description}`,
     ...posts.map((post) => `- [${post.title}](${SITE_ORIGIN}${BLOG.path}/${post.slug}): ${post.description}`),
+    '',
+    ...([
+      ['Coliving guides', 'audience'],
+      ['Getting here from your country', 'country'],
+      ['Roatán compared', 'compare'],
+      ['Glossary', 'glossary'],
+    ] as [string, LandingKind][]).flatMap(([heading, kind]) => [
+      `## ${heading}`,
+      '',
+      ...landingsOf(kind).map((page) => `- [${page.h1}](${SITE_ORIGIN}${landingPath(page)}): ${page.description}`),
+      '',
+    ]),
+    ...Object.values(HUB_PAGES).map((hub) => `- [${hub.h1}](${SITE_ORIGIN}${hub.path}): ${hub.description}`),
     '',
     '## FAQ',
     '',

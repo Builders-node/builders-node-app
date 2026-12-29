@@ -8,7 +8,7 @@ coverAlt: "Pool overlooking the Caribbean Sea on Roatán"
 tags: [Roatán, Honduras travel, flights to Roatán, remote work, coliving Caribbean]
 ---
 
-Roatán is closer than most people think. For anyone in the US or Canada, it's one of the easiest Caribbean islands to reach, and it sits in a time zone that keeps you in sync with North American teams.
+Roatán is closer than most people think. For anyone in the [US](/coliving/from/united-states) or [Canada](/coliving/from/canada), it's one of the easiest Caribbean islands to reach, and it sits in a time zone that keeps you in sync with North American teams.
 
 ## Flights
 
@@ -31,7 +31,7 @@ Citizens of the US, Canada, the UK and most of Europe don't need a visa for a to
 
 ## Time zone
 
-Roatán is on Central Standard Time (UTC−6) all year, with no daylight saving. In winter that matches Chicago and Houston and is one hour behind New York and Toronto; in summer it's one hour behind Central and two behind Eastern. Your workday overlaps fully with North American teams.
+Roatán is on Central Standard Time (UTC−6) all year, with no daylight saving. In winter that matches Chicago and Houston and is one hour behind New York and Toronto; in summer it's one hour behind Central and two behind Eastern. Your workday overlaps fully with North American teams, which is the biggest difference from bases like [Bali](/compare/roatan-vs-bali) or [Lisbon](/compare/roatan-vs-lisbon).
 
 ## Getting to Builders Node
 

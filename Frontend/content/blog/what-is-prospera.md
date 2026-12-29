@@ -8,7 +8,7 @@ coverAlt: "The Builders Node building in Próspera, surrounded by jungle on Roat
 tags: [Próspera, Prospera ZEDE, startup society, network state, Roatán, start a company abroad]
 ---
 
-Próspera is a privately governed jurisdiction on the island of Roatán, Honduras, designed around one question: what would a place built for starting companies look like? For founders it has become one of the most talked-about experiments in the startup society and network state movement.
+Próspera is a privately governed jurisdiction on the island of Roatán, Honduras, designed around one question: what would a place built for starting companies look like? For founders it has become one of the most talked-about experiments in the [startup society](/glossary/startup-society) and [network state](/glossary/network-state) movement.
 
 ## How it works
 
@@ -24,7 +24,7 @@ Próspera has a simplified tax system with rates as low as 1%–5% and minimal r
 
 ## E-Residency
 
-Próspera E-Residency lets you register and run a company there without living in Próspera full time. Builders Node members get help with it as part of the stay.
+[Próspera E-Residency](/glossary/e-residency) lets you register and run a company there without living in Próspera full time. Builders Node members get help with it as part of the stay.
 
 ## The community
 

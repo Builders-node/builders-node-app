@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { getAllPosts } from '@/lib/blog';
+import { HUB_PAGES, LANDINGS, landingPath } from '@/seo/landings';
 import { BLOG, OG_IMAGE, ROUTES, SITE_ORIGIN, type PublicRoute } from '@/seo/site';
 
 /** /sitemap.xml — every indexable page, built from the same metadata as the pages. */
@@ -29,6 +30,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(post.updated ?? post.date),
       changeFrequency: 'monthly' as const,
       priority: 0.7,
+    })),
+    ...Object.values(HUB_PAGES).map((hub) => ({
+      url: SITE_ORIGIN + hub.path,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.8,
+    })),
+    ...LANDINGS.map((page) => ({
+      url: SITE_ORIGIN + landingPath(page),
+      lastModified: now,
+      changeFrequency: 'monthly' as const,
+      priority: page.kind === 'glossary' ? 0.6 : 0.7,
+      images: [SITE_ORIGIN + page.cover],
     })),
     { url: `${SITE_ORIGIN}/privacy.html`, changeFrequency: 'yearly', priority: 0.2 },
     { url: `${SITE_ORIGIN}/terms.html`, changeFrequency: 'yearly', priority: 0.2 },

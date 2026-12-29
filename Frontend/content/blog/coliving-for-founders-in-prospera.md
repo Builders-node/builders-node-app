@@ -9,13 +9,13 @@ featured: true
 tags: [coliving, coliving for founders, Próspera, Roatán, digital nomads]
 ---
 
-Builders Node is a coliving community for founders, builders and creators in Próspera, on the Caribbean island of Roatán, Honduras. You get your own private apartment and a community of people building interesting things, with coworking, a pool, a gym and a sauna in the same building.
+Builders Node is a [coliving](/glossary/coliving) community for founders, builders and creators in Próspera, on the Caribbean island of Roatán, Honduras. You get your own private apartment and a community of people building interesting things, with coworking, a pool, a gym and a sauna in the same building.
 
 It is not a program or an accelerator. There's no curriculum, no equity and nothing mandatory. You live and work at your own pace and join workshops, founder sessions and weekend trips when you want.
 
 ## Who it's for
 
-Founders, engineers, AI researchers, crypto builders, creators and anyone working on something of their own. Most people come to do focused work for a month or more, somewhere warm, surrounded by others doing the same.
+[Founders](/coliving/startup-founders), [engineers](/coliving/software-engineers), [AI researchers](/coliving/ai-founders), [crypto builders](/coliving/crypto-builders), [creators](/coliving/content-creators) and anyone working on something of their own. Most people come to do focused work for a month or more, somewhere warm, surrounded by others doing the same.
 
 ## What's included for $999/month
 

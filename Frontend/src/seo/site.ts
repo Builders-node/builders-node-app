@@ -360,3 +360,83 @@ export function blogPostData(post: PostLike): object {
     ],
   };
 }
+
+// --- Content pages (coliving guides, comparisons, glossary) -------------------
+
+type ContentPage = {
+  path: string;
+  title: string;
+  description: string;
+  image?: string;
+  /** Breadcrumb trail after the homepage, ending with this page. */
+  crumbs: { name: string; path: string }[];
+  faq?: FAQ[];
+  /** A glossary entry is a DefinedTerm; everything else a WebPage. */
+  term?: string;
+  /** Pages this one lists, for hub pages (ItemList). */
+  items?: { name: string; path: string }[];
+};
+
+export function contentPageMetadata(page: Pick<ContentPage, 'path' | 'title' | 'description' | 'image'>): Metadata {
+  const title = `${page.title} — ${SITE_NAME}`;
+  const images = page.image ? [{ url: page.image, width: 1600, height: 900 }] : undefined;
+  return {
+    title,
+    description: page.description,
+    alternates: { canonical: page.path, languages: Object.fromEntries(HREFLANGS.map((lang) => [lang, page.path])) },
+    robots: INDEXABLE_ROBOTS,
+    openGraph: { url: page.path, title, description: page.description, ...(images ? { images } : {}) },
+    twitter: { title, description: page.description, ...(images ? { images: images.map((i) => i.url) } : {}) },
+  };
+}
+
+export function contentPageData(page: ContentPage): object {
+  const url = SITE_ORIGIN + page.path;
+  const graph: object[] = [
+    {
+      '@type': 'WebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: page.title,
+      description: page.description,
+      inLanguage: 'en',
+      isPartOf: { '@id': WEBSITE_ID },
+      publisher: publisherRef(),
+      breadcrumb: { '@id': `${url}#breadcrumb` },
+      ...(page.image ? { primaryImageOfPage: { '@type': 'ImageObject', url: SITE_ORIGIN + page.image } } : {}),
+      about: page.term ? { '@id': `${url}#term` } : { '@id': PLACE_ID },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${url}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: SITE_NAME, item: `${SITE_ORIGIN}/` },
+        ...page.crumbs.map((crumb, i) => ({ '@type': 'ListItem', position: i + 2, name: crumb.name, item: SITE_ORIGIN + crumb.path })),
+      ],
+    },
+  ];
+  if (page.term) {
+    graph.push({
+      '@type': 'DefinedTerm',
+      '@id': `${url}#term`,
+      name: page.term,
+      description: page.description,
+      url,
+      inDefinedTermSet: { '@type': 'DefinedTermSet', name: `${SITE_NAME} Glossary`, url: `${SITE_ORIGIN}/glossary` },
+    });
+  }
+  if (page.items?.length) {
+    graph.push({
+      '@type': 'ItemList',
+      itemListElement: page.items.map((item, i) => ({ '@type': 'ListItem', position: i + 1, name: item.name, url: SITE_ORIGIN + item.path })),
+    });
+  }
+  if (page.faq?.length) {
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      mainEntity: page.faq.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })),
+    });
+  }
+  return { '@context': 'https://schema.org', '@graph': graph };
+}
