@@ -97,3 +97,22 @@ export function StatsStrip() {
     </section>
   );
 }
+
+/**
+ * The homepage's "( What Builders Node is )" block as a reusable piece: a
+ * small bracketed label and one large centred sentence, optionally with a
+ * short muted line under it.
+ */
+export function Statement({ label, text, note }: { label: string; text: ReactNode; note?: string }) {
+  return (
+    <section className="py-24 md:py-36 px-8 md:px-12 flex flex-col items-center text-center" aria-label={label}>
+      <p className="m-0 text-sm md:text-base" style={{ color: colors.muted }}>( {label} )</p>
+      <p className="mt-8 md:mt-10 mb-0 max-w-4xl text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight leading-[1.15]" style={{ color: colors.text }}>
+        {text}
+      </p>
+      {note ? (
+        <p className="mt-10 mb-0 max-w-2xl text-base md:text-lg font-light leading-relaxed" style={{ color: colors.muted }}>{note}</p>
+      ) : null}
+    </section>
+  );
+}

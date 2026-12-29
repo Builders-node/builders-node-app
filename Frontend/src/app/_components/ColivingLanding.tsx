@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { SiteChrome } from './SiteChrome';
 import { JsonLd } from './JsonLd';
 import { LinkGrid, crumbsFor, relatedFor } from './LandingPage';
-import { DARK_PANEL, H2, Marker, PILL, PhotoHero, StatsStrip } from './landingKit';
+import { DARK_PANEL, H2, Marker, PILL, PhotoHero, Statement, StatsStrip } from './landingKit';
 import { colors } from '../blog/_components/format';
 import { INCLUDED, landingPath, type Landing, type Section } from '@/seo/landings';
 import { contentPageData } from '@/seo/site';
@@ -65,7 +65,14 @@ function SectionRow({ section }: { section: Section }) {
 export function ColivingLanding({ page }: { page: Landing }) {
   const crumbs = crumbsFor(page);
   const related = relatedFor(page);
-  const sections = page.sections.filter((s) => s.list !== INCLUDED);
+  const all = page.sections.filter((s) => s.list !== INCLUDED);
+  // The first section becomes the big statement: its heading as the
+  // bracketed label, its first paragraph large, the rest as the note. A list,
+  // if it has one, stays as a normal row.
+  const first = all[0];
+  const lead = first?.p?.[0];
+  const note = first?.p?.slice(1).join(' ') || undefined;
+  const sections = lead ? (first.list ? [{ h: first.h, list: first.list }, ...all.slice(1)] : all.slice(1)) : all;
   const [photoA, photoB] = photosFor(page.slug);
   const split = Math.min(2, sections.length);
 
@@ -92,7 +99,9 @@ export function ColivingLanding({ page }: { page: Landing }) {
         />
         <StatsStrip />
 
-        <div className="mt-16 md:mt-24">
+        {lead ? <Statement label={first.h} text={lead} note={note} /> : null}
+
+        <div>
           {sections.slice(0, split).map((s) => (
             <SectionRow key={s.h} section={s} />
           ))}

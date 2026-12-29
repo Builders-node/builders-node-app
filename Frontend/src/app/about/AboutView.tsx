@@ -6,7 +6,7 @@ import { colors } from '../blog/_components/format';
 import { COMPANY_PAGES } from '@/seo/pages';
 import { AUDIENCE_LINKS, GLOSSARY_LINKS, GUIDE_LINKS } from '@/seo/links';
 import { contentPageData } from '@/seo/site';
-import { DARK_PANEL, H2, Marker, PILL, PhotoHero, StatsStrip } from '../_components/landingKit';
+import { DARK_PANEL, H2, Marker, PILL, PhotoHero, Statement, StatsStrip } from '../_components/landingKit';
 import poolParty from '@/assets/gallery-1.jpg';
 import dinner from '@/assets/life/community-dinner.webp';
 import diving from '@/assets/life/diving.webp';
@@ -74,22 +74,12 @@ export function AboutView() {
         />
         <StatsStrip />
 
-        {/* Manifesto. */}
-        <section className="px-8 md:px-12 py-24 md:py-32 grid gap-12 lg:grid-cols-12" aria-labelledby="why">
-          <div className="lg:col-span-4">
-            <Marker label="Why we exist" />
-          </div>
-          <div className="lg:col-span-8">
-            <h2 id="why" className="text-3xl md:text-5xl font-light tracking-tight leading-[1.15]">
-              Most founders build alone, in cities that make it expensive to try. We put them in one tower on a Caribbean
-              island, <span style={{ color: colors.accentDark }}>next to people doing the same.</span>
-            </h2>
-            <p className="mt-10 max-w-2xl text-base md:text-lg font-light leading-relaxed" style={{ color: colors.muted }}>
-              Builders Node isn’t a program or an accelerator. You get your own apartment, a coworking space with an ocean
-              view, and dinners, sport and weekends with founders, engineers and creators who ship. What you build is up to you.
-            </p>
-          </div>
-        </section>
+        {/* Manifesto, in the homepage's statement style. */}
+        <Statement
+          label="Why we exist"
+          text="Most founders build alone, in cities that make it expensive to try. We put them in one tower on a Caribbean island, next to people doing the same."
+          note="Builders Node isn’t a program or an accelerator. You get your own apartment, a coworking space with an ocean view, and dinners, sport and weekends with founders, engineers and creators who ship. What you build is up to you."
+        />
 
         {/* Principles on a dark panel. */}
         <section className="px-4 md:px-6" aria-labelledby="believe">
