@@ -51,7 +51,7 @@ export function ConsentBanner() {
         {optIn
           ? 'We use cookies for analytics and advertising to understand how the site is used. Nothing is tracked unless you accept.'
           : 'We use cookies for analytics and advertising to understand how the site is used. You can turn them off at any time.'}{' '}
-        <a href="/privacy.html" className="underline underline-offset-2">
+        <a href="/privacy.html" className="underline underline-offset-2" style={{ color: "inherit" }}>
           Privacy policy
         </a>
       </p>

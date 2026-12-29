@@ -6,7 +6,7 @@ export const HERO_POSTER = "/media/hero-poster.jpg";
 /**
  * Whether the background loop should play at all.
  *
- * Not on phones, slow connections or with Data Saver on — the visitor has asked for exactly this kind of
+ * Not on slow connections or with Data Saver on — the visitor has asked for exactly this kind of
  * download to be skipped, and the poster says the same thing for free. Not
  * with reduced motion either: a full-screen moving background is the motion
  * that setting is about. Read once, after hydration — the server can't know
@@ -21,9 +21,6 @@ function wantsVideo(): boolean {
   // A slow link would spend its first seconds on a background loop instead
   // of the page; the poster carries the same picture.
   if (connection?.effectiveType && /(^|-)(2g|3g)$/.test(connection.effectiveType)) return false;
-  // Phones get the poster: on a small screen under the hero text the loop
-  // adds megabytes and battery drain for very little.
-  if (!window.matchMedia?.("(min-width: 768px)").matches) return false;
   return !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 }
 
@@ -42,7 +39,13 @@ function wantsVideo(): boolean {
  */
 export function HeroVideo() {
   const [playVideo, setPlayVideo] = useState(false);
-  useEffect(() => setPlayVideo(wantsVideo()), []);
+  // Phones get their own cut: a vertical crop at 432×768, about 1.2 MB,
+  // instead of the 2.4–3.3 MB landscape files. Chosen once, like playVideo.
+  const [mobile, setMobile] = useState(false);
+  useEffect(() => {
+    setMobile(!window.matchMedia?.("(min-width: 768px)").matches);
+    setPlayVideo(wantsVideo());
+  }, []);
 
   return (
     <>
@@ -55,6 +58,7 @@ export function HeroVideo() {
 
       {playVideo ? (
         <video
+          key={mobile ? "mobile" : "desktop"}
           autoPlay
           muted
           loop
@@ -64,15 +68,21 @@ export function HeroVideo() {
           aria-hidden="true"
           className="absolute inset-0 w-full h-full object-cover"
         >
-          <source
-            src="https://v20uliacxvh3bj6g.public.blob.vercel-storage.com/hero_web_av1-6GILWV8N0A8yXV3Nb9Tlv9DYjItjnW.mp4"
-            type="video/mp4; codecs=av01.0.05M.08"
-          />
-          {/* VP9 at 540p (~2.4 MB) for browsers without AV1, then H.264 at
-              720p (~3.3 MB) for the rest. The dark overlay on top
-              hides the lower resolution. */}
-          <source src="/media/hero.webm" type="video/webm; codecs=vp9" />
-          <source src="/media/hero.mp4" type="video/mp4; codecs=avc1.4D401F" />
+          {mobile ? (
+            <source src="/media/hero-mobile.mp4" type="video/mp4; codecs=avc1.4D401F" />
+          ) : (
+            <>
+              <source
+                src="https://v20uliacxvh3bj6g.public.blob.vercel-storage.com/hero_web_av1-6GILWV8N0A8yXV3Nb9Tlv9DYjItjnW.mp4"
+                type="video/mp4; codecs=av01.0.05M.08"
+              />
+              {/* VP9 at 540p (~2.4 MB) for browsers without AV1, then H.264 at
+                  720p (~3.3 MB) for the rest. The dark overlay on top
+                  hides the lower resolution. */}
+              <source src="/media/hero.webm" type="video/webm; codecs=vp9" />
+              <source src="/media/hero.mp4" type="video/mp4; codecs=avc1.4D401F" />
+            </>
+          )}
         </video>
       ) : null}
     </>
