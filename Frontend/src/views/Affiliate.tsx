@@ -3,13 +3,13 @@ import { ArrowRight, CheckCircle2, Minus, Plus, Share2, UserPlus, Wallet } from 
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { Toaster } from '@/components/ui/toaster';
 import Footer from '@/components/Footer';
+import Navbar from '@/components/Navbar';
 import { ApplyNavProvider, AccountNavProvider } from '@/lib/applyNav';
 import { useAffiliateReward } from '@/lib/affiliate';
 import { rememberPostAuthPage } from '@/lib/postAuth';
 import { useStartingPrice } from '@/lib/membership-plans';
 import { useGsapTitle } from '@/hooks/useGsapTitle';
 import { TELEGRAM_COMMUNITY_URL } from '@/lib/telegram';
-import logo from '@/assets/logo.svg';
 import heroImage from '@/assets/gallery-9.webp';
 import type { PageId } from '../data/dashboard';
 
@@ -158,33 +158,9 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
           }}
         >
           <div className="landing-root min-h-screen" style={{ backgroundColor: 'hsl(30 30% 93%)', color: textDark }}>
-            {/* Header. Its own, not the landing Navbar: that one's links are
-                anchors into sections this page doesn't have. */}
-            <header className="border-b" style={{ borderColor: borderLight }}>
-              <div className="flex items-center justify-between px-6 sm:px-10 md:px-12" style={{ height: 68 }}>
-                <button type="button" onClick={() => setActivePage('landing')} className="flex items-center" aria-label="Builders Node home">
-                  <img src={logo} alt="Builders Node" className="h-6 w-auto" />
-                </button>
-                <div className="flex items-center gap-2 sm:gap-3">
-                  <button
-                    type="button"
-                    onClick={getMyLink}
-                    className="rounded-full px-5 py-2 text-xs tracking-[0.15em] uppercase font-semibold transition-transform hover:scale-105"
-                    style={{ backgroundColor: accent, color: '#fff', boxShadow: '0 6px 20px rgba(234, 84, 4, 0.35)' }}
-                  >
-                    {currentUserId ? 'My link' : 'Sign up'}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setActivePage(currentUserId ? 'profile' : 'login')}
-                    className="rounded-full px-5 py-2 text-xs tracking-[0.15em] uppercase font-medium border transition-colors hover:bg-black/5"
-                    style={{ borderColor: 'hsl(0 0% 10% / 0.25)', color: textDark }}
-                  >
-                    {currentUserId ? 'Account' : 'Log in'}
-                  </button>
-                </div>
-              </div>
-            </header>
+            {/* The site navbar, as on every other page. */}
+            <Navbar standalone />
+            <div style={{ height: 76 }} aria-hidden="true" />
 
             {/* Hero */}
             <section className="px-8 md:px-12 pt-16 md:pt-24 pb-16">

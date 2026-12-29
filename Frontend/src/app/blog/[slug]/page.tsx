@@ -67,7 +67,7 @@ export default async function BlogPostPage({ params }: Props) {
       <JsonLd data={blogPostData(post)} />
       <main>
         <article>
-          <header className="px-6 sm:px-10 md:px-12 pt-10 md:pt-14">
+          <header className="px-8 md:px-12 pt-10 md:pt-14">
             <nav aria-label="Breadcrumb" className="text-xs tracking-[0.15em] uppercase" style={{ color: colors.muted }}>
               <ol className="flex flex-wrap items-center gap-2 list-none p-0 m-0">
                 <li><Link href="/" style={{ color: 'inherit' }}>Home</Link></li>
@@ -110,7 +110,7 @@ export default async function BlogPostPage({ params }: Props) {
             />
           </header>
 
-          <div className="px-6 sm:px-10 md:px-12 mt-12 md:mt-16 grid gap-12 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-20">
+          <div className="px-8 md:px-12 mt-12 md:mt-16 grid gap-12 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-20">
             <div className="min-w-0 max-w-3xl">
               {post.headings.length > 1 ? (
                 <details className="lg:hidden mb-10 rounded-xl border p-5" style={{ borderColor: colors.border }}>
@@ -166,7 +166,7 @@ export default async function BlogPostPage({ params }: Props) {
         </article>
 
         {related.length ? (
-          <section className="px-6 sm:px-10 md:px-12 mt-24 border-t pt-14 pb-24" style={{ borderColor: colors.border }} aria-label="Keep reading">
+          <section className="px-8 md:px-12 mt-24 border-t pt-14 pb-24" style={{ borderColor: colors.border }} aria-label="Keep reading">
             <div className="flex items-end justify-between gap-6">
               <h2 className="text-3xl md:text-4xl font-light tracking-tight">Keep reading</h2>
               <Link href={BLOG.path} className="text-sm font-medium hover:opacity-70" style={{ color: colors.text }}>

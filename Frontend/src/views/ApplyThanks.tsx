@@ -38,7 +38,7 @@ export function ApplyThanks({ setActivePage, currentUserId }: ApplyThanksProps) 
       style={{ minHeight: '100vh', backgroundColor: 'hsl(30 30% 96%)', color: 'hsl(0 0% 10%)' }}
     >
       <header className="border-b" style={{ borderColor: 'hsl(0 0% 88%)' }}>
-        <div className="flex items-center justify-between px-6 sm:px-10 md:px-12" style={{ height: 68 }}>
+        <div className="flex items-center justify-between px-8 md:px-12" style={{ height: 68 }}>
           <button
             type="button"
             onClick={() => setActivePage(currentUserId ? 'profile' : 'landing')}
@@ -50,7 +50,7 @@ export function ApplyThanks({ setActivePage, currentUserId }: ApplyThanksProps) 
         </div>
       </header>
 
-      <main className="px-6 sm:px-10 md:px-12 pb-28 pt-16 sm:pt-24">
+      <main className="px-8 md:px-12 pb-28 pt-16 sm:pt-24">
         <div className="max-w-2xl mx-auto text-center">
           <div
             className="mx-auto mb-8 flex items-center justify-center rounded-full"

@@ -23,7 +23,7 @@ export default function Page() {
         { label: 'Affiliate program', href: '/affiliate' },
       ]}
     >
-      <section className="px-6 sm:px-10 md:px-12 py-12">
+      <section className="px-8 md:px-12 py-12">
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 list-none p-0">
           {CHANNELS.map((channel) => (
             <li key={channel.label}>

@@ -15,7 +15,7 @@ export default function NotFound() {
   return (
     <SiteChrome>
       <main>
-        <section className="px-6 sm:px-10 md:px-12 pt-16 md:pt-24 pb-12">
+        <section className="px-8 md:px-12 pt-16 md:pt-24 pb-12">
           <p className="text-xs tracking-[0.25em] uppercase font-semibold" style={{ color: colors.accentDark }}>404</p>
           <h1 className="mt-4 text-5xl md:text-7xl font-light tracking-tight leading-[1.02]">Page not found</h1>
           <p className="mt-6 text-lg md:text-xl font-light leading-relaxed max-w-2xl" style={{ color: colors.muted }}>

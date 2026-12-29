@@ -54,38 +54,9 @@ export function Breadcrumbs({ trail }: { trail: { name: string; path: string }[]
   );
 }
 
-export function ApplyBand({ heading = 'Come build with us.' }: { heading?: string }) {
-  return (
-    <section className="px-6 sm:px-10 md:px-12 py-16">
-      <div className="rounded-3xl px-8 py-12 md:px-14 md:py-16" style={{ background: gradient, color: '#fff' }}>
-        <h2 className="text-3xl md:text-5xl font-light tracking-tight leading-tight max-w-2xl">{heading}</h2>
-        <p className="mt-4 max-w-xl font-light opacity-90">
-          Your own apartment, coworking, pool, gym and a community of founders in Próspera, Roatán. $999/month, stays of 1+ month.
-        </p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Link
-            href="/apply"
-            className="rounded-full px-7 py-3.5 text-xs tracking-[0.25em] uppercase font-semibold transition-transform hover:scale-105"
-            style={{ backgroundColor: 'hsl(0 0% 10%)', color: '#fff' }}
-          >
-            Apply
-          </Link>
-          <Link
-            href="/"
-            className="rounded-full px-7 py-3.5 text-xs tracking-[0.25em] uppercase font-semibold border transition-colors hover:bg-white/10"
-            style={{ color: '#fff', borderColor: 'hsl(0 0% 100% / 0.7)' }}
-          >
-            See Builders Node
-          </Link>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 export function LinkGrid({ title, links }: { title: string; links: SiteLink[] }) {
   return (
-    <section className="px-6 sm:px-10 md:px-12 py-14 border-t" style={{ borderColor: colors.border }} aria-label={title}>
+    <section className="px-8 md:px-12 py-14 border-t" style={{ borderColor: colors.border }} aria-label={title}>
       <h2 className="text-2xl md:text-3xl font-light tracking-tight">{title}</h2>
       <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 list-none p-0">
         {links.map((link) => (
@@ -125,7 +96,7 @@ export function LandingPage({ page }: { page: Landing }) {
       />
       <main>
         <article>
-          <header className="px-6 sm:px-10 md:px-12 pt-10 md:pt-14">
+          <header className="px-8 md:px-12 pt-10 md:pt-14">
             <Breadcrumbs trail={crumbs} />
             <div className="max-w-4xl">
               <p className="mt-8 text-xs tracking-[0.25em] uppercase font-semibold" style={{ color: colors.accentDark }}>{page.eyebrow}</p>
@@ -157,11 +128,11 @@ export function LandingPage({ page }: { page: Landing }) {
             />
           </header>
 
-          <div className="px-6 sm:px-10 md:px-12 mt-12 md:mt-16 grid gap-12 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-20">
+          <div className="px-8 md:px-12 mt-12 md:mt-16 grid gap-12 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-20">
             <div className="min-w-0 max-w-3xl">
               {page.table ? (
-                <div className="mb-14 overflow-x-auto rounded-2xl border" style={{ borderColor: colors.border }}>
-                  <table className="w-full text-left text-sm">
+                <div tabIndex={0} role="region" aria-label="Comparison table" className="mb-14 overflow-x-auto rounded-2xl border" style={{ borderColor: colors.border }}>
+                  <table className="w-full min-w-[600px] text-left text-sm">
                     <thead style={{ backgroundColor: colors.card }}>
                       <tr>
                         <th className="p-4 font-medium" scope="col"><span className="sr-only">Compared on</span></th>
@@ -246,7 +217,6 @@ export function LandingPage({ page }: { page: Landing }) {
         </article>
 
         <LinkGrid title="Keep exploring" links={related} />
-        <ApplyBand />
       </main>
     </SiteChrome>
   );

@@ -155,7 +155,7 @@ export function GuideGate({ site, homeHref, applyHref }: GuideGateProps) {
       style={{ minHeight: '100vh', backgroundColor: 'hsl(30 30% 96%)', color: textDark }}
     >
       <header className="border-b" style={{ borderColor: 'hsl(0 0% 88%)' }}>
-        <div className="flex items-center justify-between px-6 sm:px-10 md:px-12" style={{ height: 68 }}>
+        <div className="flex items-center justify-between px-8 md:px-12" style={{ height: 68 }}>
           <a href={homeHref} className="flex items-center" aria-label="Builders Node">
             <img src={logo} alt="Builders Node" className="h-6 w-auto" />
           </a>
@@ -177,7 +177,7 @@ export function GuideGate({ site, homeHref, applyHref }: GuideGateProps) {
           </p>
         </main>
       ) : (
-        <main className="px-6 sm:px-10 md:px-12 py-16 sm:py-24">
+        <main className="px-8 md:px-12 py-16 sm:py-24">
           <div className="max-w-md mx-auto text-center">
             <div
               className="mx-auto mb-7 flex items-center justify-center rounded-full"

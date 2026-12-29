@@ -18,7 +18,7 @@ export default function BlogIndex() {
     <SiteChrome>
       <JsonLd data={blogIndexData(posts)} />
       <main>
-        <header className="px-6 sm:px-10 md:px-12 pt-16 md:pt-24 pb-12 md:pb-16 border-b" style={{ borderColor: colors.border }}>
+        <header className="px-8 md:px-12 pt-16 md:pt-24 pb-12 md:pb-16 border-b" style={{ borderColor: colors.border }}>
           <p className="text-xs tracking-[0.25em] uppercase mb-5" style={{ color: colors.muted }}>
             Builders Node Blog
           </p>
@@ -31,13 +31,13 @@ export default function BlogIndex() {
         </header>
 
         {featured ? (
-          <section aria-label="Featured" className="px-6 sm:px-10 md:px-12 py-14 md:py-20">
+          <section aria-label="Featured" className="px-8 md:px-12 py-14 md:py-20">
             <PostCard post={featured} large />
           </section>
         ) : null}
 
         {rest.length ? (
-          <section aria-label="All posts" className="px-6 sm:px-10 md:px-12 pb-24 border-t pt-14" style={{ borderColor: colors.border }}>
+          <section aria-label="All posts" className="px-8 md:px-12 pb-24 border-t pt-14" style={{ borderColor: colors.border }}>
             <h2 className="text-xs tracking-[0.25em] uppercase mb-6" style={{ color: colors.muted }}>
               Latest
             </h2>

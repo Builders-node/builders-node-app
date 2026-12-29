@@ -33,14 +33,14 @@ export function NotFound({ setActivePage, currentUserId }: NotFoundProps) {
       style={{ minHeight: '100vh', backgroundColor: 'hsl(30 30% 96%)', color: 'hsl(0 0% 10%)' }}
     >
       <header className="border-b" style={{ borderColor: 'hsl(0 0% 88%)' }}>
-        <div className="flex items-center px-6 sm:px-10 md:px-12" style={{ height: 68 }}>
+        <div className="flex items-center px-8 md:px-12" style={{ height: 68 }}>
           <a href={currentUserId ? '/account' : '/'} onClick={(e) => go(e, home)} aria-label="Builders Node home">
             <img src={logo} alt="Builders Node" className="h-6 w-auto" />
           </a>
         </div>
       </header>
 
-      <main className="px-6 sm:px-10 md:px-12 pb-28 pt-16 sm:pt-24">
+      <main className="px-8 md:px-12 pb-28 pt-16 sm:pt-24">
         <div className="max-w-2xl mx-auto text-center">
           <p className="text-xs tracking-[0.25em] uppercase mb-5" style={{ color: 'hsl(0 0% 36%)' }}>
             404

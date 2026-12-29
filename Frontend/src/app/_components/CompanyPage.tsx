@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { SiteChrome } from './SiteChrome';
 import { JsonLd } from './JsonLd';
-import { ApplyBand, Breadcrumbs, LinkGrid } from './LandingPage';
+import { Breadcrumbs, LinkGrid } from './LandingPage';
 import { CompanySections, type SectionKey } from './CompanySections';
 import { colors } from '../blog/_components/format';
 import { COMPANY_PAGES, type CompanyPageKey } from '@/seo/pages';
@@ -43,7 +43,7 @@ export function CompanyPage({
         })}
       />
       <main>
-        <header className="px-6 sm:px-10 md:px-12 pt-10 md:pt-14 pb-4">
+        <header className="px-8 md:px-12 pt-10 md:pt-14 pb-4">
           <Breadcrumbs trail={[{ name: page.crumb, path: page.path }]} />
           <h1 className="mt-8 text-5xl md:text-7xl font-light tracking-tight leading-[1.02]">{page.h1}</h1>
           <p className="mt-6 text-lg md:text-xl font-light leading-relaxed max-w-3xl" style={{ color: colors.muted }}>{page.intro}</p>
@@ -51,7 +51,6 @@ export function CompanyPage({
         <CompanySections sections={sections} />
         {children}
         <LinkGrid title="Keep exploring" links={links} />
-        <ApplyBand />
       </main>
     </SiteChrome>
   );

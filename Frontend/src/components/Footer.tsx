@@ -22,8 +22,8 @@ type FooterProps = {
   /** `false` on pages without an events section, so the link isn't dead. */
   showEvents?: boolean;
   /**
-   * The main landing's ask: "Come build with us." with Apply, WhatsApp and
-   * the contact address, in place of the "Let's talk" line.
+   * The site's closing ask: "Come build with us." with Apply, WhatsApp and
+   * the contact address (default). `false` shows the shorter "Let's talk".
    */
   comeBuild?: boolean;
   /** The columns of guide, comparison and glossary links. Off on the CA site,
@@ -50,7 +50,7 @@ function FooterColumn({ title, links }: { title: string; links: SiteLink[] }) {
   );
 }
 
-const Footer = ({ showEvents = true, comeBuild = false, seoLinks = true }: FooterProps = {}) => {
+const Footer = ({ showEvents = true, comeBuild = true, seoLinks = true }: FooterProps = {}) => {
   const openApply = useApplyNav();
   const { openAffiliate, affiliateHref = "/affiliate" } = useAccountNav();
 
