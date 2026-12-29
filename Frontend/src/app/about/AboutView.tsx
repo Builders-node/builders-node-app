@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { SiteChrome } from '../_components/SiteChrome';
 import { JsonLd } from '../_components/JsonLd';
-import { Breadcrumbs, LinkGrid } from '../_components/LandingPage';
+import { LinkGrid } from '../_components/LandingPage';
 import { colors } from '../blog/_components/format';
 import { COMPANY_PAGES } from '@/seo/pages';
 import { AUDIENCE_LINKS, GLOSSARY_LINKS, GUIDE_LINKS } from '@/seo/links';
@@ -79,41 +79,48 @@ export function AboutView() {
         })}
       />
       <main>
-        {/* Hero: text left, photo right. */}
-        <header className="px-8 md:px-12 pt-10 md:pt-14 pb-16 md:pb-24 grid gap-12 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <Breadcrumbs trail={[{ name: page.crumb, path: page.path }]} />
-            <h1 className="mt-8 text-4xl sm:text-5xl md:text-6xl font-light tracking-tight leading-[1.05]">{page.h1}</h1>
-            <p className="mt-6 text-lg md:text-xl font-light leading-relaxed max-w-2xl" style={{ color: colors.muted }}>
-              {page.intro}
-            </p>
-            <div className="mt-10 flex flex-wrap gap-4">
-              <Link
-                href="/apply"
-                className={`${pill} text-white`}
-                style={{ backgroundColor: colors.accent, boxShadow: '0 10px 28px rgba(234, 84, 4, 0.35)' }}
-              >
-                Apply
-              </Link>
-              <Link href="/pricing" className={`${pill} border hover:bg-white`} style={{ borderColor: colors.border, color: colors.text }}>
-                See pricing
-              </Link>
-            </div>
-          </div>
-          <div className="lg:col-span-5 overflow-hidden rounded-2xl">
+        {/* Hero: full-width photo with the heading over it. */}
+        <header className="px-4 md:px-6 pt-4">
+          <div className="relative overflow-hidden rounded-3xl min-h-[78vh] md:min-h-[82vh] flex items-end">
             <img
               src={poolParty}
               width={1200}
               height={800}
               alt="Residents talking in the pool at Duna Tower"
-              className="w-full h-[320px] md:h-[460px] object-cover"
+              className="absolute inset-0 w-full h-full object-cover"
               fetchPriority="high"
             />
+            <span
+              aria-hidden="true"
+              className="absolute inset-0"
+              style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.45) 50%, rgba(0,0,0,0.2) 100%)' }}
+            />
+            <div className="relative px-8 md:px-12 pb-12 md:pb-16 max-w-4xl text-white">
+              <p className="text-xs tracking-[0.25em] uppercase font-semibold" style={{ color: 'hsl(0 0% 100% / 0.75)' }}>
+                About us
+              </p>
+              <h1 className="mt-6 text-5xl sm:text-6xl md:text-7xl font-light tracking-tight leading-[1.02]">{page.h1}</h1>
+              <p className="mt-6 text-lg md:text-xl font-light leading-relaxed max-w-2xl" style={{ color: 'hsl(0 0% 100% / 0.85)' }}>
+                {page.intro}
+              </p>
+              <div className="mt-10 flex flex-wrap gap-4">
+                <Link
+                  href="/apply"
+                  className={`${pill} text-white`}
+                  style={{ backgroundColor: colors.accent, boxShadow: '0 10px 28px rgba(234, 84, 4, 0.5)' }}
+                >
+                  Apply
+                </Link>
+                <Link href="/pricing" className={`${pill} border text-white hover:bg-white hover:text-black`} style={{ borderColor: 'hsl(0 0% 100% / 0.5)' }}>
+                  See pricing
+                </Link>
+              </div>
+            </div>
           </div>
         </header>
 
         {/* Numbers. */}
-        <section aria-label="Builders Node in numbers" className="px-8 md:px-12">
+        <section aria-label="Builders Node in numbers" className="px-8 md:px-12 pt-12 md:pt-16">
           <dl className="grid grid-cols-2 lg:grid-cols-4 border-t" style={{ borderColor: colors.border }}>
             {STATS.map((s, i) => (
               <div
