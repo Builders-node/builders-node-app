@@ -77,7 +77,7 @@ export function AboutView() {
         {/* Manifesto. */}
         <section className="px-8 md:px-12 py-24 md:py-32 grid gap-12 lg:grid-cols-12" aria-labelledby="why">
           <div className="lg:col-span-4">
-            <Marker n="01" label="Why we exist" />
+            <Marker label="Why we exist" />
           </div>
           <div className="lg:col-span-8">
             <h2 id="why" className="text-3xl md:text-5xl font-light tracking-tight leading-[1.15]">
@@ -94,12 +94,12 @@ export function AboutView() {
         {/* Principles on a dark panel. */}
         <section className="px-4 md:px-6" aria-labelledby="believe">
           <div className="rounded-3xl px-8 md:px-12 py-20 md:py-28 text-white" style={{ backgroundColor: dark }}>
-            <Marker n="02" label="What we believe" light />
+            <Marker label="What we believe" light />
             <h2 id="believe" className={`mt-6 ${h2} max-w-3xl`}>Four ideas behind the place</h2>
             <ol className="mt-16 grid gap-px sm:grid-cols-2 list-none p-0 rounded-2xl overflow-hidden" style={{ backgroundColor: 'hsl(0 0% 100% / 0.1)' }}>
-              {PRINCIPLES.map((p, i) => (
+              {PRINCIPLES.map((p) => (
                 <li key={p.title} className="p-8 md:p-10" style={{ backgroundColor: dark }}>
-                  <span className="text-xs tracking-[0.25em] font-semibold" style={{ color: colors.accent }}>0{i + 1}</span>
+                  <span aria-hidden="true" className="block h-1.5 w-6 rounded-full" style={{ backgroundColor: colors.accent }} />
                   <h3 className="mt-6 text-2xl md:text-3xl font-light tracking-tight">{p.title}</h3>
                   <p className="mt-4 text-sm md:text-base font-light leading-relaxed" style={{ color: 'hsl(0 0% 100% / 0.7)' }}>{p.text}</p>
                 </li>
@@ -112,7 +112,7 @@ export function AboutView() {
         <section className="py-24 md:py-32" aria-labelledby="who">
           <div className="px-8 md:px-12 flex flex-wrap items-end justify-between gap-6">
             <div>
-              <Marker n="03" label="Who you’ll live with" />
+              <Marker label="Who you’ll live with" />
               <h2 id="who" className={`mt-6 ${h2}`}>People building their own thing</h2>
             </div>
             <Link href="/coliving" className="text-sm font-medium underline underline-offset-4" style={{ color: colors.accentDark }}>
@@ -147,7 +147,7 @@ export function AboutView() {
             <img src={diving} alt="Diving on the reef off Roatán" loading="lazy" className="w-full h-[260px] md:h-[420px] object-cover rounded-2xl mt-10" />
           </div>
           <div>
-            <Marker n="04" label="Where we are" />
+            <Marker label="Where we are" />
             <h2 id="where" className={`mt-6 ${h2}`}>Duna Tower, Próspera, Roatán</h2>
             <p className="mt-8 max-w-xl text-base md:text-lg font-light leading-relaxed" style={{ color: colors.muted }}>
               Roatán is a 60 km island off the north coast of Honduras, on the Mesoamerican Barrier Reef. Próspera is a

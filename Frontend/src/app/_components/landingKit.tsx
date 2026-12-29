@@ -18,10 +18,11 @@ export const PILL =
 
 export const H2 = 'text-4xl md:text-6xl font-light tracking-tight leading-[1.05]';
 
-export function Marker({ n, label, light = false }: { n: string; label: string; light?: boolean }) {
+/** Section eyebrow: a short label in the accent colour, no numbering. */
+export function Marker({ label, light = false }: { n?: string; label: string; light?: boolean }) {
   return (
-    <p className="text-xs tracking-[0.25em] uppercase font-semibold" style={{ color: light ? 'hsl(0 0% 100% / 0.6)' : colors.muted }}>
-      <span style={{ color: colors.accent }}>/{n}</span>&nbsp;&nbsp;{label}
+    <p className="text-xs tracking-[0.25em] uppercase font-semibold m-0" style={{ color: light ? colors.accent : colors.accentDark }}>
+      {label}
     </p>
   );
 }

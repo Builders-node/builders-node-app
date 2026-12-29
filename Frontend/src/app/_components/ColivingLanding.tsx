@@ -37,13 +37,11 @@ function photosFor(slug: string) {
 
 const body = 'text-base md:text-lg font-light leading-relaxed';
 
-function SectionRow({ section, n }: { section: Section; n: number }) {
-  const num = String(n).padStart(2, '0');
+function SectionRow({ section }: { section: Section }) {
   return (
     <section className="px-8 md:px-12 py-16 md:py-24 grid gap-10 lg:grid-cols-12 border-t" style={{ borderColor: colors.border }}>
       <div className="lg:col-span-5">
-        <span className="text-xs tracking-[0.25em] font-semibold" style={{ color: colors.accent }}>/{num}</span>
-        <h2 className="mt-5 text-3xl md:text-5xl font-light tracking-tight leading-[1.1]">{section.h}</h2>
+        <h2 className="mt-0 text-3xl md:text-5xl font-light tracking-tight leading-[1.1]">{section.h}</h2>
       </div>
       <div className="lg:col-span-7">
         {section.p?.map((para) => (
@@ -95,8 +93,8 @@ export function ColivingLanding({ page }: { page: Landing }) {
         <StatsStrip />
 
         <div className="mt-16 md:mt-24">
-          {sections.slice(0, split).map((s, i) => (
-            <SectionRow key={s.h} section={s} n={i + 1} />
+          {sections.slice(0, split).map((s) => (
+            <SectionRow key={s.h} section={s} />
           ))}
         </div>
 
@@ -108,8 +106,8 @@ export function ColivingLanding({ page }: { page: Landing }) {
 
         {sections.length > split ? (
           <div className="mt-8">
-            {sections.slice(split).map((s, i) => (
-              <SectionRow key={s.h} section={s} n={split + i + 1} />
+            {sections.slice(split).map((s) => (
+              <SectionRow key={s.h} section={s} />
             ))}
           </div>
         ) : null}
@@ -117,7 +115,7 @@ export function ColivingLanding({ page }: { page: Landing }) {
         {/* What every stay includes. */}
         <section className="px-4 md:px-6 py-16 md:py-24" aria-labelledby="included">
           <div className="rounded-3xl px-8 md:px-12 py-20 md:py-28 text-white" style={{ backgroundColor: DARK_PANEL }}>
-            <Marker n={String(sections.length + 1).padStart(2, '0')} label="Every stay includes" light />
+            <Marker label="Every stay includes" light />
             <div className="mt-6 flex flex-wrap items-end justify-between gap-8">
               <h2 id="included" className={`${H2} max-w-3xl`}>Everything for $999 a month</h2>
               <Link
@@ -129,9 +127,9 @@ export function ColivingLanding({ page }: { page: Landing }) {
               </Link>
             </div>
             <ol className="mt-16 grid gap-px sm:grid-cols-2 lg:grid-cols-3 list-none p-0 rounded-2xl overflow-hidden" style={{ backgroundColor: 'hsl(0 0% 100% / 0.1)' }}>
-              {INCLUDED.map((item, i) => (
+              {INCLUDED.map((item) => (
                 <li key={item} className="p-8" style={{ backgroundColor: DARK_PANEL }}>
-                  <span className="text-xs tracking-[0.25em] font-semibold" style={{ color: colors.accent }}>0{i + 1}</span>
+                  <span aria-hidden="true" className="block h-1.5 w-6 rounded-full" style={{ backgroundColor: colors.accent }} />
                   <p className="mt-5 mb-0 text-lg md:text-xl font-light leading-snug">{item}</p>
                 </li>
               ))}
@@ -142,7 +140,7 @@ export function ColivingLanding({ page }: { page: Landing }) {
         {/* FAQ. */}
         <section className="px-8 md:px-12 pb-24 md:pb-32 grid gap-10 lg:grid-cols-12" aria-labelledby="faq">
           <div className="lg:col-span-5">
-            <Marker n={String(sections.length + 2).padStart(2, '0')} label="FAQ" />
+            <Marker label="FAQ" />
             <h2 id="faq" className={`mt-6 ${H2}`}>Questions</h2>
             <Link href="/faq" className="mt-6 inline-block text-sm font-medium underline underline-offset-4" style={{ color: colors.accentDark }}>
               All questions →
