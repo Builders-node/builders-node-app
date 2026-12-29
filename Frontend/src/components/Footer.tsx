@@ -162,7 +162,16 @@ const Footer = ({ showEvents = true, comeBuild = false, seoLinks = true }: Foote
               {[
                 // From the root, so they work from the blog and /affiliate too.
                 { label: "Home", href: "/#home" },
-                { label: "About", href: "/#about" },
+                ...(seoLinks
+                  ? [
+                      { label: "About", href: "/about" },
+                      { label: "Pricing", href: "/pricing" },
+                      { label: "Life at Builders Node", href: "/life" },
+                      { label: "Location", href: "/location" },
+                      { label: "FAQ", href: "/faq" },
+                      { label: "Contact", href: "/contact" },
+                    ]
+                  : [{ label: "About", href: "/#about" }]),
                 ...(showEvents ? [{ label: "Events", href: "/#events" }] : []),
                 { label: "Apply", href: "/apply" },
                 ...(seoLinks ? [] : [{ label: "Blog", href: "/blog" }]),

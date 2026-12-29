@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { getAllPosts } from '@/lib/blog';
+import { COMPANY_PAGES } from '@/seo/pages';
 import { HUB_PAGES, LANDINGS, landingPath } from '@/seo/landings';
 import { BLOG, OG_IMAGE, ROUTES, SITE_ORIGIN, type PublicRoute } from '@/seo/site';
 
@@ -30,6 +31,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(post.updated ?? post.date),
       changeFrequency: 'monthly' as const,
       priority: 0.7,
+    })),
+    ...Object.values(COMPANY_PAGES).map((page) => ({
+      url: SITE_ORIGIN + page.path,
+      lastModified: now,
+      changeFrequency: 'monthly' as const,
+      priority: page.path === '/contact' ? 0.5 : 0.8,
     })),
     ...Object.values(HUB_PAGES).map((hub) => ({
       url: SITE_ORIGIN + hub.path,

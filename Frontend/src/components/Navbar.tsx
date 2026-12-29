@@ -24,10 +24,12 @@ type NavItem = { num: string; label: string; href?: string; page?: 'affiliate' }
 
 const navItems: NavItem[] = [
   { num: "/01", label: "Home", href: "#home" },
-  { num: "/02", label: "About", href: "#about" },
-  { num: "/03", label: "Affiliates", page: "affiliate" },
-  { num: "/04", label: "Blog", href: "/blog" },
-  { num: "/05", label: "Contact", href: "#contact" },
+  // Real pages rather than anchors, so each one can rank on its own.
+  { num: "/02", label: "About", href: "/about" },
+  { num: "/03", label: "Pricing", href: "/pricing" },
+  { num: "/04", label: "Affiliates", page: "affiliate" },
+  { num: "/05", label: "Blog", href: "/blog" },
+  { num: "/06", label: "Contact", href: "/contact" },
 ];
 
 type NavbarProps = {

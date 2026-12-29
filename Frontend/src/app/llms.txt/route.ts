@@ -1,5 +1,6 @@
 import { getAllPosts } from '@/lib/blog';
 import { MAIN_FAQ } from '@/components/MainFaq';
+import { COMPANY_PAGES } from '@/seo/pages';
 import { HUB_PAGES, landingPath, landingsOf, type LandingKind } from '@/seo/landings';
 import { BLOG, CONTACT_EMAIL, ROUTES, SAME_AS, SITE_NAME, SITE_ORIGIN, type PublicRoute } from '@/seo/site';
 
@@ -18,6 +19,7 @@ export function GET() {
     ...(Object.keys(ROUTES) as PublicRoute[]).map(
       (route) => `- [${ROUTES[route].title}](${SITE_ORIGIN}${ROUTES[route].path}): ${ROUTES[route].description}`,
     ),
+    ...Object.values(COMPANY_PAGES).map((page) => `- [${page.h1}](${SITE_ORIGIN}${page.path}): ${page.description}`),
     '',
     '## Blog',
     '',
