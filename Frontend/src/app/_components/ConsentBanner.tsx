@@ -44,31 +44,39 @@ export function ConsentBanner() {
       role="dialog"
       aria-live="polite"
       aria-label="Cookie preferences"
-      className="fixed inset-x-3 bottom-3 z-[1000] mx-auto max-w-xl rounded-2xl border p-4 shadow-xl md:inset-x-auto md:right-5 md:bottom-5 md:p-5"
-      style={{ backgroundColor: '#fff', borderColor: 'hsl(0 0% 88%)', color: 'hsl(0 0% 10%)' }}
+      className="fixed inset-x-3 bottom-3 z-[1000] mx-auto max-w-md rounded-2xl p-6 md:inset-x-auto md:right-6 md:bottom-6 md:p-7"
+      style={{
+        backgroundColor: 'hsl(30 30% 96%)',
+        border: '1px solid hsl(0 0% 10% / 0.12)',
+        color: 'hsl(0 0% 10%)',
+        boxShadow: '0 24px 60px rgba(0, 0, 0, 0.18)',
+      }}
     >
-      <p className="text-sm leading-relaxed">
+      <p className="m-0 text-xs tracking-[0.25em] uppercase font-semibold" style={{ color: '#EA5404' }}>
+        Cookies
+      </p>
+      <p className="mt-3 mb-0 text-sm font-light leading-relaxed" style={{ color: 'hsl(0 0% 36%)' }}>
         {optIn
           ? 'We use cookies for analytics and advertising to understand how the site is used. Nothing is tracked unless you accept.'
           : 'We use cookies for analytics and advertising to understand how the site is used. You can turn them off at any time.'}{' '}
-        <a href="/privacy.html" className="underline underline-offset-2" style={{ color: "inherit" }}>
+        <a href="/privacy.html" className="underline underline-offset-4 font-medium" style={{ color: '#B13B0A' }}>
           Privacy policy
         </a>
       </p>
-      <div className="mt-3 flex flex-wrap gap-2">
+      <div className="mt-6 flex flex-wrap gap-3">
         <button
           type="button"
           onClick={() => choose(true)}
-          className="rounded-full px-6 py-3 text-xs tracking-[0.25em] uppercase font-semibold transition-all duration-300 hover:scale-105"
-          style={{ backgroundColor: 'hsl(0 0% 10%)', color: '#fff' }}
+          className="cursor-pointer rounded-full px-7 py-3 text-xs tracking-[0.25em] uppercase font-semibold text-white transition-all duration-300 hover:scale-105"
+          style={{ backgroundColor: '#EA5404', border: 'none', boxShadow: '0 10px 28px rgba(234, 84, 4, 0.35)' }}
         >
           Accept
         </button>
         <button
           type="button"
           onClick={() => choose(false)}
-          className="rounded-full border px-6 py-3 text-xs tracking-[0.25em] uppercase font-semibold transition-all duration-300 hover:scale-105"
-          style={{ borderColor: 'hsl(0 0% 10% / 0.12)', color: 'hsl(0 0% 10%)' }}
+          className="cursor-pointer rounded-full px-7 py-3 text-xs tracking-[0.25em] uppercase font-semibold transition-all duration-300 hover:scale-105 bg-transparent hover:bg-white"
+          style={{ border: '1px solid hsl(0 0% 10% / 0.12)', color: 'hsl(0 0% 10%)' }}
         >
           Decline
         </button>

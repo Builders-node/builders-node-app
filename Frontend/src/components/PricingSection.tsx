@@ -51,7 +51,6 @@ const PLANS: Plan[] = [
 // tracked labels and buttons — rather than the mock-up's heavier weights.
 const textDark = "hsl(0 0% 10%)";
 const textMuted = "hsl(0 0% 36%)";
-const borderLight = "hsl(0 0% 10% / 0.12)";
 const accent = "#EA5404";
 
 const PricingSection = () => {
@@ -67,10 +66,9 @@ const PricingSection = () => {
             key={plan.name}
             // Plan on the left, photos on the right on a wide screen; on a
             // phone the photos come first, above the plan.
-            className="flex flex-col lg:grid lg:grid-cols-2 lg:gap-6 rounded-2xl p-3 border"
+            className="flex flex-col lg:grid lg:grid-cols-2 lg:gap-6 rounded-2xl p-3"
             style={{
               backgroundColor: "hsl(0 0% 100% / 0.35)",
-              borderColor: plan.popular ? accent : borderLight,
             }}
           >
             {/* Out of the flow on a wide screen: the photos fill whatever height

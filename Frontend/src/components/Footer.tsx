@@ -66,7 +66,7 @@ const Footer = ({ showEvents = true, comeBuild = true, seoLinks = true }: Footer
         {comeBuild ? (
           <div className="mb-20">
             <h2
-              className="text-5xl md:text-7xl lg:text-8xl font-light tracking-tight leading-[1.05] max-w-3xl"
+              className="text-5xl md:text-7xl lg:text-8xl font-light tracking-tight leading-[1.05] max-w-5xl [text-wrap:balance]"
               style={{ color: textWhite }}
             >
               Come build with us.
