@@ -51,7 +51,7 @@ const Navbar = ({ standalone = false }: NavbarProps = {}) => {
   const sectionHref = (href: string) => (standalone && href.startsWith("#") ? `/${href}` : href);
   const progress = useScrollProgress();
   const textColor = scrolled ? "hsl(0 0% 10%)" : "hsl(0 0% 100%)";
-  const mutedColor = scrolled ? "hsl(0 0% 45%)" : "hsl(0 0% 100% / 0.6)";
+  const mutedColor = scrolled ? "hsl(0 0% 36%)" : "hsl(0 0% 100% / 0.6)";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50);
@@ -199,7 +199,7 @@ const Navbar = ({ standalone = false }: NavbarProps = {}) => {
                     style={{ color: "hsl(0 0% 10%)" }}
                     onClick={inAppClick(() => { openAffiliate(); setMobileOpen(false); })}
                   >
-                    <span className="text-xs mr-3" style={{ color: "hsl(0 0% 45%)" }}>{item.num}</span>
+                    <span className="text-xs mr-3" style={{ color: "hsl(0 0% 36%)" }}>{item.num}</span>
                     {item.label}
                   </a>
                 ) : (
@@ -210,7 +210,7 @@ const Navbar = ({ standalone = false }: NavbarProps = {}) => {
                     style={{ color: "hsl(0 0% 10%)" }}
                     onClick={() => setMobileOpen(false)}
                   >
-                    <span className="text-xs mr-3" style={{ color: "hsl(0 0% 45%)" }}>{item.num}</span>
+                    <span className="text-xs mr-3" style={{ color: "hsl(0 0% 36%)" }}>{item.num}</span>
                     {item.label}
                   </a>
                 ),

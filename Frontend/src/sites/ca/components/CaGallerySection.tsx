@@ -17,7 +17,7 @@ import gallery10 from "@/assets/gallery-10.webp";
 gsap.registerPlugin(ScrollTrigger);
 
 const textDark = "hsl(0 0% 10%)";
-const textMuted = "hsl(0 0% 45%)";
+const textMuted = "hsl(0 0% 36%)";
 
 interface GalleryItem {
   src: string;

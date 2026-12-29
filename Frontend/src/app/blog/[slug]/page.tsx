@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 function ApplyCard() {
   return (
-    <div className="rounded-2xl p-6" style={{ background: 'linear-gradient(135deg, hsl(16 90% 45%), hsl(25 100% 50%))', color: '#fff' }}>
+    <div className="rounded-2xl p-6" style={{ background: 'linear-gradient(135deg, hsl(16 90% 38%), hsl(25 100% 50%))', color: '#fff' }}>
       <p className="text-lg font-light leading-snug">Coliving in Próspera for $999/month</p>
       <p className="mt-2 text-sm font-light opacity-90">Your own apartment, coworking, pool and gym. Stays of 1+ month.</p>
       <Link

@@ -13,5 +13,5 @@ export const colors = {
   border: 'hsl(0 0% 10% / 0.12)',
   card: 'hsl(30 30% 96%)',
   accent: '#EA5404',
-  accentDark: '#C2410C',
+  accentDark: '#B13B0A',
 };

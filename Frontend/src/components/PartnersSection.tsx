@@ -9,7 +9,7 @@ const partners = [
 ];
 
 const textDark = "hsl(0 0% 10%)";
-const textMuted = "hsl(0 0% 45%)";
+const textMuted = "hsl(0 0% 36%)";
 const borderLight = "hsl(0 0% 10% / 0.12)";
 
 const PartnersSection = () => {
@@ -34,7 +34,7 @@ const PartnersSection = () => {
               style={{ border: `1px solid ${borderLight}` }}
             >
               {p.isImage ? (
-                <img src={p.logo} alt={p.name} className="h-8 md:h-10 object-contain opacity-40 group-hover:opacity-70 transition-opacity duration-300" />
+                <img loading="lazy" decoding="async" src={p.logo} alt={p.name} className="h-8 md:h-10 object-contain opacity-40 group-hover:opacity-70 transition-opacity duration-300" />
               ) : (
                 <span
                   className="text-lg md:text-xl font-semibold tracking-wider opacity-40 group-hover:opacity-70 transition-opacity duration-300"

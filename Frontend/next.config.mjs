@@ -16,6 +16,45 @@ import { fileURLToPath } from 'node:url';
 
 const imageAsset = { type: 'asset' };
 
+/**
+ * The policy for scripts, styles, frames and connections, sent as
+ * Report-Only for now: browsers log what it would block, nothing breaks.
+ * Once the console stays clean in production, rename the header to
+ * Content-Security-Policy to enforce it.
+ */
+/** The API's origin, from the same variable the client uses. */
+const API_ORIGIN = (() => {
+  try {
+    return new URL(process.env.VITE_API_BASE_URL || 'https://api.buildersnode.com').origin;
+  } catch {
+    return 'https://api.buildersnode.com';
+  }
+})();
+
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.clarity.ms https://*.clarity.ms https://connect.facebook.net https://accounts.google.com",
+  "style-src 'self' 'unsafe-inline' https://accounts.google.com",
+  "img-src 'self' data: blob: https:",
+  "media-src 'self' blob: https://*.public.blob.vercel-storage.com",
+  "font-src 'self' data:",
+  `connect-src 'self' ${API_ORIGIN} https://api.buildersnode.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.clarity.ms https://www.facebook.com https://connect.facebook.net https://accounts.google.com https://script.google.com`,
+  "frame-src 'self' https://accounts.google.com https://www.google.com https://maps.google.com https://www.facebook.com",
+  "frame-ancestors 'self'",
+  "base-uri 'self'",
+  "form-action 'self' https://script.google.com",
+  "object-src 'none'",
+].join('; ');
+
+const SECURITY_HEADERS = [
+  { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains' },
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=()' },
+  { key: 'Content-Security-Policy-Report-Only', value: CSP },
+];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -35,6 +74,8 @@ const nextConfig = {
   },
   async headers() {
     return [
+      // Baseline security headers on every response.
+      { source: '/:path*', headers: SECURITY_HEADERS },
       // The private guide's files: reachable by link, never indexed.
       { source: '/g/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
       // The CA subdomain is a campaign site; the apex domain is the one to index.

@@ -19,7 +19,7 @@ type AffiliateProps = {
 };
 
 const textDark = 'hsl(0 0% 10%)';
-const textMuted = 'hsl(0 0% 45%)';
+const textMuted = 'hsl(0 0% 36%)';
 const borderLight = 'hsl(0 0% 10% / 0.12)';
 const accent = '#EA5404';
 
@@ -204,8 +204,11 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
                     </h1>
                   ) : (
                     // Holds the space so the page doesn't jump when the real
-                    // heading arrives a moment later.
-                    <div style={{ minHeight: '3.5em' }} aria-hidden="true" />
+                    // heading arrives a moment later, and gives the server-
+                    // rendered page (what crawlers read) a heading meanwhile.
+                    <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl" style={{ minHeight: '3.5em' }}>
+                      <span className="sr-only">Builders Node affiliate programme: earn a reward for everyone you send</span>
+                    </h1>
                   )}
                   <p className="mt-6 text-base md:text-lg font-light leading-relaxed max-w-xl" style={{ color: textMuted }}>
                     Builders Node is a startup society in Próspera, Roatán — rooms, meals, coworking, gym and a community of
@@ -313,7 +316,7 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
 
             {/* The terms, stated once and plainly */}
             <section className="px-8 md:px-12 py-20 md:py-28">
-              <div className="rounded-sm p-10 md:p-16" style={{ background: 'linear-gradient(135deg, hsl(16 90% 45%), hsl(25 100% 50%))' }}>
+              <div className="rounded-sm p-10 md:p-16" style={{ background: 'linear-gradient(135deg, hsl(16 90% 38%), hsl(25 100% 50%))' }}>
                 <p className="text-xs tracking-[0.25em] uppercase mb-5" style={{ color: 'hsl(0 0% 100% / 0.65)' }}>
                   The terms
                 </p>
@@ -391,7 +394,7 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
                           </span>
                           <h3
                             className="text-lg md:text-xl font-light transition-colors duration-300"
-                            style={{ color: isOpen ? 'hsl(16 90% 45%)' : textDark }}
+                            style={{ color: isOpen ? 'hsl(16 90% 38%)' : textDark }}
                           >
                             {faq.q}
                           </h3>

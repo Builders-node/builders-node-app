@@ -17,7 +17,7 @@ const MAP_SRC = `https://maps.google.com/maps?q=${DUNA_TOWER.lat},${DUNA_TOWER.l
 // The landing's own palette and type: light headings, muted body, the
 // same accent as everywhere else.
 const textDark = "hsl(0 0% 10%)";
-const textMuted = "hsl(0 0% 45%)";
+const textMuted = "hsl(0 0% 36%)";
 const borderLight = "hsl(0 0% 10% / 0.12)";
 const accent = "#EA5404";
 

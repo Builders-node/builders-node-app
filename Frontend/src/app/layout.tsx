@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { Providers } from './_components/Providers';
+import { ConsentBanner } from './_components/ConsentBanner';
 import { KEYWORDS, OG_IMAGE, OG_IMAGE_ALT, ROUTES, SITE_NAME, SITE_ORIGIN } from '@/seo/site';
 import '../tailwind.css';
 import '../styles.css';
@@ -50,14 +51,22 @@ export const viewport: Viewport = {
 };
 
 /**
- * Analytics, inline in <head> exactly as index.html had them, so they run
- * before the app on every entry page.
+ * Analytics, inline in <head> so they run before the app on every entry page,
+ * behind the visitor's cookie choice.
  *
- * GA4 everywhere. Clarity and the Meta Pixel only when the visit starts on a
- * marketing page: a session that opens on the member app or admin would hand
- * session recordings of personal data to Microsoft and page URLs to Meta.
- * Decided once, on the first path — a visitor who signs in later keeps the
- * tags, which is why AppShell also masks itself for Clarity.
+ * The choice is stored in localStorage ("bn_consent": granted | denied). With
+ * no choice yet, the default depends on where the visitor is: proxy.ts sets
+ * the "bn_region" cookie to "optin" for the EU, EEA, UK, Switzerland and
+ * Quebec, where tracking needs a yes first, and to "optout" elsewhere, where
+ * it runs until the visitor declines. The banner (ConsentBanner) asks either
+ * way and calls window.bnSetConsent.
+ *
+ * GA4 runs in Consent Mode v2, so it always loads and sends only cookieless
+ * pings until consent is granted. Clarity and the Meta Pixel load only once
+ * consent is granted, and only when the visit starts on a marketing page: a
+ * session that opens on the member app or admin would hand session recordings
+ * of personal data to Microsoft and page URLs to Meta. AppShell also masks
+ * itself for Clarity.
  *
  * Client-side navigation only fires the first pageview automatically: GA4's
  * Enhanced Measurement follows History changes, Clarity follows the SPA on its
@@ -66,26 +75,46 @@ export const viewport: Viewport = {
 const ANALYTICS = `
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-R8TK8WED2W');
-window.__bnPrivatePath = /^\\/(admin|account|users|security|profile|community|resources|pass)(\\/|$)/.test(location.pathname);
-if (!window.__bnPrivatePath) {
-  (function(c,l,a,r,i,t,y){
-    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-  })(window, document, "clarity", "script", "xp88r9umx0");
-  !function(f,b,e,v,n,t,s)
-  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-  n.queue=[];t=b.createElement(e);t.async=!0;
-  t.src=v;s=b.getElementsByTagName(e)[0];
-  s.parentNode.insertBefore(t,s)}(window, document,'script',
-  'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', '1588924822748945');
-  fbq('track', 'PageView');
-}
+(function(){
+  var stored = null;
+  try { stored = localStorage.getItem('bn_consent'); } catch (e) {}
+  var optIn = /(?:^|; )bn_region=optin(?:;|$)/.test(document.cookie);
+  var granted = stored ? stored === 'granted' : !optIn;
+  var state = function (on) { var v = on ? 'granted' : 'denied'; return { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v }; };
+  gtag('consent', 'default', Object.assign(state(granted), { wait_for_update: 500 }));
+  gtag('js', new Date());
+  gtag('config', 'G-R8TK8WED2W');
+  window.__bnPrivatePath = /^\\/(admin|account|users|security|profile|community|resources|pass)(\\/|$)/.test(location.pathname);
+  var loaded = false;
+  function loadTrackers() {
+    if (loaded || window.__bnPrivatePath) return;
+    loaded = true;
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "xp88r9umx0");
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1588924822748945');
+    fbq('track', 'PageView');
+  }
+  if (granted) loadTrackers();
+  window.bnConsent = { stored: stored, optIn: optIn };
+  window.bnSetConsent = function (on) {
+    try { localStorage.setItem('bn_consent', on ? 'granted' : 'denied'); } catch (e) {}
+    window.bnConsent.stored = on ? 'granted' : 'denied';
+    gtag('consent', 'update', state(on));
+    if (window.clarity) window.clarity('consent', on);
+    if (on) loadTrackers();
+  };
+})();
 `;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -97,17 +126,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: ANALYTICS }} />
       </head>
       <body>
-        {/* Meta Pixel no-JS fallback. */}
-        <noscript>
-          <img
-            height="1"
-            width="1"
-            style={{ display: 'none' }}
-            alt=""
-            src="https://www.facebook.com/tr?id=1588924822748945&ev=PageView&noscript=1"
-          />
-        </noscript>
         <Providers>{children}</Providers>
+        <ConsentBanner />
       </body>
     </html>
   );

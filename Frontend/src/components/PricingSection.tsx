@@ -50,7 +50,7 @@ const PLANS: Plan[] = [
 // The landing's own palette and type — light headings, muted body, uppercase
 // tracked labels and buttons — rather than the mock-up's heavier weights.
 const textDark = "hsl(0 0% 10%)";
-const textMuted = "hsl(0 0% 45%)";
+const textMuted = "hsl(0 0% 36%)";
 const borderLight = "hsl(0 0% 10% / 0.12)";
 const accent = "#EA5404";
 
@@ -181,7 +181,10 @@ function PhotoSlider({ plan, onOpen }: { plan: Plan; onOpen: (index: number) => 
     <div className="relative h-56 sm:h-72 lg:h-full">
       <div
         ref={trackRef}
-        className="flex gap-2 h-full overflow-x-auto snap-x snap-mandatory rounded-xl"
+        tabIndex={0}
+          role="region"
+          aria-label="Apartment photos"
+          className="flex gap-2 h-full overflow-x-auto snap-x snap-mandatory rounded-xl"
         style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
       >
         {plan.photos.map((photo, i) => (

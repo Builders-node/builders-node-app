@@ -8,7 +8,7 @@ import { storedCampaignCode } from '@/lib/campaign';
 import logo from '@/assets/logo.svg';
 
 const textDark = 'hsl(0 0% 10%)';
-const textMuted = 'hsl(0 0% 45%)';
+const textMuted = 'hsl(0 0% 36%)';
 const accent = '#EA5404';
 
 /**

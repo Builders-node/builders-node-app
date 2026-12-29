@@ -1,6 +1,7 @@
 import { inAppClick, useAccountNav, useApplyNav } from "@/lib/applyNav";
 import { Mail, ArrowUpRight } from "lucide-react";
 import logo from "@/assets/logo.svg";
+import { OPEN_CONSENT_EVENT } from "@/app/_components/ConsentBanner";
 import { AUDIENCE_LINKS, COMPARE_LINKS, COUNTRY_LINKS, GLOSSARY_LINKS, GUIDE_LINKS, HUBS, type SiteLink } from "@/seo/links";
 
 const textWhite = "hsl(0 0% 100%)";
@@ -58,7 +59,7 @@ const Footer = ({ showEvents = true, comeBuild = false, seoLinks = true }: Foote
     <footer
       id="contact"
       className="px-8 md:px-12 pt-20 pb-12"
-      style={{ background: "linear-gradient(135deg, hsl(16 90% 45%), hsl(25 100% 50%))" }}
+      style={{ background: "linear-gradient(135deg, hsl(16 90% 38%), hsl(25 100% 50%))" }}
     >
       <div>
         {/* Big CTA */}
@@ -131,7 +132,7 @@ const Footer = ({ showEvents = true, comeBuild = false, seoLinks = true }: Foote
         <div className="grid gap-12 mb-16 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
           <div className="sm:col-span-2 md:col-span-3 lg:col-span-1">
             <h3 className="mb-4" aria-label="Builders Node">
-              <img
+              <img loading="lazy" decoding="async"
                 src={logo}
                 alt="Builders Node"
                 className="h-7 w-auto"
@@ -208,6 +209,14 @@ const Footer = ({ showEvents = true, comeBuild = false, seoLinks = true }: Foote
                   {link.label}
                 </a>
               ))}
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new Event(OPEN_CONSENT_EVENT))}
+                className="block text-sm hover:opacity-70 transition-opacity text-left"
+                style={{ color: textWhite }}
+              >
+                Cookie settings
+              </button>
             </div>
 
             <h4 className="text-[11px] tracking-[0.25em] uppercase mt-10 mb-4" style={{ color: textWhiteMuted }}>

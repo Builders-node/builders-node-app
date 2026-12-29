@@ -37,7 +37,7 @@ export const ROUTES: Record<PublicRoute, RouteMeta> = {
     path: '/',
     title: 'Coliving for Founders in Próspera, Roatán — Builders Node',
     description:
-      'Coliving community for founders, builders and creators in Próspera on Roatán, Honduras. Private apartment, coworking, pool and gym for $999/month. Stays of 1+ month.',
+      'Coliving for founders, builders and creators in Próspera on Roatán, Honduras. Private apartment, coworking, pool and gym for $999/month.',
     sitemapPriority: '1.0',
     sitemapChangefreq: 'weekly',
   },
@@ -52,7 +52,7 @@ export const ROUTES: Record<PublicRoute, RouteMeta> = {
   },
   affiliate: {
     path: '/affiliate',
-    title: 'Affiliate Program: Refer Founders to Coliving in Próspera — Builders Node',
+    title: 'Affiliate Program: Refer Founders — Builders Node',
     description:
       'Earn a reward for every founder you send to Builders Node, a coliving community in Próspera. Sign up, share your link, get paid when they join.',
     crumb: 'Affiliate program',
@@ -220,6 +220,16 @@ export const INDEXABLE_ROBOTS: Metadata['robots'] = {
   googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 },
 };
 
+/**
+ * A page title with the brand after it, when that still fits the ~60
+ * characters a search result shows; otherwise the title alone, so the words
+ * that matter aren't the ones cut off.
+ */
+export function withBrand(title: string): string {
+  const branded = `${title} — ${SITE_NAME}`;
+  return branded.length <= 62 ? branded : title;
+}
+
 /** JSON-LD as a script tag's contents, safe against `</script>` in any string. */
 export function jsonLdString(data: object): string {
   return JSON.stringify(data).replace(/</g, '\\u003c');
@@ -229,7 +239,7 @@ export function jsonLdString(data: object): string {
 
 export const BLOG = {
   path: '/blog',
-  title: 'Blog: Coliving, Próspera and Building a Startup Abroad — Builders Node',
+  title: 'Blog: Coliving, Próspera and Startups Abroad — Builders Node',
   description:
     'Guides from Builders Node on coliving for founders, life and business in Próspera, getting to Roatán from the US and Canada, and building a company abroad.',
 };
@@ -237,6 +247,9 @@ export const BLOG = {
 type PostLike = {
   slug: string;
   title: string;
+  /** A shorter title for search results, when the headline is long. */
+  metaTitle?: string;
+  metaDescription?: string;
   description: string;
   date: string;
   updated?: string;
@@ -267,10 +280,11 @@ export function blogIndexMetadata(): Metadata {
 
 export function blogPostMetadata(post: PostLike): Metadata {
   const url = `${BLOG.path}/${post.slug}`;
-  const title = `${post.title} — Builders Node`;
+  const title = withBrand(post.metaTitle ?? post.title);
+  const description = post.metaDescription ?? post.description;
   return {
     title,
-    description: post.description,
+    description,
     keywords: post.tags.length ? post.tags.join(', ') : undefined,
     alternates: { canonical: url, languages: Object.fromEntries(HREFLANGS.map((lang) => [lang, url])) },
     robots: INDEXABLE_ROBOTS,
@@ -278,12 +292,12 @@ export function blogPostMetadata(post: PostLike): Metadata {
       type: 'article',
       url,
       title,
-      description: post.description,
+      description,
       publishedTime: post.date,
       modifiedTime: post.updated ?? post.date,
       tags: post.tags,
     },
-    twitter: { title, description: post.description },
+    twitter: { title, description },
   };
 }
 
@@ -378,7 +392,7 @@ type ContentPage = {
 };
 
 export function contentPageMetadata(page: Pick<ContentPage, 'path' | 'title' | 'description' | 'image'>): Metadata {
-  const title = `${page.title} — ${SITE_NAME}`;
+  const title = withBrand(page.title);
   const images = page.image ? [{ url: page.image, width: 1600, height: 900 }] : undefined;
   return {
     title,

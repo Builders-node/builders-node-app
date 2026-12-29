@@ -1,6 +1,8 @@
 ---
 title: "Coliving for Founders in Próspera: What Builders Node Is and Who It's For"
+metaTitle: "Coliving for Founders in Próspera: Who It's For"
 description: "What founder coliving at Builders Node in Próspera, Roatán looks like: your own apartment, coworking with an ocean view, a community of builders, and what $999/month covers."
+metaDescription: "Founder coliving at Builders Node in Próspera, Roatán: your own apartment, ocean-view coworking, a builder community, and what $999/month covers."
 date: 2026-12-29
 category: Coliving
 cover: /blog/founders.jpg

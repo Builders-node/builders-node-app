@@ -18,9 +18,9 @@ export type CompanyPage = {
 export const COMPANY_PAGES: Record<CompanyPageKey, CompanyPage> = {
   about: {
     path: '/about',
-    title: 'About Builders Node: a Coliving Community and Startup Society in Próspera',
+    title: 'About Builders Node: Founder Coliving in Próspera',
     description:
-      'Builders Node is a coliving community in Próspera, Roatán, where founders, builders and creators live in the same tower, work on their own projects, and share dinners, sport and weekends.',
+      'Builders Node is a coliving community in Próspera, Roatán, where founders, builders and creators live in one tower and share dinners, sport and weekends.',
     h1: 'About Builders Node',
     crumb: 'About',
     intro:
@@ -30,16 +30,16 @@ export const COMPANY_PAGES: Record<CompanyPageKey, CompanyPage> = {
     path: '/pricing',
     title: 'Pricing: Founder Coliving in Próspera for $999/month',
     description:
-      'Coliving at Builders Node costs $999/month: a private apartment in Duna Tower, coworking, pool, gym, sauna and the community. Stays of 1+ month, with optional meals and company setup.',
+      'Coliving at Builders Node costs $999/month: a private apartment in Duna Tower, coworking, pool, gym, sauna and the community. Stays of 1+ month.',
     h1: 'Pricing',
     crumb: 'Pricing',
     intro: 'One plan: your own apartment, coworking, pool, gym, sauna and the community for $999/month. Stays of one month or longer.',
   },
   life: {
     path: '/life',
-    title: 'Life at Builders Node: a Week of Coliving in Próspera, Roatán',
+    title: 'Life at Builders Node: a Week of Coliving in Próspera',
     description:
-      'What a week at Builders Node looks like: deep work in an ocean-view coworking space, founder sessions, sport, diving, community dinners and weekend trips around Roatán.',
+      'A week at Builders Node: deep work in an ocean-view coworking space, founder sessions, sport, diving, community dinners and trips around Roatán.',
     h1: 'Life at Builders Node',
     crumb: 'Life',
     intro: 'Deep work in the mornings, founder sessions and sport in the afternoons, dinners and sunsets in the evenings, and trips around the island at the weekend.',

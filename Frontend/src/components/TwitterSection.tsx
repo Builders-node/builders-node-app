@@ -155,7 +155,7 @@ const TweetCard = ({ tweet }: { tweet: Tweet }) => (
         <p className="font-semibold text-sm leading-tight truncate" style={{ color: "hsl(0 0% 10%)" }}>
           {tweet.name}
         </p>
-        <p className="text-xs mt-0.5" style={{ color: "hsl(0 0% 45%)" }}>
+        <p className="text-xs mt-0.5" style={{ color: "hsl(0 0% 36%)" }}>
           {tweet.handle}
         </p>
       </div>
@@ -180,7 +180,7 @@ const TweetCard = ({ tweet }: { tweet: Tweet }) => (
 
     <div
       className="flex items-center gap-2 mt-4 pt-4 text-xs tracking-wide uppercase"
-      style={{ color: "hsl(0 0% 45%)", borderTop: "1px solid hsl(0 0% 10% / 0.08)" }}
+      style={{ color: "hsl(0 0% 36%)", borderTop: "1px solid hsl(0 0% 10% / 0.08)" }}
     >
       <span>{tweet.date}</span>
       <span style={{ color: "hsl(0 0% 10% / 0.2)" }}>·</span>
@@ -198,7 +198,7 @@ const TwitterSection = ({ hide = [] }: { hide?: string[] } = {}) => {
     <section className="py-24 md:py-32">
       {/* Header */}
       <div className="px-8 md:px-12 mb-16">
-        <p className="text-xs tracking-[0.25em] uppercase mb-4" style={{ color: "hsl(0 0% 45%)" }}>
+        <p className="text-xs tracking-[0.25em] uppercase mb-4" style={{ color: "hsl(0 0% 36%)" }}>
           Community
         </p>
         <h2
@@ -210,14 +210,17 @@ const TwitterSection = ({ hide = [] }: { hide?: string[] } = {}) => {
         </h2>
         <p
           className="text-base md:text-lg font-light max-w-lg"
-          style={{ color: "hsl(0 0% 45%)" }}
+          style={{ color: "hsl(0 0% 36%)" }}
         >
           Voices from founders, investors, and builders who've experienced Próspera and the Builders Node community.
         </p>
       </div>
 
       {/* Mobile: horizontal slider */}
-      <div className="md:hidden flex overflow-x-auto gap-4 snap-x snap-mandatory scrollbar-hide pb-4 pl-8" style={{ scrollPaddingLeft: '2rem' }}>
+      <div tabIndex={0}
+          role="region"
+          aria-label="Posts from members"
+          className="md:hidden flex overflow-x-auto gap-4 snap-x snap-mandatory scrollbar-hide pb-4 pl-8" style={{ scrollPaddingLeft: '2rem' }}>
         {shown.map((tweet, i) => (
           <div key={i} className="shrink-0 w-[80vw] snap-start">
             <TweetCard tweet={tweet} />

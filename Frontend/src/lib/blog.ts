@@ -9,6 +9,8 @@ import { marked } from 'marked';
  *
  * Frontmatter:
  *   title        — the headline (and the page title)
+ *   metaTitle    — optional shorter title for search results
+ *   metaDescription — optional shorter description for search results
  *   description  — the search snippet and the lead under the headline
  *   date         — first published, YYYY-MM-DD
  *   updated      — optional, last meaningful change, YYYY-MM-DD
@@ -27,6 +29,8 @@ const BLOG_DIR = path.join(process.cwd(), 'content', 'blog');
 export type BlogPostMeta = {
   slug: string;
   title: string;
+  metaTitle?: string;
+  metaDescription?: string;
   description: string;
   date: string;
   updated?: string;
@@ -68,6 +72,8 @@ function readFile(slug: string) {
   const meta: BlogPostMeta = {
     slug,
     title: String(data.title ?? slug),
+    metaTitle: data.metaTitle ? String(data.metaTitle) : undefined,
+    metaDescription: data.metaDescription ? String(data.metaDescription) : undefined,
     description: String(data.description ?? ''),
     date: toDate(data.date) ?? '1970-01-01',
     updated: toDate(data.updated),

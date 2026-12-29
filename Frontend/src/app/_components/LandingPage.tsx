@@ -7,7 +7,7 @@ import { KIND_META, landingPath, type Landing } from '@/seo/landings';
 import { GUIDE_LINKS, HUBS, type SiteLink } from '@/seo/links';
 import { contentPageData, contentPageMetadata } from '@/seo/site';
 
-const gradient = 'linear-gradient(135deg, hsl(16 90% 45%), hsl(25 100% 50%))';
+const gradient = 'linear-gradient(135deg, hsl(16 90% 38%), hsl(25 100% 50%))';
 
 export function landingMetadata(page: Landing): Metadata {
   return contentPageMetadata({ path: landingPath(page), title: page.title, description: page.description, image: page.cover });

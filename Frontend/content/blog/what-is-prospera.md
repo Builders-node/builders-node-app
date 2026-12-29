@@ -1,6 +1,8 @@
 ---
 title: "What Is Próspera? A Founder's Guide to the Startup City on Roatán"
+metaTitle: "What Is Próspera? A Founder's Guide"
 description: "Próspera explained for founders: a privately governed jurisdiction on Roatán, Honduras, where you can register a company in about 40 minutes and pay taxes as low as 1%–5%."
+metaDescription: "Próspera explained for founders: a private jurisdiction on Roatán, Honduras, where you can register a company in 40 minutes and pay 1%–5% tax."
 date: 2026-12-29
 category: Próspera
 cover: /blog/prospera.jpg

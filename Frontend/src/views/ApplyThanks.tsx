@@ -74,7 +74,7 @@ export function ApplyThanks({ setActivePage, currentUserId }: ApplyThanksProps) 
               {applicant.email ? (
                 <p
                   className="mt-4 inline-flex items-center gap-2 text-sm"
-                  style={{ color: 'hsl(0 0% 45%)' }}
+                  style={{ color: 'hsl(0 0% 36%)' }}
                 >
                   <Mail size={15} aria-hidden="true" />
                   We&apos;ve emailed a confirmation to <strong style={{ color: 'hsl(0 0% 20%)' }}>{applicant.email}</strong>
@@ -111,7 +111,7 @@ export function ApplyThanks({ setActivePage, currentUserId }: ApplyThanksProps) 
             ) : null}
           </div>
 
-          <p className="mt-10 text-sm" style={{ color: 'hsl(0 0% 45%)' }}>
+          <p className="mt-10 text-sm" style={{ color: 'hsl(0 0% 36%)' }}>
             While you wait —{' '}
             <a
               href={TELEGRAM_COMMUNITY_URL}

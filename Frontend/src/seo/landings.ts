@@ -61,7 +61,7 @@ const audiences: Landing[] = [
     slug: 'startup-founders',
     title: 'Coliving for Startup Founders in Próspera, Roatán',
     description:
-      'Founder coliving in Próspera, Roatán: your own apartment, ocean-view coworking and a community of builders for $999/month. Register a company in about 40 minutes.',
+      'Founder coliving in Próspera, Roatán: your own apartment, ocean-view coworking and a builder community for $999/month. Start a company in 40 minutes.',
     eyebrow: 'Coliving for founders',
     h1: 'Coliving for startup founders',
     intro:
@@ -102,7 +102,7 @@ const audiences: Landing[] = [
     slug: 'ai-founders',
     title: 'Coliving for AI Founders and Researchers in Próspera',
     description:
-      'Coliving for AI founders, engineers and researchers in Próspera, Roatán: 260 Mbps internet, ocean-view coworking, your own apartment and a builder community for $999/month.',
+      'Coliving for AI founders and researchers in Próspera, Roatán: 260 Mbps internet, ocean-view coworking and your own apartment for $999/month.',
     eyebrow: 'Coliving for AI builders',
     h1: 'Coliving for AI founders and researchers',
     intro:
@@ -139,7 +139,7 @@ const audiences: Landing[] = [
     slug: 'software-engineers',
     title: 'Coliving for Remote Software Engineers in the Caribbean',
     description:
-      'Remote software engineer? Work from Roatán in a US time zone: your own apartment, 260 Mbps internet, ocean-view coworking, pool and gym at Builders Node for $999/month.',
+      'Remote engineer? Work from Roatán on US hours: your own apartment, 260 Mbps internet, ocean-view coworking, pool and gym for $999/month.',
     eyebrow: 'Coliving for engineers',
     h1: 'Coliving for remote software engineers',
     intro:
@@ -172,7 +172,7 @@ const audiences: Landing[] = [
     slug: 'crypto-builders',
     title: 'Coliving for Crypto and Web3 Builders in Próspera',
     description:
-      'Coliving for crypto and web3 builders in Próspera, Roatán, a startup city in the network state movement. Your own apartment, coworking and a builder community for $999/month.',
+      'Coliving for crypto and web3 builders in Próspera, Roatán: your own apartment, coworking and a community of builders for $999/month.',
     eyebrow: 'Coliving for crypto builders',
     h1: 'Coliving for crypto and web3 builders',
     intro:
@@ -211,7 +211,7 @@ const audiences: Landing[] = [
     slug: 'digital-nomads',
     title: 'Digital Nomad Coliving in the Caribbean: Roatán, Honduras',
     description:
-      'Digital nomad coliving on Roatán: a private furnished studio, fast internet, coworking, pool and a community of builders in Próspera for $999/month. Nonstop flights from the US and Canada.',
+      'Digital nomad coliving on Roatán: a furnished studio, fast internet, coworking, pool and a builder community for $999/month. Nonstop from the US.',
     eyebrow: 'Coliving for digital nomads',
     h1: 'Digital nomad coliving in the Caribbean',
     intro:
@@ -250,7 +250,7 @@ const audiences: Landing[] = [
     slug: 'content-creators',
     title: 'Coliving for Content Creators in Próspera, Roatán',
     description:
-      'Coliving for content creators on Roatán: a Caribbean backdrop, fast uploads, your own studio apartment and a community of founders and builders in Próspera for $999/month.',
+      'Coliving for creators on Roatán: a Caribbean backdrop, 250 Mbps uploads, your own studio and a community of founders for $999/month.',
     eyebrow: 'Coliving for creators',
     h1: 'Coliving for content creators',
     intro:
@@ -284,7 +284,7 @@ const audiences: Landing[] = [
     slug: 'indie-hackers',
     title: 'Coliving for Indie Hackers and Solo Founders',
     description:
-      'Coliving for indie hackers and solo founders in Próspera, Roatán: a month of focused building, a private studio, coworking and a community of makers for $999/month.',
+      'Coliving for indie hackers and solo founders in Próspera, Roatán: a private studio, coworking and a community of makers for $999/month.',
     eyebrow: 'Coliving for indie hackers',
     h1: 'Coliving for indie hackers and solo founders',
     intro:
@@ -326,9 +326,9 @@ const countries: Landing[] = [
   {
     kind: 'country',
     slug: 'united-states',
-    title: 'Coliving in Roatán for Americans: Flights, Visa and Time Zone',
+    title: 'Coliving in Roatán for Americans: Flights, Visa, Time Zone',
     description:
-      'Coliving in the Caribbean for Americans: nonstop flights to Roatán from Miami, Houston, Dallas, Atlanta and Denver, no visa for a tourist visit, and a Central Time workday.',
+      'Coliving in the Caribbean for Americans: nonstop flights to Roatán from Miami, Houston, Dallas, Atlanta and Denver, no visa, Central Time.',
     eyebrow: 'Coliving for Americans',
     h1: 'Coliving in Roatán from the United States',
     intro:
@@ -372,9 +372,9 @@ const countries: Landing[] = [
   {
     kind: 'country',
     slug: 'canada',
-    title: 'Coliving in Roatán for Canadians: Flights from Toronto and Montreal',
+    title: 'Coliving in Roatán for Canadians: Flights and Entry',
     description:
-      'Coliving in the Caribbean for Canadians: nonstop flights to Roatán from Toronto and seasonal flights from Montreal, no visa for a tourist visit, and a workday in sync with Canada.',
+      'Coliving in the Caribbean for Canadians: flights to Roatán from Toronto and Montreal, no visa for a tourist visit, and Canadian working hours.',
     eyebrow: 'Coliving for Canadians',
     h1: 'Coliving in Roatán from Canada',
     intro:
@@ -411,9 +411,9 @@ const countries: Landing[] = [
   {
     kind: 'country',
     slug: 'united-kingdom',
-    title: 'Coliving in Roatán from the UK: Getting There, Visa and Time Zone',
+    title: 'Coliving in Roatán from the UK: Flights, Visa, Time Zone',
     description:
-      'Coliving in the Caribbean from the UK: how to get to Roatán via a US hub, entry without a visa for a tourist visit, the time difference, and life at Builders Node in Próspera.',
+      'Coliving in the Caribbean from the UK: getting to Roatán via a US hub, entry without a visa, the time difference, and life at Builders Node.',
     eyebrow: 'Coliving from the UK',
     h1: 'Coliving in Roatán from the United Kingdom',
     intro:
@@ -446,9 +446,9 @@ const countries: Landing[] = [
   {
     kind: 'country',
     slug: 'europe',
-    title: 'Coliving in Roatán from Europe: Getting There, Visa and Time Zone',
+    title: 'Coliving in Roatán from Europe: Flights, Visa, Time Zone',
     description:
-      'Coliving in the Caribbean for Europeans: how to get to Roatán, entry without a visa for most EU citizens, the time difference, and founder coliving at Builders Node in Próspera.',
+      'Coliving in the Caribbean from Europe: getting to Roatán, visa-free entry for most EU citizens, the time difference, and founder coliving.',
     eyebrow: 'Coliving from Europe',
     h1: 'Coliving in Roatán from Europe',
     intro:
@@ -615,7 +615,7 @@ const glossary: Landing[] = [
     kind: 'glossary',
     slug: 'coliving',
     title: 'What Is Coliving? Meaning, Types and How It Works',
-    description: 'Coliving explained: what it means, how it differs from renting or a hostel, the main types, what is usually included, and who it suits, with founder coliving as an example.',
+    description: 'Coliving explained: what it means, how it differs from renting or a hostel, what is usually included, and who it suits.',
     eyebrow: 'Glossary',
     h1: 'What is coliving?',
     intro:
@@ -656,7 +656,7 @@ const glossary: Landing[] = [
     kind: 'glossary',
     slug: 'prospera',
     title: 'What Is Próspera? The Startup City on Roatán, Explained',
-    description: 'Próspera explained: a privately governed jurisdiction on Roatán, Honduras, with its own regulatory framework, fast company registration and a simple tax system.',
+    description: 'Próspera explained: a privately governed jurisdiction on Roatán, Honduras, with its own rules, fast company registration and low taxes.',
     eyebrow: 'Glossary',
     h1: 'What is Próspera?',
     intro:
@@ -698,7 +698,7 @@ const glossary: Landing[] = [
     kind: 'glossary',
     slug: 'e-residency',
     title: 'Próspera E-Residency: What It Is and Who It Is For',
-    description: 'Próspera E-Residency explained: register and run a company in Próspera without living there full time. What it is for, who uses it, and how Builders Node members get help.',
+    description: 'Próspera E-Residency explained: register and run a company in Próspera without living there full time, and who it is for.',
     eyebrow: 'Glossary',
     h1: 'What is Próspera E-Residency?',
     intro:
@@ -734,7 +734,7 @@ const glossary: Landing[] = [
     kind: 'glossary',
     slug: 'startup-society',
     title: 'What Is a Startup Society? Definition and Examples',
-    description: 'A startup society is a new community or jurisdiction built like a startup: small, experimental and opt-in. What the term means, how it relates to network states, and examples.',
+    description: 'A startup society is a new community built like a startup: small, experimental and opt-in. What it means and how it relates to network states.',
     eyebrow: 'Glossary',
     h1: 'What is a startup society?',
     intro:
@@ -775,7 +775,7 @@ const glossary: Landing[] = [
     kind: 'glossary',
     slug: 'network-state',
     title: 'What Is a Network State? Meaning and Real-World Examples',
-    description: 'The network state, explained: Balaji Srinivasan\'s idea of an online community that gains territory and recognition, how it relates to startup societies, and where to see it in practice.',
+    description: 'The network state, explained: Balaji Srinivasan\'s idea of an online community that gains land and recognition, and where to see it today.',
     eyebrow: 'Glossary',
     h1: 'What is a network state?',
     intro:
@@ -811,7 +811,7 @@ const glossary: Landing[] = [
     kind: 'glossary',
     slug: 'charter-city',
     title: 'What Is a Charter City? Definition, History and Examples',
-    description: 'A charter city is a new city with its own rules, set out in a charter, inside an existing country. Where the idea comes from, how it works, and Próspera as an example.',
+    description: 'A charter city is a new city with its own rules inside an existing country. Where the idea comes from, how it works, and Próspera as an example.',
     eyebrow: 'Glossary',
     h1: 'What is a charter city?',
     intro:
@@ -850,8 +850,8 @@ const glossary: Landing[] = [
   {
     kind: 'glossary',
     slug: 'digital-nomad',
-    title: 'What Is a Digital Nomad? Meaning, Lifestyle and Where to Go',
-    description: 'A digital nomad works remotely while living in different places. What the lifestyle involves, what nomads look for in a base, and coliving in Roatán as an option.',
+    title: 'What Is a Digital Nomad? Meaning and Where to Go',
+    description: 'A digital nomad works remotely while living in different places. What the lifestyle involves, what nomads look for, and Roatán as a base.',
     eyebrow: 'Glossary',
     h1: 'What is a digital nomad?',
     intro:
@@ -899,21 +899,21 @@ export const getLanding = (kind: LandingKind, slug: string) => LANDINGS.find((l)
 export const HUB_PAGES = {
   coliving: {
     path: '/coliving',
-    title: 'Coliving in Próspera, Roatán: Guides by Who You Are and Where You Are From',
+    title: 'Coliving Guides: Próspera, Roatán for Founders and Nomads',
     h1: 'Coliving guides',
     description:
-      'Find out what coliving at Builders Node in Próspera, Roatán looks like for founders, AI builders, engineers, crypto builders, nomads and creators, and how to get here from your country.',
+      'What coliving at Builders Node in Próspera, Roatán looks like for founders, engineers, crypto builders, nomads and creators, and how to get here.',
   },
   compare: {
     path: '/compare',
-    title: 'Roatán Compared: Bali, Lisbon, Medellín, Mexico City and More',
+    title: 'Roatán vs Bali, Lisbon, Medellín and More for Remote Work',
     h1: 'Roatán compared',
     description:
       'Roatán compared with Bali, Lisbon, Medellín, Mexico City, Tulum, Chiang Mai and Dubai for founders and remote workers: time zones, flights and company setup.',
   },
   glossary: {
     path: '/glossary',
-    title: 'Glossary: Coliving, Próspera, Startup Societies and Network States',
+    title: 'Glossary: Coliving, Próspera, Network States',
     h1: 'Glossary',
     description:
       'Plain-English definitions of coliving, Próspera, E-Residency, startup societies, network states, charter cities and digital nomads.',

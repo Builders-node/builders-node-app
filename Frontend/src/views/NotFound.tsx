@@ -42,7 +42,7 @@ export function NotFound({ setActivePage, currentUserId }: NotFoundProps) {
 
       <main className="px-6 sm:px-10 md:px-12 pb-28 pt-16 sm:pt-24">
         <div className="max-w-2xl mx-auto text-center">
-          <p className="text-xs tracking-[0.25em] uppercase mb-5" style={{ color: 'hsl(0 0% 45%)' }}>
+          <p className="text-xs tracking-[0.25em] uppercase mb-5" style={{ color: 'hsl(0 0% 36%)' }}>
             404
           </p>
           <h1 className="text-4xl sm:text-5xl font-light tracking-tight leading-[1.05]">Page not found</h1>
