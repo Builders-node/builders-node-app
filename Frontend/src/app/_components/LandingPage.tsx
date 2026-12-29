@@ -57,7 +57,7 @@ export function Breadcrumbs({ trail }: { trail: { name: string; path: string }[]
 export function LinkGrid({ title, links }: { title: string; links: SiteLink[] }) {
   return (
     <section className="px-8 md:px-12 py-14 border-t" style={{ borderColor: colors.border }} aria-label={title}>
-      <h2 className="text-2xl md:text-3xl font-light tracking-tight">{title}</h2>
+      <h2 className="text-3xl md:text-4xl font-light tracking-tight">{title}</h2>
       <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 list-none p-0">
         {links.map((link) => (
           <li key={link.href}>
@@ -155,7 +155,7 @@ export function LandingPage({ page }: { page: Landing }) {
 
               {page.sections.map((section) => (
                 <section key={section.h} className="mb-12">
-                  <h2 className="text-2xl md:text-3xl font-light tracking-tight">{section.h}</h2>
+                  <h2 className="text-3xl md:text-4xl font-light tracking-tight">{section.h}</h2>
                   {section.p?.map((para) => (
                     <p key={para.slice(0, 40)} className="mt-4 text-lg font-light leading-relaxed" style={{ color: 'hsl(0 0% 22%)' }}>{para}</p>
                   ))}
@@ -173,7 +173,7 @@ export function LandingPage({ page }: { page: Landing }) {
               ))}
 
               <section className="mt-16" aria-labelledby="faq">
-                <h2 id="faq" className="text-2xl md:text-3xl font-light tracking-tight">Questions</h2>
+                <h2 id="faq" className="text-3xl md:text-4xl font-light tracking-tight">Questions</h2>
                 <div className="mt-6 divide-y border-y" style={{ borderColor: colors.border }}>
                   {page.faq.map((item) => (
                     <details key={item.q} className="group py-5" style={{ borderColor: colors.border }}>
@@ -195,14 +195,14 @@ export function LandingPage({ page }: { page: Landing }) {
                   <p className="mt-2 text-sm font-light opacity-90">Your own apartment, coworking, pool and gym. Stays of 1+ month.</p>
                   <Link
                     href="/apply"
-                    className="mt-5 inline-block rounded-full px-5 py-2.5 text-[11px] tracking-[0.2em] uppercase font-semibold transition-transform hover:scale-105"
+                    className="mt-5 inline-block rounded-full px-5 py-2.5 text-[11px] tracking-[0.25em] uppercase font-semibold transition-transform hover:scale-105"
                     style={{ backgroundColor: 'hsl(0 0% 10%)', color: '#fff' }}
                   >
                     Apply
                   </Link>
                 </div>
                 <nav aria-label="Related pages">
-                  <p className="text-xs tracking-[0.2em] uppercase font-semibold" style={{ color: colors.muted }}>Related</p>
+                  <p className="text-xs tracking-[0.25em] uppercase font-semibold" style={{ color: colors.muted }}>Related</p>
                   <ul className="mt-4 space-y-3 list-none p-0 text-sm">
                     {related.slice(0, 6).map((link) => (
                       <li key={link.href}>

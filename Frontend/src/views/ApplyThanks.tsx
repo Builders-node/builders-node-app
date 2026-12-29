@@ -59,7 +59,7 @@ export function ApplyThanks({ setActivePage, currentUserId }: ApplyThanksProps) 
             <CheckCircle2 className="w-9 h-9" />
           </div>
 
-          <h1 className="text-4xl sm:text-5xl font-light tracking-tight leading-[1.05]">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight leading-[1.05]">
             {justApplied && firstNameOf(applicant.fullName)
               ? `Thanks, ${firstNameOf(applicant.fullName)}`
               : 'Application received'}
@@ -67,7 +67,7 @@ export function ApplyThanks({ setActivePage, currentUserId }: ApplyThanksProps) 
 
           {justApplied ? (
             <>
-              <p className="mt-6 text-base md:text-lg leading-relaxed" style={{ color: 'hsl(0 0% 40%)' }}>
+              <p className="mt-6 text-base md:text-lg leading-relaxed" style={{ color: 'hsl(0 0% 36%)' }}>
                 Your application is in. Someone here reads every one of them by hand, so give us a few days — you&apos;ll
                 hear back either way.
               </p>
@@ -84,7 +84,7 @@ export function ApplyThanks({ setActivePage, currentUserId }: ApplyThanksProps) 
           ) : (
             // No handoff: a refresh, a shared link, or somebody who never
             // applied. Saying "your application is in" here would be a lie.
-            <p className="mt-6 text-base md:text-lg leading-relaxed" style={{ color: 'hsl(0 0% 40%)' }}>
+            <p className="mt-6 text-base md:text-lg leading-relaxed" style={{ color: 'hsl(0 0% 36%)' }}>
               Applications are reviewed by hand, and everyone hears back by email. If you haven&apos;t applied yet, the
               form is still open.
             </p>

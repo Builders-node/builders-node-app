@@ -59,7 +59,7 @@ export function ConsentBanner() {
         <button
           type="button"
           onClick={() => choose(true)}
-          className="rounded-full px-5 py-2 text-sm font-semibold"
+          className="rounded-full px-6 py-3 text-xs tracking-[0.25em] uppercase font-semibold transition-all duration-300 hover:scale-105"
           style={{ backgroundColor: 'hsl(0 0% 10%)', color: '#fff' }}
         >
           Accept
@@ -67,8 +67,8 @@ export function ConsentBanner() {
         <button
           type="button"
           onClick={() => choose(false)}
-          className="rounded-full border px-5 py-2 text-sm font-semibold"
-          style={{ borderColor: 'hsl(0 0% 10% / 0.3)', color: 'hsl(0 0% 10%)' }}
+          className="rounded-full border px-6 py-3 text-xs tracking-[0.25em] uppercase font-semibold transition-all duration-300 hover:scale-105"
+          style={{ borderColor: 'hsl(0 0% 10% / 0.12)', color: 'hsl(0 0% 10%)' }}
         >
           Decline
         </button>

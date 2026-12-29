@@ -382,7 +382,7 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
             <User className="w-6 h-6" />
           </div>
           <h2 className="text-2xl sm:text-3xl font-light tracking-tight">Create your password</h2>
-          <p className="mt-3 text-sm sm:text-base" style={{ color: "hsl(0 0% 40%)" }}>
+          <p className="mt-3 text-sm sm:text-base" style={{ color: "hsl(0 0% 36%)" }}>
             Email confirmed. Set a password to finish and access your Builders Node account.
           </p>
 
@@ -423,7 +423,7 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
             <Button
               type="submit"
               disabled={isCreatingAccount}
-              className="w-full h-12 text-sm tracking-[0.15em] uppercase font-medium rounded-lg"
+              className="w-full h-12 text-xs tracking-[0.25em] uppercase font-semibold rounded-full transition-all duration-300 hover:scale-[1.02]"
               style={{ backgroundColor: "hsl(0 0% 10%)", color: "hsl(30 30% 93%)" }}
             >
               {isCreatingAccount ? (
@@ -449,7 +449,7 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
             <Mail className="w-6 h-6" />
           </div>
           <h2 className="text-2xl sm:text-3xl font-light tracking-tight">Confirm your email</h2>
-          <p className="mt-3 text-sm sm:text-base" style={{ color: "hsl(0 0% 40%)" }}>
+          <p className="mt-3 text-sm sm:text-base" style={{ color: "hsl(0 0% 36%)" }}>
             We sent a 6-digit code to <strong style={{ color: "hsl(0 0% 15%)" }}>{email}</strong>.
             Enter it below to submit your application.
           </p>
@@ -477,7 +477,7 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
             <Button
               type="submit"
               disabled={isVerifying || code.length !== 6}
-              className="w-full h-12 text-sm tracking-[0.15em] uppercase font-medium rounded-lg"
+              className="w-full h-12 text-xs tracking-[0.25em] uppercase font-semibold rounded-full transition-all duration-300 hover:scale-[1.02]"
               style={{ backgroundColor: "hsl(0 0% 10%)", color: "hsl(30 30% 93%)" }}
             >
               {isVerifying ? (
@@ -775,7 +775,7 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="w-full h-12 text-sm tracking-[0.15em] uppercase font-medium rounded-lg"
+            className="w-full h-12 text-xs tracking-[0.25em] uppercase font-semibold rounded-full transition-all duration-300 hover:scale-[1.02]"
             style={{ backgroundColor: "hsl(0 0% 10%)", color: "hsl(30 30% 93%)" }}
           >
             {isSubmitting ? (

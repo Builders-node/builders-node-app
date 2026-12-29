@@ -18,7 +18,7 @@ export function PostCard({ post, large = false }: { post: BlogPostMeta; large?: 
         />
       </Link>
       <div className={large ? '' : 'mt-5 flex flex-col flex-1'}>
-        <p className="text-[11px] tracking-[0.2em] uppercase font-semibold" style={{ color: colors.accentDark }}>
+        <p className="text-[11px] tracking-[0.25em] uppercase font-semibold" style={{ color: colors.accentDark }}>
           {post.category}
         </p>
         <h2

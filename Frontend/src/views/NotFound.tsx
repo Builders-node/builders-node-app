@@ -46,7 +46,7 @@ export function NotFound({ setActivePage, currentUserId }: NotFoundProps) {
             404
           </p>
           <h1 className="text-4xl sm:text-5xl font-light tracking-tight leading-[1.05]">Page not found</h1>
-          <p className="mt-6 text-base md:text-lg leading-relaxed" style={{ color: 'hsl(0 0% 40%)' }}>
+          <p className="mt-6 text-base md:text-lg leading-relaxed" style={{ color: 'hsl(0 0% 36%)' }}>
             The link may be mistyped, or the page has moved.
           </p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">

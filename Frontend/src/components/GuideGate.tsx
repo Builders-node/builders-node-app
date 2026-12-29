@@ -238,7 +238,7 @@ export function GuideGate({ site, homeHref, applyHref }: GuideGateProps) {
 
             <div className="my-10 flex items-center gap-4">
               <span className="h-px flex-1" style={{ backgroundColor: 'hsl(0 0% 10% / 0.12)' }} />
-              <span className="text-xs tracking-[0.2em] uppercase" style={{ color: textMuted }}>
+              <span className="text-xs tracking-[0.25em] uppercase" style={{ color: textMuted }}>
                 No key?
               </span>
               <span className="h-px flex-1" style={{ backgroundColor: 'hsl(0 0% 10% / 0.12)' }} />

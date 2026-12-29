@@ -263,7 +263,7 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
               <p className="text-xs tracking-[0.25em] uppercase mb-4" style={{ color: textMuted }}>
                 How it works
               </p>
-              <h2 className="text-3xl md:text-5xl font-light tracking-tight mb-14" style={{ color: textDark }}>
+              <h2 className="text-4xl md:text-6xl font-light tracking-tight mb-14" style={{ color: textDark }}>
                 Three steps, and only one of them is work
               </h2>
 
@@ -296,7 +296,7 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
                 <p className="text-xs tracking-[0.25em] uppercase mb-5" style={{ color: 'hsl(0 0% 100% / 0.65)' }}>
                   The terms
                 </p>
-                <h2 className="text-3xl md:text-5xl font-light tracking-tight max-w-2xl" style={{ color: '#fff' }}>
+                <h2 className="text-4xl md:text-6xl font-light tracking-tight max-w-2xl" style={{ color: '#fff' }}>
                   {reward.isSettled ? reward.amount : '—'}, once, for each person who joins through you
                 </h2>
                 <div className="mt-10 grid md:grid-cols-3 gap-8 max-w-4xl">
@@ -321,7 +321,7 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
               <p className="text-xs tracking-[0.25em] uppercase mb-4" style={{ color: textMuted }}>
                 Who it&apos;s for
               </p>
-              <h2 className="text-3xl md:text-5xl font-light tracking-tight mb-4" style={{ color: textDark }}>
+              <h2 className="text-4xl md:text-6xl font-light tracking-tight mb-4" style={{ color: textDark }}>
                 Reach beats reach count
               </h2>
               <p className="text-base md:text-lg font-light max-w-xl mb-12" style={{ color: textMuted }}>
@@ -399,7 +399,7 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
                 a decision the visitor doesn't have to make. */}
             <section ref={formRef} id="affiliate-join" className="px-8 md:px-12 py-20 md:py-28 scroll-mt-4">
               <div className="max-w-3xl mx-auto text-center">
-                <h2 className="text-3xl md:text-5xl font-light tracking-tight" style={{ color: textDark }}>
+                <h2 className="text-4xl md:text-6xl font-light tracking-tight" style={{ color: textDark }}>
                   Your link is one signup away
                 </h2>
                 <p className="mt-5 text-base md:text-lg font-light leading-relaxed max-w-xl mx-auto" style={{ color: textMuted }}>

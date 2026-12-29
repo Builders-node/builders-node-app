@@ -45,7 +45,7 @@ export function CompanyPage({
       <main>
         <header className="px-8 md:px-12 pt-10 md:pt-14 pb-4">
           <Breadcrumbs trail={[{ name: page.crumb, path: page.path }]} />
-          <h1 className="mt-8 text-5xl md:text-7xl font-light tracking-tight leading-[1.02]">{page.h1}</h1>
+          <h1 className="mt-8 text-4xl sm:text-5xl md:text-6xl font-light tracking-tight leading-[1.05]">{page.h1}</h1>
           <p className="mt-6 text-lg md:text-xl font-light leading-relaxed max-w-3xl" style={{ color: colors.muted }}>{page.intro}</p>
         </header>
         <CompanySections sections={sections} />

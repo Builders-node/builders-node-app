@@ -1,10 +1,15 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
+import { Inter } from 'next/font/google';
 import { Providers } from './_components/Providers';
 import { ConsentBanner } from './_components/ConsentBanner';
 import { KEYWORDS, OG_IMAGE, OG_IMAGE_ALT, ROUTES, SITE_NAME, SITE_ORIGIN } from '@/seo/site';
 import '../tailwind.css';
 import '../styles.css';
+
+/** Inter, self-hosted by Next at build time, so every visitor gets the same
+ * face instead of whatever their system has (see design.md). */
+const inter = Inter({ subsets: ['latin', 'latin-ext'], display: 'swap', variable: '--font-inter' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
@@ -119,7 +124,7 @@ function gtag(){dataLayer.push(arguments);}
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-R8TK8WED2W" />

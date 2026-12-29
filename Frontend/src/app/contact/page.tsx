@@ -33,7 +33,7 @@ export default function Page() {
                 className="block rounded-2xl border p-6 transition-colors hover:bg-white"
                 style={{ borderColor: colors.border, color: colors.text }}
               >
-                <p className="text-xs tracking-[0.2em] uppercase font-semibold" style={{ color: colors.muted }}>{channel.label}</p>
+                <p className="text-xs tracking-[0.25em] uppercase font-semibold" style={{ color: colors.muted }}>{channel.label}</p>
                 <p className="mt-3 text-xl font-light">{channel.value}</p>
               </a>
             </li>

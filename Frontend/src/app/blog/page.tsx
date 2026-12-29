@@ -22,7 +22,7 @@ export default function BlogIndex() {
           <p className="text-xs tracking-[0.25em] uppercase mb-5" style={{ color: colors.muted }}>
             Builders Node Blog
           </p>
-          <h1 className="text-5xl sm:text-6xl md:text-7xl font-light tracking-tight leading-[1.02] max-w-4xl">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight leading-[1.05] max-w-4xl">
             Coliving, Próspera and building abroad
           </h1>
           <p className="mt-6 text-lg md:text-xl font-light leading-relaxed max-w-2xl" style={{ color: colors.muted }}>

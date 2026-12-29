@@ -9,7 +9,7 @@ export function formatDate(iso: string) {
 
 export const colors = {
   text: 'hsl(0 0% 10%)',
-  muted: 'hsl(0 0% 42%)',
+  muted: 'hsl(0 0% 36%)',
   border: 'hsl(0 0% 10% / 0.12)',
   card: 'hsl(30 30% 96%)',
   accent: '#EA5404',

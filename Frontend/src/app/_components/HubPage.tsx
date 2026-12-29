@@ -40,7 +40,7 @@ export function HubPage({
       <main>
         <header className="px-8 md:px-12 pt-10 md:pt-14 pb-6">
           <Breadcrumbs trail={[{ name: h1, path }]} />
-          <h1 className="mt-8 text-5xl md:text-7xl font-light tracking-tight leading-[1.02]">{h1}</h1>
+          <h1 className="mt-8 text-4xl sm:text-5xl md:text-6xl font-light tracking-tight leading-[1.05]">{h1}</h1>
           <p className="mt-6 text-lg md:text-xl font-light leading-relaxed max-w-3xl" style={{ color: colors.muted }}>{description}</p>
         </header>
 
