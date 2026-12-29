@@ -106,7 +106,7 @@ export function LandingPage({ page }: { page: Landing }) {
                 <Link
                   href="/apply"
                   className="rounded-full px-7 py-3.5 text-xs tracking-[0.25em] uppercase font-semibold text-white transition-transform hover:scale-105"
-                  style={{ background: gradient }}
+                  style={{ backgroundColor: '#EA5404', boxShadow: '0 10px 28px rgba(234, 84, 4, 0.35)' }}
                 >
                   Apply
                 </Link>

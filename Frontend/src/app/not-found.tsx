@@ -24,14 +24,14 @@ export default function NotFound() {
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
               href="/"
-              className="rounded-full px-7 py-3.5 text-xs tracking-[0.25em] uppercase font-semibold text-white"
-              style={{ background: 'linear-gradient(135deg, hsl(16 90% 38%), hsl(25 100% 50%))' }}
+              className="rounded-full px-7 py-3.5 text-xs tracking-[0.25em] uppercase font-semibold text-white transition-transform hover:scale-105"
+              style={{ backgroundColor: '#EA5404', boxShadow: '0 10px 28px rgba(234, 84, 4, 0.35)' }}
             >
               Go to the homepage
             </Link>
             <Link
               href="/blog"
-              className="rounded-full px-7 py-3.5 text-xs tracking-[0.25em] uppercase font-semibold border"
+              className="rounded-full px-7 py-3.5 text-xs tracking-[0.25em] uppercase font-semibold border transition-colors hover:bg-white"
               style={{ borderColor: colors.border, color: colors.text }}
             >
               Read the blog

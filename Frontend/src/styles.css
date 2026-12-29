@@ -308,11 +308,14 @@ button {
   padding: clamp(24px, 5vw, 72px);
 }
 
-/* Sign-in, sign-up and email checks, in the marketing site's look: the
-   beige page, a white card, light headings and pill buttons. */
 .setup-auth-layout {
   align-items: center;
-  background: hsl(30 30% 93%);
+  background:
+    radial-gradient(ellipse at 22% 30%, rgba(234, 84, 4, 0.9) 0 14%, rgba(234, 84, 4, 0) 34%),
+    radial-gradient(ellipse at 78% 34%, rgba(255, 139, 45, 0.92) 0 18%, rgba(255, 139, 45, 0) 40%),
+    radial-gradient(ellipse at 30% 86%, rgba(142, 48, 0, 0.9) 0 22%, rgba(142, 48, 0, 0) 48%),
+    radial-gradient(ellipse at 85% 86%, rgba(112, 35, 0, 0.86) 0 18%, rgba(112, 35, 0, 0) 42%),
+    linear-gradient(180deg, #ffb36d 0%, #ea5404 42%, #782400 100%);
   display: grid;
   justify-items: center;
   min-height: 100vh;
@@ -321,15 +324,40 @@ button {
   position: relative;
 }
 
+.setup-auth-layout::before,
+.setup-auth-layout::after {
+  border: 2px solid rgba(255, 255, 255, 0.36);
+  border-radius: 42% 58% 48% 52%;
+  content: "";
+  filter: blur(0.2px);
+  height: 68vh;
+  min-height: 520px;
+  position: absolute;
+  transform: rotate(-18deg);
+  width: 56vw;
+}
+
+.setup-auth-layout::before {
+  background: linear-gradient(125deg, rgba(255, 170, 76, 0.82), rgba(234, 84, 4, 0.7) 38%, rgba(156, 48, 0, 0.74) 72%, rgba(87, 26, 0, 0.88));
+  left: -4vw;
+  top: 10vh;
+}
+
+.setup-auth-layout::after {
+  background: linear-gradient(130deg, rgba(255, 130, 35, 0.82), rgba(255, 183, 96, 0.58) 40%, rgba(142, 48, 0, 0.78) 78%);
+  right: -6vw;
+  top: 14vh;
+  transform: rotate(8deg);
+}
+
 .setup-auth-layout .auth-copy {
   display: none;
 }
 
 .setup-auth-card {
   background: #ffffff;
-  border: 1px solid hsl(0 0% 88%);
-  border-radius: 24px;
-  box-shadow: 0 20px 60px -30px rgba(0, 0, 0, 0.25);
+  border: 0;
+  border-radius: 18px;
   color: #111111;
   gap: 16px;
   max-width: 420px;
@@ -340,24 +368,22 @@ button {
 }
 
 .setup-auth-card h2 {
-  font-size: 32px;
-  font-weight: 300;
-  letter-spacing: -0.02em;
+  font-size: 28px;
   line-height: 1.1;
   margin: 10px 0 0;
   text-align: center;
 }
 
 .setup-card-copy {
-  color: hsl(0 0% 36%);
+  color: #666666;
   margin: 0 0 6px;
   text-align: center;
 }
 
 .setup-card-logo {
   align-items: center;
-  background: hsl(0 0% 10%);
-  border-radius: 999px;
+  background: #1f1f1f;
+  border-radius: 12px;
   display: flex;
   height: 54px;
   justify-content: center;
@@ -378,30 +404,26 @@ button {
 
 .setup-auth-card input {
   background: #ffffff;
-  border-color: hsl(0 0% 85%);
-  border-radius: 12px;
+  border-color: #dedede;
   color: #111111;
-  min-height: 52px;
+  min-height: 54px;
 }
 
 .setup-auth-card .primary-button {
-  background: hsl(0 0% 10%);
-  border-radius: 999px;
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.25em;
-  min-height: 52px;
-  text-transform: uppercase;
+  background: var(--accent);
+  border-radius: 10px;
+  min-height: 54px;
   width: 100%;
 }
 
 .auth-back {
   align-items: center;
-  background: transparent;
-  border: 1px solid hsl(0 0% 10% / 0.25);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.4);
   border-radius: 999px;
-  color: hsl(0 0% 10%);
+  color: #ffffff;
   cursor: pointer;
   display: inline-flex;
   font-size: 14px;
@@ -420,7 +442,7 @@ button {
 }
 
 .auth-back:hover {
-  background: hsl(0 0% 10% / 0.05);
+  background: rgba(255, 255, 255, 0.28);
 }
 
 .auth-back:hover svg {
