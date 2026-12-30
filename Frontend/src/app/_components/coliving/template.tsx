@@ -6,7 +6,7 @@ import type { Landing } from '@/seo/landings';
 import { ApplyButton, DotList, Faq, Img, P, Paras, Pricing, body, pad2, sectionsOf, splitSentence, type Photo } from './kit';
 
 /**
- * The one template for the "coliving for …" and "coliving from …" pages:
+ * The one template for the "coliving for …" pages:
  * a photo hero with features and the intro, the first section as a big
  * statement, a wide photo with the numbers on it, then the rest of the copy
  * beside a sticky table of contents, the pricing card and the FAQ. The copy
