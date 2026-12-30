@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, BookOpen, ChevronRight } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
 import { Markdown } from '../components/Markdown';
-import { apiRequest } from '../lib/api';
+import { apiRequest, errorText } from '../lib/api';
 
 type Resource = {
   id: string;
@@ -21,7 +21,7 @@ export function Resources() {
   useEffect(() => {
     apiRequest<Resource[]>('/resources')
       .then((data) => setResources(data))
-      .catch((caught) => setError(caught instanceof Error ? caught.message : 'Could not load resources.'))
+      .catch((caught) => setError(errorText(caught, 'Could not load resources.')))
       .finally(() => setLoading(false));
   }, []);
 
@@ -55,7 +55,12 @@ export function Resources() {
   return (
     <div className="page-stack">
       <PageHeader title="Resources" description="Guides and answers for living and building at Builders Node." />
-      {error ? <section className="panel"><p className="form-error">{error}</p></section> : null}
+      {error ? (
+        <div className="app-alert" role="alert">
+          <span>{error}</span>
+          <button type="button" className="app-alert__close" onClick={() => setError(null)} aria-label="Dismiss">×</button>
+        </div>
+      ) : null}
       {loading ? <section className="panel"><p>Loading resources…</p></section> : null}
       {!loading && resources.length === 0 && !error ? (
         <section className="panel empty-state">No resources published yet.</section>

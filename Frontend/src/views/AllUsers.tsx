@@ -1,10 +1,11 @@
 import { FileText, Pencil, Search, Trash2, UserPlus, X } from 'lucide-react';
+import { PhoneInput } from '../components/PhoneInput';
 import { useEffect, useState } from 'react';
 import { PageHeader } from '../components/PageHeader';
 import { StatusBadge } from '../components/StatusBadge';
 import { statusLabel } from '../lib/statusLabels';
 import { ADMIN_ROLES, type StatusTone } from '../data/dashboard';
-import { apiRequest } from '../lib/api';
+import { apiRequest, errorText } from '../lib/api';
 import { useEscapeToClose } from '../lib/useModalA11y';
 import { formatCalendarDay } from '../lib/calendar-day';
 
@@ -214,7 +215,7 @@ export function AllUsers({ currentUserId, currentUserRole }: AllUsersProps) {
   useEffect(() => {
     apiRequest<AdminOverview>('/admin/overview')
       .then((data) => setUsers(data.users))
-      .catch((caught) => setError(caught instanceof Error ? caught.message : 'Could not load users.'))
+      .catch((caught) => setError(errorText(caught, 'Could not load users.')))
       .finally(() => setIsLoading(false));
   }, []);
 
@@ -222,7 +223,7 @@ export function AllUsers({ currentUserId, currentUserRole }: AllUsersProps) {
   useEffect(() => {
     apiRequest<ReferralsReport>('/admin/referrals')
       .then(setReport)
-      .catch((caught) => setError(caught instanceof Error ? caught.message : 'Could not load referrals.'));
+      .catch((caught) => setError(errorText(caught, 'Could not load referrals.')));
   }, []);
 
   async function openUser(userId: string) {
@@ -234,7 +235,7 @@ export function AllUsers({ currentUserId, currentUserRole }: AllUsersProps) {
     try {
       setSelectedUser(await apiRequest<UserDetail>(`/admin/users/${userId}`));
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not load user detail.');
+      setError(errorText(caught, 'Could not load user detail.'));
     } finally {
       setIsDrawerLoading(false);
     }
@@ -246,7 +247,7 @@ export function AllUsers({ currentUserId, currentUserRole }: AllUsersProps) {
     try {
       setSelectedUser(await apiRequest<UserDetail>(`/admin/users/${selectedUser.id}`));
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not refresh user detail.');
+      setError(errorText(caught, 'Could not refresh user detail.'));
     }
   }
 
@@ -260,7 +261,7 @@ export function AllUsers({ currentUserId, currentUserRole }: AllUsersProps) {
       setNotice(`Residency ${decision === 'VERIFIED' ? 'verified' : 'rejected'}.`);
       await refreshSelected();
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not review residency.');
+      setError(errorText(caught, 'Could not review residency.'));
     }
   }
 
@@ -272,7 +273,7 @@ export function AllUsers({ currentUserId, currentUserRole }: AllUsersProps) {
       });
       await refreshSelected();
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not update ticket.');
+      setError(errorText(caught, 'Could not update ticket.'));
     }
   }
 
@@ -284,7 +285,7 @@ export function AllUsers({ currentUserId, currentUserRole }: AllUsersProps) {
       });
       await refreshSelected();
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not update payment.');
+      setError(errorText(caught, 'Could not update payment.'));
     }
   }
 
@@ -308,7 +309,7 @@ export function AllUsers({ currentUserId, currentUserRole }: AllUsersProps) {
       setNotice(`Created ${addForm.fullName || addForm.email}.`);
       await refreshUsers();
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not create user.');
+      setError(errorText(caught, 'Could not create user.'));
     } finally {
       setIsCreating(false);
     }
@@ -354,7 +355,7 @@ export function AllUsers({ currentUserId, currentUserRole }: AllUsersProps) {
       setNotice(`${who} is now ${roleLabel(nextRole)}.`);
       await Promise.all([refreshSelected(), refreshUsers()]);
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not change the role.');
+      setError(errorText(caught, 'Could not change the role.'));
     } finally {
       setIsSavingRole(false);
     }
@@ -401,7 +402,7 @@ export function AllUsers({ currentUserId, currentUserRole }: AllUsersProps) {
       setNotice('User updated.');
       await refreshUsers();
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not update user.');
+      setError(errorText(caught, 'Could not update user.'));
     } finally {
       setIsSaving(false);
     }
@@ -419,7 +420,7 @@ export function AllUsers({ currentUserId, currentUserRole }: AllUsersProps) {
       setNotice(`Deleted ${label}.`);
       await refreshUsers();
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not delete user.');
+      setError(errorText(caught, 'Could not delete user.'));
     } finally {
       setIsDeleting(false);
     }
@@ -445,7 +446,7 @@ export function AllUsers({ currentUserId, currentUserRole }: AllUsersProps) {
       setNotice(`Deleted ${result.deleted} account${result.deleted === 1 ? '' : 's'}.`);
       await refreshUsers();
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not delete selected users.');
+      setError(errorText(caught, 'Could not delete selected users.'));
     } finally {
       setIsBulkDeleting(false);
     }
@@ -479,7 +480,12 @@ export function AllUsers({ currentUserId, currentUserRole }: AllUsersProps) {
           </button>
         }
       />
-      {error ? <section className="panel"><p className="form-error">{error}</p></section> : null}
+      {error ? (
+        <div className="app-alert" role="alert">
+          <span>{error}</span>
+          <button type="button" className="app-alert__close" onClick={() => setError(null)} aria-label="Dismiss">×</button>
+        </div>
+      ) : null}
       {notice ? <section className="panel"><p className="form-success">{notice}</p></section> : null}
 
       {/* Referrals live here rather than as a seventh sidebar entry: it's a view
@@ -539,7 +545,7 @@ export function AllUsers({ currentUserId, currentUserRole }: AllUsersProps) {
                 </label>
                 <label>
                   Phone
-                  <input value={addForm.phone} onChange={(event) => setAddForm({ ...addForm, phone: event.target.value })} placeholder="Phone" />
+                  <PhoneInput value={addForm.phone} onChange={(phone) => setAddForm({ ...addForm, phone })} />
                 </label>
                 <label>
                   Location
@@ -650,6 +656,7 @@ export function AllUsers({ currentUserId, currentUserRole }: AllUsersProps) {
           />
         </div>
         <div className="user-filter-bar" aria-label="User filters">
+          <div className="tab-row">
           {userFilters.map((filter) => (
             <button
               className={activeFilter === filter.id ? 'user-filter-button user-filter-button--active' : 'user-filter-button'}
@@ -660,23 +667,15 @@ export function AllUsers({ currentUserId, currentUserRole }: AllUsersProps) {
               <strong>{countForFilter(filter.id)}</strong>
             </button>
           ))}
+          </div>
         </div>
 
         {isSuperAdmin ? (
           <div className="bulk-bar">
             <label className="bulk-select-all">
               <input type="checkbox" checked={allSelected} onChange={toggleSelectAll} aria-label="Select all" />
-              <span>{selectedIds.length > 0 ? `${selectedIds.length} selected` : 'Select all'}</span>
+              <span>Select all</span>
             </label>
-            {selectedIds.length > 0 ? (
-              <div className="bulk-bar__actions">
-                <button className="ghost-button compact-button" onClick={() => setSelectedIds([])}>Clear</button>
-                <button className="compact-button drawer-delete" disabled={isBulkDeleting} onClick={() => void bulkDelete()}>
-                  <Trash2 size={15} />
-                  {isBulkDeleting ? 'Deleting…' : `Delete ${selectedIds.length}`}
-                </button>
-              </div>
-            ) : null}
           </div>
         ) : null}
 
@@ -717,6 +716,19 @@ export function AllUsers({ currentUserId, currentUserRole }: AllUsersProps) {
             </div>
           ))}
         </div>
+
+        {/* Pinned to the bottom of the screen while anything is selected, so the
+            actions stay in reach however far down the list the selection goes. */}
+        {isSuperAdmin && selectedIds.length > 0 ? (
+          <div className="selection-bar" role="region" aria-label="Selected members">
+            <strong className="selection-bar__count">{selectedIds.length} selected</strong>
+            <button className="compact-button drawer-delete" disabled={isBulkDeleting} onClick={() => void bulkDelete()}>
+              <Trash2 size={15} />
+              {isBulkDeleting ? 'Deleting…' : `Delete ${selectedIds.length}`}
+            </button>
+            <button className="selection-bar__clear" onClick={() => setSelectedIds([])}>Clear</button>
+          </div>
+        ) : null}
       </section>
       ) : null}
 
@@ -786,7 +798,7 @@ export function AllUsers({ currentUserId, currentUserRole }: AllUsersProps) {
                         </label>
                         <label>
                           Phone
-                          <input value={editForm.phone} onChange={(event) => setEditForm({ ...editForm, phone: event.target.value })} placeholder="Phone" />
+                          <PhoneInput value={editForm.phone} onChange={(phone) => setEditForm({ ...editForm, phone })} />
                         </label>
                         <label>
                           Location

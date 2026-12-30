@@ -4,7 +4,7 @@ import { PageHeader } from '../components/PageHeader';
 import { StatusBadge } from '../components/StatusBadge';
 import { statusLabel } from '../lib/statusLabels';
 import type { StatusTone } from '../data/dashboard';
-import { apiRequest } from '../lib/api';
+import { apiRequest, errorText } from '../lib/api';
 import { useEscapeToClose } from '../lib/useModalA11y';
 
 type Occupant = { userId: string; name: string; email: string; moveInDate?: string | null };
@@ -94,7 +94,7 @@ export function Units({ embedded = false }: { embedded?: boolean } = {}) {
   useEffect(() => {
     apiRequest<UnitsResponse>('/admin/apartments')
       .then(setData)
-      .catch((caught) => setError(caught instanceof Error ? caught.message : 'Could not load units.'))
+      .catch((caught) => setError(errorText(caught, 'Could not load units.')))
       .finally(() => setIsLoading(false));
     apiRequest<{ users: OverviewUser[] }>('/admin/overview')
       .then((overview) => setUsers(overview.users))
@@ -152,7 +152,7 @@ export function Units({ embedded = false }: { embedded?: boolean } = {}) {
       setTypes(await apiRequest<UnitType[]>(path, { method: editingTypeId ? 'PATCH' : 'POST', body: JSON.stringify(payload) }));
       setShowTypeForm(false);
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not save type.');
+      setError(errorText(caught, 'Could not save type.'));
     } finally {
       setIsSavingType(false);
     }
@@ -164,7 +164,7 @@ export function Units({ embedded = false }: { embedded?: boolean } = {}) {
     try {
       setTypes(await apiRequest<UnitType[]>(`/admin/unit-types/${type.id}`, { method: 'DELETE' }));
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not delete type.');
+      setError(errorText(caught, 'Could not delete type.'));
     }
   }
 
@@ -177,7 +177,7 @@ export function Units({ embedded = false }: { embedded?: boolean } = {}) {
       setData(await apiRequest<UnitsResponse>(`/admin/apartments/${unitId}/assign`, { method: 'POST', body: JSON.stringify({ userId }) }));
       setAssignSelect((current) => ({ ...current, [unitId]: '' }));
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not assign resident.');
+      setError(errorText(caught, 'Could not assign resident.'));
     } finally {
       setSavingId(null);
     }
@@ -189,7 +189,7 @@ export function Units({ embedded = false }: { embedded?: boolean } = {}) {
     try {
       setData(await apiRequest<UnitsResponse>(`/admin/apartments/${unitId}/unassign`, { method: 'POST', body: JSON.stringify({ userId }) }));
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not remove resident.');
+      setError(errorText(caught, 'Could not remove resident.'));
     } finally {
       setSavingId(null);
     }
@@ -201,7 +201,7 @@ export function Units({ embedded = false }: { embedded?: boolean } = {}) {
     try {
       setData(await apiRequest<UnitsResponse>(`/admin/apartments/${unitId}`, { method: 'PATCH', body: JSON.stringify({ availability }) }));
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not update availability.');
+      setError(errorText(caught, 'Could not update availability.'));
     } finally {
       setSavingId(null);
     }
@@ -217,7 +217,7 @@ export function Units({ embedded = false }: { embedded?: boolean } = {}) {
       setAddForm(emptyForm);
       setAddTemplateId('');
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not create unit.');
+      setError(errorText(caught, 'Could not create unit.'));
     } finally {
       setIsCreating(false);
     }
@@ -238,7 +238,7 @@ export function Units({ embedded = false }: { embedded?: boolean } = {}) {
       setData(await apiRequest<UnitsResponse>(`/admin/apartments/${unitId}`, { method: 'PATCH', body: JSON.stringify(payload) }));
       setEditingId(null);
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not update unit.');
+      setError(errorText(caught, 'Could not update unit.'));
     } finally {
       setIsSaving(false);
     }
@@ -251,7 +251,7 @@ export function Units({ embedded = false }: { embedded?: boolean } = {}) {
     try {
       setData(await apiRequest<UnitsResponse>(`/admin/apartments/${unit.id}`, { method: 'DELETE' }));
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not delete unit.');
+      setError(errorText(caught, 'Could not delete unit.'));
     } finally {
       setSavingId(null);
     }
@@ -282,7 +282,6 @@ export function Units({ embedded = false }: { embedded?: boolean } = {}) {
         // so just surface the primary action.
         <div className="admin-panel__head" style={{ marginBottom: 4 }}>
           <div>
-            <h2>Units</h2>
             <p>All housing units — availability status and occupants.</p>
           </div>
           <button className="primary-button compact-button" onClick={openAddForm}>
@@ -302,7 +301,12 @@ export function Units({ embedded = false }: { embedded?: boolean } = {}) {
           }
         />
       )}
-      {error ? <section className="panel"><p className="form-error">{error}</p></section> : null}
+      {error ? (
+        <div className="app-alert" role="alert">
+          <span>{error}</span>
+          <button type="button" className="app-alert__close" onClick={() => setError(null)} aria-label="Dismiss">×</button>
+        </div>
+      ) : null}
       {isLoading ? <section className="panel">Loading units...</section> : null}
 
       {showAddForm ? (
@@ -368,72 +372,6 @@ export function Units({ embedded = false }: { embedded?: boolean } = {}) {
           )}
         </section>
         </div>
-      ) : null}
-
-      <section className="panel">
-        <div className="admin-panel__head">
-          <div>
-            <h2>Unit types (templates)</h2>
-            <p>Reusable apartment types (e.g. Studio, 1 Bedroom) with a shared price. Create units from a type — just enter the number.</p>
-          </div>
-          <div className="type-panel__actions">
-            <button className="ghost-button compact-button" onClick={() => setShowTypes((value) => !value)}>{showTypes ? 'Hide' : `Show (${types.length})`}</button>
-            <button className="primary-button compact-button" onClick={startTypeCreate}><Plus size={15} />Add type</button>
-          </div>
-        </div>
-
-        {showTypeForm ? (
-          <div className="modal-overlay" role="presentation" onClick={() => setShowTypeForm(false)}>
-          <div className="profile-edit-modal" role="dialog" aria-modal="true" aria-label={editingTypeId ? 'Edit type' : 'Add type'} onClick={(event) => event.stopPropagation()}>
-            <div className="admin-panel__head">
-              <div><h2>{editingTypeId ? 'Edit type' : 'Add type'}</h2></div>
-              <button className="icon-button" onClick={() => setShowTypeForm(false)} aria-label="Close type form"><X size={18} /></button>
-            </div>
-            <div className="user-edit-form">
-              <label>Type name *<input value={typeForm.name} onChange={(event) => setTypeForm({ ...typeForm, name: event.target.value })} placeholder="e.g. Studio" /></label>
-              <label>Monthly price (USD)<input type="number" min="0" value={typeForm.price} onChange={(event) => setTypeForm({ ...typeForm, price: event.target.value })} placeholder="950" /></label>
-              <label>Bedrooms<input type="number" min="0" value={typeForm.bedrooms} onChange={(event) => setTypeForm({ ...typeForm, bedrooms: event.target.value })} /></label>
-              <label>Bathrooms<input type="number" min="0" value={typeForm.bathrooms} onChange={(event) => setTypeForm({ ...typeForm, bathrooms: event.target.value })} /></label>
-              <label>Square feet<input type="number" min="0" value={typeForm.squareFeet} onChange={(event) => setTypeForm({ ...typeForm, squareFeet: event.target.value })} /></label>
-              <label className="user-edit-form__wide">Description<input value={typeForm.description} onChange={(event) => setTypeForm({ ...typeForm, description: event.target.value })} /></label>
-            </div>
-            <div className="user-edit-actions">
-              <button className="ghost-button compact-button" onClick={() => setShowTypeForm(false)} disabled={isSavingType}>Cancel</button>
-              <button className="primary-button compact-button" onClick={() => void saveType()} disabled={isSavingType || !typeForm.name.trim()}>{isSavingType ? 'Saving…' : editingTypeId ? 'Save type' : 'Create type'}</button>
-            </div>
-          </div>
-          </div>
-        ) : null}
-
-        {showTypes ? (
-          types.length === 0 ? (
-            <div className="empty-state">No types yet. Add one to create units faster.</div>
-          ) : (
-            <div className="type-list">
-              {types.map((type) => (
-                <article className="type-chip" key={type.id}>
-                  <div>
-                    <strong>{type.name}</strong>
-                    <span>{formatMoney(type.priceCents, type.currency)}/mo · {type.bedrooms} bed · {type.bathrooms} bath{type.squareFeet ? ` · ${type.squareFeet} ft²` : ''} · {type.unitCount} unit{type.unitCount === 1 ? '' : 's'}</span>
-                  </div>
-                  <div className="type-chip__actions">
-                    <button className="ghost-button compact-button" onClick={() => startTypeEdit(type)}><Pencil size={13} />Edit</button>
-                    <button className="compact-button applicant-action applicant-action--danger" onClick={() => void deleteType(type)}><Trash2 size={13} />Delete</button>
-                  </div>
-                </article>
-              ))}
-            </div>
-          )
-        ) : null}
-      </section>
-
-      {summary ? (
-        <section className="status-grid admin-metrics">
-          <article className="status-card"><div className="status-card__top"><span>Total units</span><StatusBadge tone="neutral">{String(summary.total)}</StatusBadge></div></article>
-          <article className="status-card"><div className="status-card__top"><span>Available</span><StatusBadge tone="good">{String(summary.available)}</StatusBadge></div></article>
-          <article className="status-card"><div className="status-card__top"><span>Occupied</span><StatusBadge tone="attention">{String(summary.occupied)}</StatusBadge></div></article>
-          <article className="status-card"><div className="status-card__top"><span>Unavailable</span><StatusBadge tone="danger">{String(summary.unavailable)}</StatusBadge></div></article>
-        </section>
       ) : null}
 
       <section className="panel">
@@ -575,6 +513,63 @@ export function Units({ embedded = false }: { embedded?: boolean } = {}) {
             </table>
           </div>
         )}
+      </section>
+
+      <section className="panel">
+        <div className="admin-panel__head">
+          <div>
+            <h2>Unit types (templates)</h2>
+            <p>Reusable apartment types (e.g. Studio, 1 Bedroom) with a shared price. Create units from a type — just enter the number.</p>
+          </div>
+          <div className="type-panel__actions">
+            <button className="ghost-button compact-button" onClick={() => setShowTypes((value) => !value)}>{showTypes ? 'Hide' : `Show (${types.length})`}</button>
+            <button className="primary-button compact-button" onClick={startTypeCreate}><Plus size={15} />Add type</button>
+          </div>
+        </div>
+
+        {showTypeForm ? (
+          <div className="modal-overlay" role="presentation" onClick={() => setShowTypeForm(false)}>
+          <div className="profile-edit-modal" role="dialog" aria-modal="true" aria-label={editingTypeId ? 'Edit type' : 'Add type'} onClick={(event) => event.stopPropagation()}>
+            <div className="admin-panel__head">
+              <div><h2>{editingTypeId ? 'Edit type' : 'Add type'}</h2></div>
+              <button className="icon-button" onClick={() => setShowTypeForm(false)} aria-label="Close type form"><X size={18} /></button>
+            </div>
+            <div className="user-edit-form">
+              <label>Type name *<input value={typeForm.name} onChange={(event) => setTypeForm({ ...typeForm, name: event.target.value })} placeholder="e.g. Studio" /></label>
+              <label>Monthly price (USD)<input type="number" min="0" value={typeForm.price} onChange={(event) => setTypeForm({ ...typeForm, price: event.target.value })} placeholder="950" /></label>
+              <label>Bedrooms<input type="number" min="0" value={typeForm.bedrooms} onChange={(event) => setTypeForm({ ...typeForm, bedrooms: event.target.value })} /></label>
+              <label>Bathrooms<input type="number" min="0" value={typeForm.bathrooms} onChange={(event) => setTypeForm({ ...typeForm, bathrooms: event.target.value })} /></label>
+              <label>Square feet<input type="number" min="0" value={typeForm.squareFeet} onChange={(event) => setTypeForm({ ...typeForm, squareFeet: event.target.value })} /></label>
+              <label className="user-edit-form__wide">Description<input value={typeForm.description} onChange={(event) => setTypeForm({ ...typeForm, description: event.target.value })} /></label>
+            </div>
+            <div className="user-edit-actions">
+              <button className="ghost-button compact-button" onClick={() => setShowTypeForm(false)} disabled={isSavingType}>Cancel</button>
+              <button className="primary-button compact-button" onClick={() => void saveType()} disabled={isSavingType || !typeForm.name.trim()}>{isSavingType ? 'Saving…' : editingTypeId ? 'Save type' : 'Create type'}</button>
+            </div>
+          </div>
+          </div>
+        ) : null}
+
+        {showTypes ? (
+          types.length === 0 ? (
+            <div className="empty-state">No types yet. Add one to create units faster.</div>
+          ) : (
+            <div className="type-list">
+              {types.map((type) => (
+                <article className="type-chip" key={type.id}>
+                  <div>
+                    <strong>{type.name}</strong>
+                    <span>{formatMoney(type.priceCents, type.currency)}/mo · {type.bedrooms} bed · {type.bathrooms} bath{type.squareFeet ? ` · ${type.squareFeet} ft²` : ''} · {type.unitCount} unit{type.unitCount === 1 ? '' : 's'}</span>
+                  </div>
+                  <div className="type-chip__actions">
+                    <button className="ghost-button compact-button" onClick={() => startTypeEdit(type)}><Pencil size={13} />Edit</button>
+                    <button className="compact-button applicant-action applicant-action--danger" onClick={() => void deleteType(type)}><Trash2 size={13} />Delete</button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )
+        ) : null}
       </section>
     </div>
   );

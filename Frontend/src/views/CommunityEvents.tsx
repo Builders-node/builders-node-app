@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { CalendarDays, MapPin, Users } from 'lucide-react';
-import { apiRequest } from '../lib/api';
+import { apiRequest, errorText } from '../lib/api';
 
 type RsvpStatus = 'GOING' | 'MAYBE' | 'DECLINED';
 
@@ -111,7 +111,7 @@ export function EventsTab() {
       setPast(data.past);
       setError(null);
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not load events.');
+      setError(errorText(caught, 'Could not load events.'));
     } finally {
       setIsLoading(false);
     }
@@ -130,7 +130,7 @@ export function EventsTab() {
       setPast(data.past);
       setError(null);
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not save your RSVP.');
+      setError(errorText(caught, 'Could not save your RSVP.'));
     } finally {
       setBusyId(null);
     }
@@ -140,7 +140,12 @@ export function EventsTab() {
 
   return (
     <>
-      {error ? <section className="panel"><p className="form-error">{error}</p></section> : null}
+      {error ? (
+        <div className="app-alert" role="alert">
+          <span>{error}</span>
+          <button type="button" className="app-alert__close" onClick={() => setError(null)} aria-label="Dismiss">×</button>
+        </div>
+      ) : null}
 
       {upcoming.length === 0 ? (
         <section className="panel empty-state">

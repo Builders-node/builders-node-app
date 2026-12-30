@@ -132,7 +132,7 @@ button {
   width: 32px;
   height: 32px;
   padding: 0;
-  border-radius: 999px;
+  border-radius: 6px;
   background: rgba(38, 23, 15, 0.06);
   color: var(--text);
   -webkit-appearance: none;
@@ -704,7 +704,7 @@ select:disabled {
   min-width: 18px;
   height: 18px;
   padding: 0 5px;
-  border-radius: 999px;
+  border-radius: 4px;
   background: var(--accent);
   color: #ffffff;
   font-size: 10px;
@@ -830,7 +830,7 @@ select:disabled {
   align-items: center;
   background: var(--surface-soft);
   border: 0;
-  border-radius: 999px;
+  border-radius: 8px;
   color: var(--text);
   display: inline-flex;
   height: 38px;
@@ -1164,7 +1164,7 @@ select:disabled {
 
 .admin-tab__count {
   background: rgba(0, 0, 0, 0.12);
-  border-radius: 999px;
+  border-radius: 4px;
   font-size: 12px;
   min-width: 20px;
   padding: 1px 6px;
@@ -1224,7 +1224,7 @@ select:disabled {
   align-items: center;
   background: var(--surface-soft);
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: 6px;
   color: var(--text);
   cursor: pointer;
   display: inline-flex;
@@ -1235,7 +1235,7 @@ select:disabled {
 
 .designation-filter strong {
   background: var(--bg);
-  border-radius: 999px;
+  border-radius: 4px;
   font-size: 12px;
   min-width: 22px;
   padding: 1px 7px;
@@ -1265,7 +1265,7 @@ select:disabled {
 .badge-new {
   align-items: center;
   background: var(--accent);
-  border-radius: 999px;
+  border-radius: 4px;
   color: #fff;
   display: inline-flex;
   flex: 0 0 auto;
@@ -1283,7 +1283,7 @@ select:disabled {
 .badge-source {
   align-items: center;
   background: var(--surface-muted, var(--surface-soft));
-  border-radius: 999px;
+  border-radius: 6px;
   color: var(--muted);
   display: inline-flex;
   flex: 0 0 auto;
@@ -1301,7 +1301,7 @@ select:disabled {
 .badge-role {
   align-items: center;
   border: 1px solid var(--accent);
-  border-radius: 999px;
+  border-radius: 6px;
   color: var(--accent);
   display: inline-flex;
   flex: 0 0 auto;
@@ -1542,7 +1542,7 @@ select:disabled {
   align-items: center;
   background: var(--surface-soft);
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: 6px;
   color: var(--text);
   display: inline-flex;
   font-size: 13px;
@@ -1769,7 +1769,7 @@ select:disabled {
 
 .unit-type-tag {
   background: color-mix(in srgb, var(--accent) 14%, transparent);
-  border-radius: 999px;
+  border-radius: 6px;
   color: var(--accent);
   display: inline-block;
   font-size: 11px;
@@ -2209,7 +2209,7 @@ select:disabled {
   align-items: center;
   background: color-mix(in srgb, var(--accent) 14%, var(--surface));
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: 8px;
   color: var(--accent);
   display: flex;
   font-size: 30px;
@@ -2379,7 +2379,7 @@ select:disabled {
   align-items: center;
   background: transparent;
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: 6px;
   color: var(--muted);
   display: inline-flex;
   flex: 0 0 auto;
@@ -2391,7 +2391,7 @@ select:disabled {
 .user-filter-button strong {
   align-items: center;
   background: var(--surface-soft);
-  border-radius: 999px;
+  border-radius: 4px;
   color: var(--text);
   display: inline-flex;
   font-size: 12px;
@@ -2458,7 +2458,7 @@ select:disabled {
   align-items: center;
   background: color-mix(in srgb, var(--accent) 16%, var(--surface));
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: 8px;
   color: var(--accent);
   display: inline-flex;
   font-weight: 500;
@@ -2607,7 +2607,7 @@ select:disabled {
 }
 
 .status-badge {
-  border-radius: 999px;
+  border-radius: 6px;
   display: inline-flex;
   font-size: 12px;
   font-weight: 500;
@@ -2698,7 +2698,7 @@ select:disabled {
 
 .team-avatar {
   background: color-mix(in srgb, var(--accent) 16%, var(--surface));
-  border-radius: 999px;
+  border-radius: 8px;
 }
 
 .rail-item strong,
@@ -3356,7 +3356,7 @@ select:disabled {
   }
   .profile-edit-modal::before {
     background: var(--border);
-    border-radius: 999px;
+    border-radius: 6px;
     content: '';
     height: 4px;
     margin: 0 auto 2px;
@@ -3480,7 +3480,7 @@ select:disabled {
 }
 .account-dropdown__count {
   background: var(--accent);
-  border-radius: 999px;
+  border-radius: 4px;
   color: #fff;
   font-size: 11px;
   font-weight: 500;
@@ -3688,7 +3688,7 @@ select:disabled {
 }
 .skeleton--circle { border-radius: 999px; }
 .skeleton--line { height: 0.85rem; margin: 0.35rem 0; }
-.skeleton--pill { height: 1.5rem; border-radius: 999px; margin-top: 0.55rem; }
+.skeleton--pill { height: 1.5rem; border-radius: 6px; margin-top: 0.55rem; }
 .skeleton-lines { display: flex; flex-direction: column; gap: 0.15rem; }
 @keyframes skeleton-shimmer {
   0% { background-position: 100% 50%; }
@@ -3761,7 +3761,7 @@ select:disabled {
   align-items: center;
   gap: 0.4rem;
   padding: 0.4rem 0.7rem;
-  border-radius: 999px;
+  border-radius: 4px;
   background: rgba(88, 101, 242, 0.12);
   color: #4752c4;
   font-size: 0.85rem;
@@ -3778,7 +3778,7 @@ select:disabled {
   min-width: 16px;
   height: 16px;
   padding: 0 4px;
-  border-radius: 999px;
+  border-radius: 4px;
   background: var(--accent);
   color: #fff;
   font-size: 10px;
@@ -3837,7 +3837,7 @@ select:disabled {
   color: var(--accent);
   background: rgba(234, 84, 4, 0.1);
   padding: 0.25rem 0.6rem;
-  border-radius: 999px;
+  border-radius: 4px;
 }
 .onboarding-progress {
   height: 6px;
@@ -3929,7 +3929,7 @@ select:disabled {
 .pipeline-col { background: rgba(0, 0, 0, 0.025); border: 1px solid var(--line, var(--border)); border-radius: 12px; padding: 10px; min-width: 0; }
 :root[data-theme='dark'] .pipeline-col { background: rgba(255, 255, 255, 0.03); }
 .pipeline-col__head { display: flex; align-items: center; justify-content: space-between; padding: 2px 4px 10px; font-size: 0.8rem; font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--text-muted, var(--muted)); }
-.pipeline-col__head strong { background: var(--surface, #fff); border: 1px solid var(--line, var(--border)); border-radius: 999px; padding: 0 8px; font-size: 0.78rem; }
+.pipeline-col__head strong { background: var(--surface, #fff); border: 1px solid var(--line, var(--border)); border-radius: 4px; padding: 0 8px; font-size: 0.78rem; }
 .pipeline-col__cards { display: flex; flex-direction: column; gap: 10px; }
 .pipeline-empty { text-align: center; color: var(--text-muted, #b3b8c0); padding: 10px 0; margin: 0; }
 .pipeline-card { background: var(--surface, #fff); border: 1px solid var(--line, var(--border)); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 6px; }
@@ -4571,7 +4571,7 @@ select:disabled {
   letter-spacing: 0;
   text-transform: none;
   padding: 3px 8px;
-  border-radius: 999px;
+  border-radius: 6px;
   background: rgba(107, 114, 128, 0.1);
   color: var(--muted);
 }
@@ -4647,14 +4647,14 @@ select:disabled {
   gap: 2px;
   background: var(--surface-muted, var(--surface-soft));
   border: 1px solid var(--line, var(--border));
-  border-radius: 999px;
+  border-radius: 6px;
 }
 .segmented__opt {
   appearance: none;
   border: 0;
   background: transparent;
   padding: 6px 14px;
-  border-radius: 999px;
+  border-radius: 6px;
   font-size: 0.85rem;
   font-weight: 500;
   color: var(--text-muted, var(--muted));
@@ -4747,7 +4747,7 @@ select:disabled {
 .compact-section__title { flex: 1; font-weight: 500; font-size: 0.95rem; }
 .compact-section__count {
   min-width: 22px; height: 22px; padding: 0 8px;
-  border-radius: 999px; background: rgba(234, 84, 4, 0.12); color: var(--accent);
+  border-radius: 4px; background: rgba(234, 84, 4, 0.12); color: var(--accent);
   font-size: 0.75rem; font-weight: 500; display: inline-flex; align-items: center; justify-content: center;
 }
 .compact-section__cta { flex-shrink: 0; }
@@ -4778,7 +4778,7 @@ select:disabled {
   align-items: center;
   gap: 4px;
   padding: 6px 8px 6px 6px;
-  border-radius: 999px;
+  border-radius: 6px;
   background: rgba(38, 23, 15, 0.94);
   backdrop-filter: blur(20px);
   color: #fff;
@@ -4893,7 +4893,7 @@ body:has(.modal-overlay) .onboarding-toast { display: none; }
   align-items: center;
   gap: 6px;
   padding: 7px 12px;
-  border-radius: 999px;
+  border-radius: 6px;
   border: none;
   cursor: pointer;
   font: inherit;
@@ -4942,14 +4942,14 @@ body:has(.modal-overlay) .onboarding-toast { display: none; }
   gap: 6px;
   padding: 3px;
   background: var(--surface-muted, var(--surface-soft));
-  border-radius: 999px;
+  border-radius: 6px;
 }
 .tab-chip {
   appearance: none;
   border: 0;
   background: transparent;
   padding: 6px 12px;
-  border-radius: 999px;
+  border-radius: 6px;
   font-size: 0.8rem;
   font-weight: 500;
   color: var(--text-muted, var(--muted));
@@ -4982,7 +4982,7 @@ body:has(.modal-overlay) .onboarding-toast { display: none; }
   height: 18px;
   margin-left: 6px;
   padding: 0 5px;
-  border-radius: 999px;
+  border-radius: 4px;
   background: var(--accent, var(--accent));
   color: #fff;
   font-size: 10px;
@@ -5001,7 +5001,7 @@ body:has(.modal-overlay) .onboarding-toast { display: none; }
   background: #fff;
   color: var(--text);
   padding: 8px 14px;
-  border-radius: 999px;
+  border-radius: 6px;
   font-size: 0.85rem;
   font-weight: 500;
   cursor: pointer;
@@ -5024,7 +5024,7 @@ body:has(.modal-overlay) .onboarding-toast { display: none; }
   width: 88px;
   height: 88px;
   flex-shrink: 0;
-  border-radius: 999px;
+  border-radius: 8px;
   background: rgba(234, 84, 4, 0.12);
   color: var(--accent);
   display: inline-flex;
@@ -5072,7 +5072,7 @@ body:has(.modal-overlay) .onboarding-toast { display: none; }
   letter-spacing: 0;
   text-transform: none;
   padding: 4px 10px;
-  border-radius: 999px;
+  border-radius: 6px;
 }
 .profile-visibility--shared { background: rgba(47, 174, 102, 0.12); color: #23935a; }
 .profile-visibility--private { background: rgba(107, 114, 128, 0.12); color: var(--muted); }
@@ -5150,7 +5150,7 @@ body:has(.modal-overlay) .onboarding-toast { display: none; }
 .directory-card__avatar {
   width: 46px;
   height: 46px;
-  border-radius: 999px;
+  border-radius: 8px;
   background: rgba(234, 84, 4, 0.12);
   color: var(--accent);
   display: inline-flex;
@@ -5171,7 +5171,7 @@ body:has(.modal-overlay) .onboarding-toast { display: none; }
   letter-spacing: 0;
   text-transform: none;
   padding: 2px 6px;
-  border-radius: 999px;
+  border-radius: 4px;
   background: rgba(234, 84, 4, 0.12);
   color: var(--accent);
 }
@@ -5196,7 +5196,7 @@ body:has(.modal-overlay) .onboarding-toast { display: none; }
   font-size: 0.7rem;
   font-weight: 500;
   padding: 3px 8px;
-  border-radius: 999px;
+  border-radius: 6px;
   background: var(--surface-muted, var(--surface-soft));
   color: var(--text-muted, var(--muted));
 }
@@ -5303,7 +5303,7 @@ body:has(.modal-overlay) .onboarding-toast { display: none; }
   background: var(--surface, #fff);
   color: var(--text-muted, var(--muted));
   padding: 6px 14px;
-  border-radius: 999px;
+  border-radius: 6px;
   font-size: 0.8rem;
   font-weight: 500;
   cursor: pointer;
@@ -5449,7 +5449,7 @@ body:has(.modal-overlay) .onboarding-toast { display: none; }
 .pass-card__avatar {
   width: 44px;
   height: 44px;
-  border-radius: 999px;
+  border-radius: 8px;
   background: rgba(234, 84, 4, 0.12);
   color: var(--accent);
   display: inline-flex;
@@ -5644,7 +5644,7 @@ body:has(.modal-overlay) .onboarding-toast { display: none; }
 .assign-row__avatar {
   align-items: center;
   background: #fbe3d3;
-  border-radius: 999px;
+  border-radius: 8px;
   color: var(--accent);
   display: inline-flex;
   flex: 0 0 auto;
@@ -5829,7 +5829,7 @@ body:has(.modal-overlay) .onboarding-toast { display: none; }
   justify-content: flex-end;
 }
 .invoice-status {
-  border-radius: 999px;
+  border-radius: 6px;
   font-size: 0.7rem;
   font-weight: 500;
   letter-spacing: 0;
@@ -5931,7 +5931,7 @@ body:has(.modal-overlay) .onboarding-toast { display: none; }
 .support-message time { color: var(--muted); display: block; font-size: 0.72rem; margin-top: 3px; }
 
 .support-status {
-  border-radius: 999px;
+  border-radius: 6px;
   flex: 0 0 auto;
   font-size: 0.7rem;
   font-weight: 500;
@@ -6080,7 +6080,7 @@ body:has(.modal-overlay) .onboarding-toast { display: none; }
 .plan-card__end { align-items: center; display: flex; gap: 10px; justify-content: flex-end; }
 .plan-badge {
   background: var(--surface-soft);
-  border-radius: 999px;
+  border-radius: 6px;
   color: var(--muted);
   font-size: 0.7rem;
   font-weight: 500;
@@ -6140,7 +6140,7 @@ body:has(.modal-overlay) .onboarding-toast { display: none; }
 .campaign-row__id { align-items: center; display: flex; flex-wrap: wrap; gap: 8px; }
 .campaign-row__channel {
   background: var(--surface-muted, var(--surface-soft));
-  border-radius: 999px;
+  border-radius: 6px;
   font-size: 0.72rem;
   font-weight: 500;
   padding: 2px 10px;
@@ -6163,7 +6163,7 @@ body:has(.modal-overlay) .onboarding-toast { display: none; }
 .campaign-row__url:hover { color: var(--text); }
 .campaign-row__copy {
   border: 1px solid var(--border, var(--border));
-  border-radius: 999px;
+  border-radius: 6px;
   font-family: inherit;
   font-size: 0.68rem;
   font-weight: 500;
@@ -6462,3 +6462,275 @@ body:has(.modal-overlay) .onboarding-toast { display: none; }
 .app-shell select:focus { border-color: var(--accent) !important; }
 .app-shell .applicant-card textarea,
 .app-shell .pipeline-card textarea { background: var(--surface-soft); }
+
+/* ── Platform component set (DESIGN.md › The platform) ─────────────────────
+   One button, one filter, one badge, one alert. Everything in the admin that
+   used to have its own size, border or radius resolves to one of these. */
+
+/* Buttons: one height and type size; three tones. No outlines anywhere. */
+.app-shell .compact-button,
+.app-shell .primary-button.compact-button,
+.app-shell .ghost-button.compact-button {
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 400;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 12px;
+}
+.app-shell .primary-button,
+.app-shell .ghost-button { border-radius: 6px; font-size: 14px; font-weight: 400; min-height: 40px; }
+
+/* Secondary: a quiet fill that reads on white and on the soft nested boxes. */
+.app-shell .ghost-button,
+.app-shell .compact-button:not(.primary-button):not(.applicant-action--danger):not(.drawer-delete):not(.danger-button) {
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+  border: 0 !important;
+  color: var(--text);
+}
+.app-shell .ghost-button:hover:not(:disabled),
+.app-shell .compact-button:not(.primary-button):not(.applicant-action--danger):not(.drawer-delete):not(.danger-button):hover:not(:disabled) {
+  background: color-mix(in srgb, var(--text) 11%, transparent);
+  color: var(--text);
+}
+:root[data-theme='dark'] .app-shell .ghost-button { border: 0 !important; }
+
+/* Danger: red text on a faint red fill, never a red outline. */
+.app-shell .applicant-action--danger,
+.app-shell .drawer-delete,
+.app-shell .danger-button {
+  background: color-mix(in srgb, #d92d20 8%, transparent);
+  border: 0 !important;
+  border-radius: 6px;
+  color: #b42318;
+  font-weight: 400;
+}
+.app-shell .applicant-action--danger:hover:not(:disabled),
+.app-shell .drawer-delete:hover:not(:disabled),
+.app-shell .danger-button:hover:not(:disabled) {
+  background: color-mix(in srgb, #d92d20 15%, transparent);
+  color: #b42318;
+}
+:root[data-theme='dark'] .app-shell .applicant-action--danger,
+:root[data-theme='dark'] .app-shell .drawer-delete,
+:root[data-theme='dark'] .app-shell .danger-button { color: #f97066; background: rgba(249, 112, 102, 0.12); }
+
+.app-shell .icon-button { border-radius: 6px; }
+.app-shell .text-button { font-weight: 400; }
+
+/* Filters and tabs: one segmented control. A soft track, items in muted text,
+   the active one lifted onto the surface. Counts are small square tags. */
+.app-shell .tab-row,
+.app-shell .segmented,
+.app-shell .designation-filter-bar,
+.app-shell .view-toggle {
+  align-items: center;
+  background: color-mix(in srgb, var(--text) 5%, transparent);
+  border: 0 !important;
+  border-radius: 8px;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  max-width: 100%;
+  overflow: visible;
+  padding: 3px;
+}
+.app-shell .admin-group-tabs { flex-wrap: nowrap; overflow-x: auto; }
+.app-shell .tab-chip,
+.app-shell .segmented__opt,
+.app-shell .designation-filter,
+.app-shell .user-filter-button,
+.app-shell .view-toggle__btn {
+  align-items: center;
+  background: transparent;
+  border: 0 !important;
+  border-radius: 6px;
+  box-shadow: none;
+  color: var(--muted);
+  display: inline-flex;
+  font-size: 14px;
+  font-weight: 400;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0 12px;
+  white-space: nowrap;
+}
+.app-shell .tab-chip:hover,
+.app-shell .segmented__opt:hover,
+.app-shell .designation-filter:hover,
+.app-shell .user-filter-button:hover,
+.app-shell .view-toggle__btn:hover { color: var(--text); }
+.app-shell .tab-chip--active,
+.app-shell .segmented__opt--active,
+.app-shell .designation-filter--active,
+.app-shell .user-filter-button--active,
+.app-shell .view-toggle__btn--active {
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgba(38, 23, 15, 0.1);
+  color: var(--text);
+}
+:root[data-theme='dark'] .app-shell .tab-chip--active,
+:root[data-theme='dark'] .app-shell .segmented__opt--active,
+:root[data-theme='dark'] .app-shell .designation-filter--active,
+:root[data-theme='dark'] .app-shell .user-filter-button--active,
+:root[data-theme='dark'] .app-shell .view-toggle__btn--active { background: rgba(255, 255, 255, 0.12); }
+.app-shell .tab-chip__count,
+.app-shell .designation-filter strong,
+.app-shell .user-filter-button strong {
+  background: color-mix(in srgb, var(--text) 7%, transparent);
+  border-radius: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+  height: 20px;
+  line-height: 20px;
+  min-width: 20px;
+  padding: 0 6px;
+  text-align: center;
+}
+.app-shell .tab-chip--active .tab-chip__count,
+.app-shell .designation-filter--active strong,
+.app-shell .user-filter-button--active strong {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent-text);
+}
+.app-shell .user-filter-bar { border-bottom: 0; padding: 12px 20px 4px; }
+
+/* Badges: square-ish tags, one size. */
+.app-shell .status-badge {
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1;
+  padding: 5px 8px;
+}
+
+/* Form controls: brand-coloured checks, no browser blue focus ring. */
+.app-shell input[type='checkbox'],
+.app-shell input[type='radio'] { accent-color: var(--accent); }
+.app-shell input:focus,
+.app-shell select:focus,
+.app-shell textarea:focus,
+.app-shell button:focus { outline: none; }
+.app-shell button:focus-visible,
+.app-shell a:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 50%, transparent); outline-offset: 2px; }
+
+/* Selected rows: a hint, not a highlighter. */
+.app-shell .all-user-item--selected { background: color-mix(in srgb, var(--text) 4%, transparent); }
+
+/* Links inside tables and lists read as text; the underline is the hover. */
+.app-shell .units-table a,
+.app-shell .units-table a:visited { color: var(--text); text-decoration: none; }
+.app-shell .units-table a:hover { color: var(--accent-text); text-decoration: underline; }
+.app-shell .units-table__key { font-variant-numeric: tabular-nums; color: var(--muted); }
+
+/* Error alert: one line, dismissible, under the page header. */
+.app-alert {
+  align-items: center;
+  background: color-mix(in srgb, #d92d20 8%, var(--surface));
+  border-radius: 8px;
+  color: #b42318;
+  display: flex;
+  font-size: 14px;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 10px 12px 10px 16px;
+}
+:root[data-theme='dark'] .app-alert { color: #f97066; background: rgba(249, 112, 102, 0.1); }
+.app-alert__close {
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  color: inherit;
+  cursor: pointer;
+  font-size: 18px;
+  height: 28px;
+  line-height: 1;
+  width: 28px;
+}
+.app-alert__close:hover { background: color-mix(in srgb, #d92d20 12%, transparent); }
+
+/* Selection bar: pinned to the bottom of the screen while rows are selected. */
+.selection-bar {
+  align-items: center;
+  background: var(--brown);
+  border-radius: 10px;
+  bottom: 16px;
+  box-shadow: 0 10px 30px rgba(38, 23, 15, 0.22);
+  color: #fff;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px auto 0;
+  padding: 8px 8px 8px 16px;
+  position: sticky;
+  width: fit-content;
+  max-width: 100%;
+  z-index: 20;
+}
+.selection-bar__count { font-weight: 400 !important; margin-right: 8px; white-space: nowrap; }
+.app-shell .selection-bar .ghost-button,
+.app-shell .selection-bar .compact-button:not(.primary-button):not(.applicant-action--danger):not(.drawer-delete) {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+.app-shell .selection-bar .ghost-button:hover:not(:disabled) { background: rgba(255, 255, 255, 0.18); color: #fff; }
+.app-shell .selection-bar .applicant-action--danger,
+.app-shell .selection-bar .drawer-delete { background: rgba(249, 112, 102, 0.16); color: #ffb4ab; }
+.selection-bar__clear {
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  font-size: 14px;
+  min-height: 34px;
+  padding: 0 10px;
+}
+.selection-bar__clear:hover { color: #fff; }
+
+/* Phone: country code and number as one field. */
+.phone-input {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: minmax(96px, 120px) 1fr;
+}
+.phone-input__code { min-width: 0; text-overflow: ellipsis; }
+
+/* Page titles: a working tool, not a landing page. */
+.app-shell .page-header h1 { font-size: clamp(28px, 2.6vw, 38px); letter-spacing: -0.03em; }
+
+/* Designations: unassigned rows sort first and say so in their badge; the
+   orange edge on every one of them was just noise. */
+.app-shell .assign-row--todo { box-shadow: none; }
+.app-shell .bulk-bar { background: transparent; margin: 0; padding: 4px 22px 8px; }
+.app-shell .bulk-select-all { color: var(--muted); font-weight: 400; font-size: 14px; }
+.app-shell .tab-row,
+.app-shell .designation-filter-bar,
+.app-shell .segmented,
+.app-shell .view-toggle { align-self: flex-start; justify-self: start; width: fit-content; }
+.app-shell .user-filter-bar { padding: 4px 21px 4px; }
+.app-shell .bulk-bar { padding: 4px 22px 8px 7px; }
+/* Row tags (New, role, source): same shape as status badges, filled not outlined. */
+.app-shell .badge-new,
+.app-shell .badge-source,
+.app-shell .badge-role {
+  border: 0 !important;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 400;
+  padding: 3px 6px;
+}
+.app-shell .badge-role { background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent-text); }
+/* Units: controls inside table rows match the row's buttons, not form fields. */
+.units-embedded { display: grid; gap: 16px; }
+.app-shell .units-table select,
+.app-shell .units-table input {
+  font-size: 14px;
+  min-height: 34px;
+  padding-bottom: 0;
+  padding-top: 0;
+}
+.app-shell .units-table select { padding-left: 10px; }
+.app-shell .units-table__status { font-weight: 400; max-width: 170px; }

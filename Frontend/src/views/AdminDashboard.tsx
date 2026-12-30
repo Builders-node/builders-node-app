@@ -13,7 +13,7 @@ import {
   type StatusTone,
 } from '../data/dashboard';
 import { Units } from './Units';
-import { apiRequest } from '../lib/api';
+import { apiRequest, errorText } from '../lib/api';
 import { useEscapeToClose } from '../lib/useModalA11y';
 import { formatCalendarDay } from '../lib/calendar-day';
 import { csvCell, residenceDay, residenceToday } from '../lib/residence-time';
@@ -934,7 +934,7 @@ export function AdminDashboard({ currentUserRole, setActivePage, adminPage }: Ad
         }
       })
       .catch((caught) => {
-        if (isMounted) setError(caught instanceof Error ? caught.message : 'Could not load admin data.');
+        if (isMounted) setError(errorText(caught, 'Could not load admin data.'));
       })
       .finally(() => {
         if (isMounted) setIsLoading(false);
@@ -990,7 +990,7 @@ export function AdminDashboard({ currentUserRole, setActivePage, adminPage }: Ad
       setResidencyReviews(data);
       setNotice(decision === 'VERIFIED' ? 'E-Residency verified.' : 'E-Residency sent back for changes.');
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not update E-Residency review.');
+      setError(errorText(caught, 'Could not update E-Residency review.'));
     }
   }
 
@@ -1003,7 +1003,7 @@ export function AdminDashboard({ currentUserRole, setActivePage, adminPage }: Ad
         : `data:${proof.fileType};base64,${proof.dataBase64}`;
       setProofView({ review, src, fileType: proof.fileType, fileName: proof.fileName });
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not load proof file.');
+      setError(errorText(caught, 'Could not load proof file.'));
     }
   }
 
@@ -1144,7 +1144,7 @@ export function AdminDashboard({ currentUserRole, setActivePage, adminPage }: Ad
     try {
       setMaintenance(await apiRequest<AdminMaintenance[]>('/admin/maintenance'));
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not load maintenance.');
+      setError(errorText(caught, 'Could not load maintenance.'));
     }
   }
 
@@ -1153,7 +1153,7 @@ export function AdminDashboard({ currentUserRole, setActivePage, adminPage }: Ad
       const qs = supportFilter === 'ALL' ? '' : `?status=${supportFilter}`;
       setSupportTickets(await apiRequest<AdminSupportTicket[]>(`/admin/support-tickets${qs}`));
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not load support tickets.');
+      setError(errorText(caught, 'Could not load support tickets.'));
     }
   }
 
@@ -1164,7 +1164,7 @@ export function AdminDashboard({ currentUserRole, setActivePage, adminPage }: Ad
         body: JSON.stringify(body),
       }));
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not update ticket.');
+      setError(errorText(caught, 'Could not update ticket.'));
     }
   }
 
@@ -1173,7 +1173,7 @@ export function AdminDashboard({ currentUserRole, setActivePage, adminPage }: Ad
       const qs = paymentsFilter === 'ALL' ? '' : `?status=${paymentsFilter}`;
       setPayments(await apiRequest<AdminPayment[]>(`/admin/payments${qs}`));
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not load payments.');
+      setError(errorText(caught, 'Could not load payments.'));
     }
   }
 
@@ -1186,7 +1186,7 @@ export function AdminDashboard({ currentUserRole, setActivePage, adminPage }: Ad
       }));
       setNotice('Reply sent to the member.');
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not send the reply.');
+      setError(errorText(caught, 'Could not send the reply.'));
     }
   }
 
@@ -1197,7 +1197,7 @@ export function AdminDashboard({ currentUserRole, setActivePage, adminPage }: Ad
         body: JSON.stringify(body),
       }));
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not update payment.');
+      setError(errorText(caught, 'Could not update payment.'));
     }
   }
 
@@ -1217,7 +1217,7 @@ export function AdminDashboard({ currentUserRole, setActivePage, adminPage }: Ad
       setInvoiceForm(null);
       setNotice('Invoice created.');
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not create invoice.');
+      setError(errorText(caught, 'Could not create invoice.'));
     }
   }
 
@@ -1225,7 +1225,7 @@ export function AdminDashboard({ currentUserRole, setActivePage, adminPage }: Ad
     try {
       setEvents(await apiRequest<AdminEvent[]>('/admin/events'));
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not load events.');
+      setError(errorText(caught, 'Could not load events.'));
     }
   }
 
@@ -1257,7 +1257,7 @@ export function AdminDashboard({ currentUserRole, setActivePage, adminPage }: Ad
       setEventForm(null);
       setNotice(eventForm.id ? 'Event updated.' : 'Event created.');
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not save the event.');
+      setError(errorText(caught, 'Could not save the event.'));
     }
   }
 
@@ -1266,7 +1266,7 @@ export function AdminDashboard({ currentUserRole, setActivePage, adminPage }: Ad
     try {
       setEvents(await apiRequest<AdminEvent[]>(`/admin/events/${id}`, { method: 'DELETE' }));
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not delete the event.');
+      setError(errorText(caught, 'Could not delete the event.'));
     }
   }
 
@@ -1280,7 +1280,7 @@ export function AdminDashboard({ currentUserRole, setActivePage, adminPage }: Ad
       setNotifRecent(data.items);
       setNotifTotal(data.total);
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not load notifications.');
+      setError(errorText(caught, 'Could not load notifications.'));
     }
   }
 
@@ -1300,7 +1300,7 @@ export function AdminDashboard({ currentUserRole, setActivePage, adminPage }: Ad
       setNotifPage(0);
       await loadNotifications(0);
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not send notification.');
+      setError(errorText(caught, 'Could not send notification.'));
     } finally {
       setNotifSending(false);
     }
@@ -1313,7 +1313,7 @@ export function AdminDashboard({ currentUserRole, setActivePage, adminPage }: Ad
         body: JSON.stringify({ direction }),
       }));
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not reorder.');
+      setError(errorText(caught, 'Could not reorder.'));
     }
   }
 
@@ -1321,7 +1321,7 @@ export function AdminDashboard({ currentUserRole, setActivePage, adminPage }: Ad
     try {
       setResources(await apiRequest<AdminResource[]>('/admin/resources'));
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not load resources.');
+      setError(errorText(caught, 'Could not load resources.'));
     }
   }
 
@@ -1334,7 +1334,7 @@ export function AdminDashboard({ currentUserRole, setActivePage, adminPage }: Ad
       setVehicles(vs);
       setVehicleBookings(bs);
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not load vehicles.');
+      setError(errorText(caught, 'Could not load vehicles.'));
     }
   }
 
@@ -1357,7 +1357,7 @@ export function AdminDashboard({ currentUserRole, setActivePage, adminPage }: Ad
       setVehicleForm(null);
       await loadVehicles();
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not save the vehicle.');
+      setError(errorText(caught, 'Could not save the vehicle.'));
     }
   }
 
@@ -1368,7 +1368,7 @@ export function AdminDashboard({ currentUserRole, setActivePage, adminPage }: Ad
       await apiRequest(`/admin/vehicles/${id}`, { method: 'DELETE' });
       await loadVehicles();
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not delete.');
+      setError(errorText(caught, 'Could not delete.'));
     }
   }
 
@@ -1377,9 +1377,14 @@ export function AdminDashboard({ currentUserRole, setActivePage, adminPage }: Ad
       await apiRequest(`/admin/vehicle-bookings/${id}`, { method: 'DELETE' });
       await loadVehicles();
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not cancel booking.');
+      setError(errorText(caught, 'Could not cancel booking.'));
     }
   }
+
+  // An error belongs to the screen it happened on; don't carry it to the next tab.
+  useEffect(() => {
+    setError(null);
+  }, [adminTab]);
 
   useEffect(() => {
     if (adminTab === 'maintenance') void loadMaintenance();
@@ -1400,7 +1405,7 @@ async function loadGuideLeads() {
     try {
       setGuideLeads(await apiRequest<GuideLead[]>('/admin/guide-requests'));
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not load guide leads.');
+      setError(errorText(caught, 'Could not load guide leads.'));
     }
   }
 
@@ -1412,7 +1417,7 @@ async function loadGuideLeads() {
       else setError('The email did not go out. Check the mail settings and try again.');
       await loadGuideLeads();
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not resend the key.');
+      setError(errorText(caught, 'Could not resend the key.'));
     }
   }
 
@@ -1448,7 +1453,7 @@ async function loadGuideLeads() {
       setNotice('Lead deleted.');
       await loadGuideLeads();
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not delete that lead.');
+      setError(errorText(caught, 'Could not delete that lead.'));
     }
   }
 
@@ -1472,7 +1477,7 @@ async function loadGuideLeads() {
       setNotice(`Recorded ${formatMoney(Math.round(dollars * 100), row.currency)} paid to ${row.fullName ?? row.email}.`);
       await loadAffiliates();
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not record the payout.');
+      setError(errorText(caught, 'Could not record the payout.'));
     }
   }
 
@@ -1483,7 +1488,7 @@ async function loadGuideLeads() {
       setNotice('Payout removed.');
       await loadAffiliates();
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not remove the payout.');
+      setError(errorText(caught, 'Could not remove the payout.'));
     }
   }
 
@@ -1491,7 +1496,7 @@ async function loadGuideLeads() {
     try {
       setAffiliates(await apiRequest<AffiliateRow[]>('/admin/affiliates'));
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not load affiliates.');
+      setError(errorText(caught, 'Could not load affiliates.'));
     }
   }
 
@@ -1519,7 +1524,7 @@ async function loadGuideLeads() {
       const query = params.toString();
       setCampaigns(await apiRequest<CampaignLink[]>(`/admin/campaigns${query ? `?${query}` : ''}`));
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not load traffic links.');
+      setError(errorText(caught, 'Could not load traffic links.'));
     }
   }
 
@@ -1532,7 +1537,7 @@ async function loadGuideLeads() {
       setNotice('Link created.');
       await loadCampaigns();
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not create the link.');
+      setError(errorText(caught, 'Could not create the link.'));
     }
   }
 
@@ -1543,7 +1548,7 @@ async function loadGuideLeads() {
       setNotice(active ? 'Link is live again.' : 'Link retired — its numbers are kept.');
       await loadCampaigns();
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not update the link.');
+      setError(errorText(caught, 'Could not update the link.'));
     }
   }
 
@@ -1557,7 +1562,7 @@ async function loadGuideLeads() {
       setNotice('Link deleted.');
       await loadCampaigns();
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not delete the link.');
+      setError(errorText(caught, 'Could not delete the link.'));
     }
   }
 
@@ -1621,7 +1626,7 @@ async function loadGuideLeads() {
       await apiRequest(`/admin/maintenance/${id}`, { method: 'PATCH', body: JSON.stringify(body) });
       await loadMaintenance();
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not update the request.');
+      setError(errorText(caught, 'Could not update the request.'));
     }
   }
 
@@ -1631,7 +1636,7 @@ async function loadGuideLeads() {
       const src = photo.dataBase64.startsWith('data:') ? photo.dataBase64 : `data:${photo.fileType};base64,${photo.dataBase64}`;
       window.open(src, '_blank', 'noopener');
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not open the photo.');
+      setError(errorText(caught, 'Could not open the photo.'));
     }
   }
 
@@ -1647,7 +1652,7 @@ async function loadGuideLeads() {
       setResourceForm(null);
       await loadResources();
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not save the resource.');
+      setError(errorText(caught, 'Could not save the resource.'));
     }
   }
 
@@ -1657,7 +1662,7 @@ async function loadGuideLeads() {
       await apiRequest(`/admin/resources/${id}`, { method: 'DELETE' });
       await loadResources();
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not delete the resource.');
+      setError(errorText(caught, 'Could not delete the resource.'));
     }
   }
 
@@ -1682,7 +1687,7 @@ async function loadGuideLeads() {
       setNotice(success ?? 'Application updated.');
       await refreshOverview();
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not update application.');
+      setError(errorText(caught, 'Could not update application.'));
     } finally {
       setPendingApplicationId(null);
     }
@@ -1744,7 +1749,7 @@ async function loadGuideLeads() {
       setNotice(`Application deleted — ${app.email} can apply again.`);
       await refreshOverview();
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not delete that application.');
+      setError(errorText(caught, 'Could not delete that application.'));
     }
   }
 
@@ -1771,7 +1776,7 @@ async function loadGuideLeads() {
       setSelectedApplicantIds(new Set());
       await refreshOverview();
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not delete those applications.');
+      setError(errorText(caught, 'Could not delete those applications.'));
     } finally {
       setIsBulkRunning(false);
     }
@@ -1947,7 +1952,7 @@ async function loadGuideLeads() {
       setEditingDesignationId(null);
       await refreshOverview();
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not save designations.');
+      setError(errorText(caught, 'Could not save designations.'));
     }
   }
 
@@ -1966,7 +1971,7 @@ async function loadGuideLeads() {
       // stale text would show the old price next to the new one.
       setPlanDrafts(Object.fromEntries(data.map((plan) => [plan.id, draftFrom(plan)])));
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not load membership plans.');
+      setError(errorText(caught, 'Could not load membership plans.'));
     }
   }
 
@@ -1996,7 +2001,7 @@ async function loadGuideLeads() {
       await loadMembershipPlans();
       setNotice('Plan saved.');
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not save the plan.');
+      setError(errorText(caught, 'Could not save the plan.'));
     }
   }
 
@@ -2019,7 +2024,7 @@ async function loadGuideLeads() {
       await loadMembershipPlans();
       setNotice('Plan added.');
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not add the plan.');
+      setError(errorText(caught, 'Could not add the plan.'));
     }
   }
 
@@ -2033,7 +2038,7 @@ async function loadGuideLeads() {
       await loadMembershipPlans();
       setNotice('Plan retired.');
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not retire the plan.');
+      setError(errorText(caught, 'Could not retire the plan.'));
     }
   }
 
@@ -2092,7 +2097,7 @@ async function loadGuideLeads() {
         data.batch?.startDate ? `Batch start set to ${data.batch.startDate}.` : 'Batch start cleared.',
       );
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not save batch start.');
+      setError(errorText(caught, 'Could not save batch start.'));
     } finally {
       setIsSavingBatch(false);
     }
@@ -2116,7 +2121,7 @@ async function loadGuideLeads() {
       applyGlobalSettings(data);
       setGlobalMessage(`Affiliates now earn ${formatMoney(data.affiliate.rewardCents, data.affiliate.currency)} per referral.`);
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not save the affiliate reward.');
+      setError(errorText(caught, 'Could not save the affiliate reward.'));
     } finally {
       setIsSavingAffiliate(false);
     }
@@ -2154,7 +2159,7 @@ async function loadGuideLeads() {
           : 'Global meal plan cleared.',
       );
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not save global meal plan.');
+      setError(errorText(caught, 'Could not save global meal plan.'));
     } finally {
       setIsSavingGlobal(false);
     }
@@ -2178,7 +2183,7 @@ async function loadGuideLeads() {
           : 'Global cleaning plan cleared.',
       );
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not save global cleaning plan.');
+      setError(errorText(caught, 'Could not save global cleaning plan.'));
     } finally {
       setIsSavingGlobalCleaning(false);
     }
@@ -2195,7 +2200,7 @@ async function loadGuideLeads() {
       setNotice('User role updated.');
       await refreshOverview();
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not update role.');
+      setError(errorText(caught, 'Could not update role.'));
     }
   }
 
@@ -2261,7 +2266,12 @@ async function loadGuideLeads() {
         {isLoading ? <section className="panel"><p>Loading admin data...</p></section> : null}
         {/* Errors stay in the flow: they need reading and often re-reading.
             Confirmations float instead — see Toast at the end of this tree. */}
-        {error ? <section className="panel"><p className="form-error">{error}</p></section> : null}
+        {error ? (
+          <div className="app-alert" role="alert">
+            <span>{error}</span>
+            <button type="button" className="app-alert__close" onClick={() => setError(null)} aria-label="Dismiss">×</button>
+          </div>
+        ) : null}
 
         {adminTab === 'overview' ? (
         <>
@@ -2524,26 +2534,6 @@ async function loadGuideLeads() {
             </div>
           ) : (
           <>
-          {selectedApplicantIds.size > 0 ? (
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 14px', marginBottom: 12, background: 'rgba(234, 84, 4, 0.06)', border: '1px solid rgba(234, 84, 4, 0.28)', borderRadius: 12 }}>
-              <strong style={{ fontSize: '0.9rem' }}>{selectedApplicantIds.size} selected</strong>
-              <button className="primary-button compact-button" disabled={isBulkRunning} onClick={() => void runBulkAction('first-check', { approved: true }, 'Approve first check')}>
-                Approve first check
-              </button>
-              <button className="ghost-button compact-button" disabled={isBulkRunning} onClick={() => void runBulkAction('first-check', { approved: false }, 'Reject at first check')}>
-                Reject first check
-              </button>
-              <button className="ghost-button compact-button" disabled={isBulkRunning} onClick={() => void runBulkAction('online-meeting-check', { approved: true }, 'Approve meeting')}>
-                Approve meeting
-              </button>
-              <button className="compact-button applicant-action--danger" disabled={isBulkRunning} onClick={() => void bulkDeleteApplications()}>
-                Delete
-              </button>
-              <button className="text-button" onClick={() => setSelectedApplicantIds(new Set())} style={{ marginLeft: 'auto' }}>
-                Clear
-              </button>
-            </div>
-          ) : null}
           <div className="applicant-list">
             {allApplicants.length === 0 ? (
               <div className="empty-state">No applications in the database yet.</div>
@@ -2673,6 +2663,26 @@ async function loadGuideLeads() {
                 onClick={() => setApplicantPage((page) => Math.min(applicantPageCount - 1, page + 1))}
               >
                 Next
+              </button>
+            </div>
+          ) : null}
+          {selectedApplicantIds.size > 0 ? (
+            <div className="selection-bar" role="region" aria-label="Selected applications">
+              <strong className="selection-bar__count">{selectedApplicantIds.size} selected</strong>
+              <button className="primary-button compact-button" disabled={isBulkRunning} onClick={() => void runBulkAction('first-check', { approved: true }, 'Approve first check')}>
+                Approve first check
+              </button>
+              <button className="ghost-button compact-button" disabled={isBulkRunning} onClick={() => void runBulkAction('first-check', { approved: false }, 'Reject at first check')}>
+                Reject first check
+              </button>
+              <button className="ghost-button compact-button" disabled={isBulkRunning} onClick={() => void runBulkAction('online-meeting-check', { approved: true }, 'Approve meeting')}>
+                Approve meeting
+              </button>
+              <button className="compact-button applicant-action--danger" disabled={isBulkRunning} onClick={() => void bulkDeleteApplications()}>
+                Delete
+              </button>
+              <button className="selection-bar__clear" onClick={() => setSelectedApplicantIds(new Set())}>
+                Clear
               </button>
             </div>
           ) : null}
@@ -3007,7 +3017,7 @@ async function loadGuideLeads() {
               {categories.length > 1 ? (
                 <div className="tab-row">
                   {categories.map((c) => (
-                    <button key={c} className={resourcesFilter === c ? 'tab-chip tab-chip--active' : 'tab-chip'} onClick={() => setResourcesFilter(c)}>{c}</button>
+                    <button key={c} className={resourcesFilter === c ? 'tab-chip tab-chip--active' : 'tab-chip'} onClick={() => setResourcesFilter(c)}>{c === 'ALL' ? 'All' : c}</button>
                   ))}
                 </div>
               ) : null}
@@ -3104,7 +3114,7 @@ async function loadGuideLeads() {
             <label>From<input type="date" value={campaignRange.from} onChange={(event) => setCampaignRange({ ...campaignRange, from: event.target.value })} /></label>
             <label>To<input type="date" value={campaignRange.to} onChange={(event) => setCampaignRange({ ...campaignRange, to: event.target.value })} /></label>
             <div style={{ display: 'flex', gap: 8 }}>
-              <button className="compact-button" type="submit">Apply dates</button>
+              <button className="ghost-button compact-button" type="submit">Apply dates</button>
               {campaignRange.from || campaignRange.to ? (
                 <button
                   className="ghost-button compact-button"
@@ -3242,7 +3252,7 @@ async function loadGuideLeads() {
               </p>
             </div>
             {guideLeads.length > 0 ? (
-              <button className="compact-button" onClick={exportGuideLeads}>Export CSV</button>
+              <button className="ghost-button compact-button" onClick={exportGuideLeads}>Export CSV</button>
             ) : null}
           </div>
 
@@ -3294,7 +3304,7 @@ async function loadGuideLeads() {
                         )}
                       </td>
                       <td>{new Date(lead.createdAt).toLocaleDateString()}</td>
-                      <td><code>{lead.accessKey}</code></td>
+                      <td className="units-table__key">{lead.accessKey}</td>
                       <td>
                         {lead.source ?? <span className="units-table__muted">—</span>}
                         {lead.campaignCode ? <div className="units-table__muted">via {lead.campaignCode}</div> : null}
@@ -3314,7 +3324,7 @@ async function loadGuideLeads() {
                       </td>
                       <td>
                         <div className="units-table__actions">
-                          <button className="compact-button" onClick={() => void resendGuideKey(lead)}>
+                          <button className="ghost-button compact-button" onClick={() => void resendGuideKey(lead)}>
                             {lead.sentAt ? 'Resend key' : 'Send key'}
                           </button>
                           <button className="compact-button applicant-action--danger" onClick={() => void deleteGuideLead(lead)}>
@@ -3419,7 +3429,7 @@ async function loadGuideLeads() {
 
               <div className="campaign-row__actions">
                 {row.owedCents > 0 ? (
-                  <button className="compact-button" onClick={() => void recordAffiliatePayout(row)}>
+                  <button className="ghost-button compact-button" onClick={() => void recordAffiliatePayout(row)}>
                     Record payout
                   </button>
                 ) : null}
@@ -3893,7 +3903,6 @@ async function loadGuideLeads() {
         <section className="panel admin-panel" id="admin-designations">
           <div className="admin-panel__head">
             <div>
-              <h2>Designations</h2>
               <p>Assign apartment, meal plan, and cleaning plan. Users needing assignment are shown first.</p>
             </div>
           </div>
