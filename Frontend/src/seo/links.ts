@@ -50,6 +50,9 @@ export const GUIDE_LINKS: SiteLink[] = [
   { label: 'Coliving for founders in Próspera', href: '/blog/coliving-for-founders-in-prospera' },
   { label: 'What is Próspera?', href: '/blog/what-is-prospera' },
   { label: 'Getting to Roatán from the US & Canada', href: '/blog/how-to-get-to-roatan-from-the-us-and-canada' },
+  { label: 'How to register a company in Próspera', href: '/blog/how-to-register-a-company-in-prospera' },
+  { label: 'Cost of living on Roatán', href: '/blog/cost-of-living-in-roatan' },
+  { label: 'Things to do on Roatán', href: '/blog/things-to-do-in-roatan' },
 ];
 
 export const HUBS = {
