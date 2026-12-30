@@ -198,7 +198,7 @@ const GallerySection = ({ items = defaultItems }: { items?: GalleryItem[] } = {}
               key={item.label}
               className={`group gallery-mobile-item${i === items.length - 1 && items.length % 2 === 1 ? " col-span-2" : ""}`}
             >
-              <div className="rounded-[12px] overflow-hidden shadow-md">
+              <div className="rounded-[12px] overflow-hidden">
                 <img
                   src={item.src}
                   alt={item.label}
@@ -235,7 +235,7 @@ const GallerySection = ({ items = defaultItems }: { items?: GalleryItem[] } = {}
               opacity: 0,
             }}
           >
-            <div className="rounded-[12px] overflow-hidden shadow-lg transition-transform duration-500 group-hover:scale-105 group-hover:shadow-2xl">
+            <div className="rounded-[12px] overflow-hidden transition-transform duration-500 group-hover:scale-[1.03]">
               <img
                 src={item.src}
                 alt={item.label}
@@ -245,7 +245,7 @@ const GallerySection = ({ items = defaultItems }: { items?: GalleryItem[] } = {}
               />
             </div>
             <p
-              className="mt-2 text-[10px] tracking-normal text-center"
+              className="mt-3 text-[13px] tracking-normal text-center"
               style={{ color: textMuted }}
             >
               {item.label}
