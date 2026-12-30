@@ -243,7 +243,7 @@ export function MyProfile({ currentUserId }: { currentUserId?: string | null }) 
         </label>
 
         <div>
-          <label style={{ display: 'block', marginBottom: 6, fontWeight: 600, fontSize: '0.85rem' }}>
+          <label style={{ display: 'block', marginBottom: 6, fontWeight: 500, fontSize: '0.85rem' }}>
             Skills — what could someone ask you about?
           </label>
           <div className="directory-card__skills" style={{ marginBottom: 8 }}>

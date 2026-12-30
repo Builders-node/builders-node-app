@@ -153,3 +153,13 @@ The older helpers (`R`, `Btn`, `Label` in `coliving/renew.tsx`; `colors` in `blo
 ## Scroll animation rule
 
 A pinned ScrollTrigger (the homepage intro) adds space below it. It must set `refreshPriority: 1` and call `ScrollTrigger.sort(); ScrollTrigger.refresh();` after it is created. Otherwise every heading animation further down fires early, before the heading is on screen.
+
+## The platform (signed-in app)
+
+The member area and admin panel use the same system through the CSS tokens at
+the top of `src/styles.css` (`--bg`, `--surface`, `--band`, `--text`, `--muted`,
+`--border`, `--brown`, `--accent`). The sidebar is brown, the active item is a
+cream tile with an orange icon, headings are regular weight with tight tracking,
+nothing is bold, nothing is in caps, buttons are 6px and cards 12px. Dark mode
+is warm brown, not grey. The sign-in screens sit on the footer brown with the
+dot grid.
