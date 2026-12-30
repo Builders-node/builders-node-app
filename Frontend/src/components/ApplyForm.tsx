@@ -424,7 +424,7 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
               type="submit"
               disabled={isCreatingAccount}
               className="w-full h-12 text-xs font-mono tracking-[0.14em] uppercase font-normal rounded-md transition-all duration-300 hover:scale-[1.02]"
-              style={{ backgroundColor: "hsl(22 43% 10%)", color: "hsl(48 47% 96%)" }}
+              style={{ backgroundColor: "#EA5404", color: "#fff" }}
             >
               {isCreatingAccount ? (
                 <>
@@ -478,7 +478,7 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
               type="submit"
               disabled={isVerifying || code.length !== 6}
               className="w-full h-12 text-xs font-mono tracking-[0.14em] uppercase font-normal rounded-md transition-all duration-300 hover:scale-[1.02]"
-              style={{ backgroundColor: "hsl(22 43% 10%)", color: "hsl(48 47% 96%)" }}
+              style={{ backgroundColor: "#EA5404", color: "#fff" }}
             >
               {isVerifying ? (
                 <>
@@ -776,7 +776,7 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
             type="submit"
             disabled={isSubmitting}
             className="w-full h-12 text-xs font-mono tracking-[0.14em] uppercase font-normal rounded-md transition-all duration-300 hover:scale-[1.02]"
-            style={{ backgroundColor: "hsl(22 43% 10%)", color: "hsl(48 47% 96%)" }}
+            style={{ backgroundColor: "#EA5404", color: "#fff" }}
           >
             {isSubmitting ? (
               <>

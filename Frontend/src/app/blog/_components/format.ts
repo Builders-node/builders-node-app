@@ -12,6 +12,6 @@ export const colors = {
   muted: 'hsl(27 9% 40%)',
   border: 'hsl(22 43% 10% / 0.12)',
   card: 'hsl(46 27% 91%)',
-  accent: '#3A2116',
+  accent: '#EA5404',
   accentDark: '#26170F',
 };

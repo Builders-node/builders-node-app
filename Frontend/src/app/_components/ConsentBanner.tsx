@@ -75,7 +75,7 @@ export function ConsentBanner() {
           type="button"
           onClick={() => choose(true)}
           className="cursor-pointer rounded-md px-7 py-3 text-xs font-mono tracking-[0.14em] uppercase font-normal text-white transition-all duration-300 hover:scale-105"
-          style={{ backgroundColor: '#3A2116', border: 'none' }}
+          style={{ backgroundColor: '#EA5404', border: 'none' }}
         >
           Accept
         </button>

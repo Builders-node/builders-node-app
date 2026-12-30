@@ -131,7 +131,7 @@ const Navbar = ({ standalone = false }: NavbarProps = {}) => {
               onClick={inAppClick(openApply)}
               className="inline-block px-5 py-2 text-sm font-semibold tracking-wide rounded-md transition-all duration-300 hover:scale-105"
               style={{
-                backgroundColor: "#3A2116",
+                backgroundColor: "#EA5404",
                 color: "hsl(0 0% 100%)",
                
               }}
@@ -221,7 +221,7 @@ const Navbar = ({ standalone = false }: NavbarProps = {}) => {
                 href="/apply"
                 onClick={inAppClick(() => { openApply(); setMobileOpen(false); })}
                 className="block w-full px-5 py-4 text-sm font-semibold tracking-wide rounded-md text-center"
-                style={{ backgroundColor: "#3A2116", color: "hsl(0 0% 100%)" }}
+                style={{ backgroundColor: "#EA5404", color: "hsl(0 0% 100%)" }}
               >
                 Apply
               </a>

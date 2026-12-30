@@ -29,8 +29,8 @@ disagree, fix one of them.
 | `text` | `#26170F` | `hsl(22 43% 10%)` | Headings and body text |
 | `muted` | `#6F655D` | `hsl(27 9% 40%)` | Paragraphs, captions, labels |
 | `line` | `rgba(38,23,15,0.12)` | `hsl(22 43% 10% / 0.12)` | Hairline rules between rows |
-| `brown` | `#3A2116` | | Primary buttons, footer, dark panels, departures board, guide panel |
-| `orange` | `#EA5404` | | Brand accent: the logo, accent words, tiles, list markers, the guide button, the scroll progress bar |
+| `brown` | `#3A2116` | | Footer, dark panels, departures board, guide panel, tiles |
+| `orange` | `#EA5404` | | Brand accent: **all primary buttons (Apply and the main call to action)**, the logo, accent words, tiles, list markers, the scroll progress bar |
 | `yellow` (`SUN`) | `#E9D83E` | | Only the hero card on the coliving "for" pages |
 | `blue` | `#CDD6F6` | | Tile colour |
 | `sage` | `#DCDACB` | | Tile colour |
@@ -38,7 +38,8 @@ disagree, fix one of them.
 
 Rules:
 - Cream is the page. Brown is the weight. Orange is the spark.
-- Orange covers small areas: one tile in four, a few words, a marker or one button.
+- Every primary button is orange with white text. Secondary buttons are outlined.
+- Apart from buttons, orange covers small areas: one tile in four, a few words or a marker.
   Never use it for a whole section background.
 - Yellow appears only in the hero card. Don't use it anywhere else.
 - No gradients on surfaces. The one exception is the dark overlay on hero photos,
@@ -82,7 +83,7 @@ All live in `coliving/renew.tsx` unless noted.
 
 | Component | What it is |
 | --- | --- |
-| `Btn` | `rounded-md` mono button. Variants: `dark` (brown, default), `light` (cream on photos), `outline` (white line on photos), `line` (brown line on light or yellow surfaces) |
+| `Btn` | `rounded-md` mono button. Variants: `dark` (orange primary, default), `light` (cream on photos), `outline` (white line on photos), `line` (brown line on light or yellow surfaces) |
 | `Label` | Mono uppercase eyebrow |
 | `Text` | Paragraphs in muted body type |
 | `Rows` | Ruled list with a small orange square marker |

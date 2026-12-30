@@ -9,7 +9,7 @@ import logo from '@/assets/logo.svg';
 
 const textDark = 'hsl(22 43% 10%)';
 const textMuted = 'hsl(27 9% 40%)';
-const accent = '#3A2116';
+const accent = '#EA5404';
 
 /**
  * Remembered so a reader who comes back doesn't have to find the email again.

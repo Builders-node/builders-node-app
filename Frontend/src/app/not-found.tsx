@@ -25,7 +25,7 @@ export default function NotFound() {
             <Link
               href="/"
               className="rounded-md px-7 py-3.5 text-xs font-mono tracking-[0.14em] uppercase font-normal text-white transition-transform hover:scale-105"
-              style={{ backgroundColor: '#3A2116' }}
+              style={{ backgroundColor: '#EA5404' }}
             >
               Go to the homepage
             </Link>

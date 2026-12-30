@@ -36,7 +36,7 @@ export function Label({ children, color = R.muted, className = '' }: { children:
 export function Btn({ href = '/apply', children, variant = 'dark' }: { href?: string; children: ReactNode; variant?: 'dark' | 'light' | 'outline' | 'line' }) {
   const style =
     variant === 'dark'
-      ? { backgroundColor: R.brown, color: R.white }
+      ? { backgroundColor: R.orange, color: R.white }
       : variant === 'light'
         ? { backgroundColor: R.white, color: R.text }
         : variant === 'line'

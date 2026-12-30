@@ -31,7 +31,7 @@ const HeroSection = () => {
           <button
             onClick={openApply}
             className="text-white text-xs font-mono tracking-[0.14em] uppercase font-normal rounded-md px-6 py-3 transition-all duration-300 hover:scale-105 cursor-pointer border-none"
-            style={{ backgroundColor: "hsl(48 47% 96%)", color: "hsl(22 43% 10%)" }}
+            style={{ backgroundColor: "#EA5404" }}
           >
             APPLY NOW
           </button>

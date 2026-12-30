@@ -51,7 +51,7 @@ const PLANS: Plan[] = [
 // tracked labels and buttons — rather than the mock-up's heavier weights.
 const textDark = "hsl(22 43% 10%)";
 const textMuted = "hsl(27 9% 40%)";
-const accent = "#3A2116";
+const accent = "#EA5404";
 
 const PricingSection = () => {
   const openApply = useApplyNav();

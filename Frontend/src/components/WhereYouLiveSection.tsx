@@ -19,7 +19,7 @@ const MAP_SRC = `https://maps.google.com/maps?q=${DUNA_TOWER.lat},${DUNA_TOWER.l
 const textDark = "hsl(22 43% 10%)";
 const textMuted = "hsl(27 9% 40%)";
 const borderLight = "hsl(22 43% 10% / 0.12)";
-const accent = "#3A2116";
+const accent = "#EA5404";
 
 const WhereYouLiveSection = () => {
   const titleRef = useGsapTitle<HTMLHeadingElement>();

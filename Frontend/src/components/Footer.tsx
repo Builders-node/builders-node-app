@@ -76,7 +76,7 @@ const Footer = ({ showEvents = true, comeBuild = true, seoLinks = true }: Footer
                 type="button"
                 onClick={openApply}
                 className="text-xs font-mono tracking-[0.14em] uppercase font-normal rounded-md px-7 py-3.5 transition-all duration-300 hover:scale-105 cursor-pointer border-none"
-                style={{ backgroundColor: "hsl(48 47% 96%)", color: "hsl(22 43% 10%)" }}
+                style={{ backgroundColor: "#EA5404", color: textWhite }}
               >
                 Apply
               </button>
