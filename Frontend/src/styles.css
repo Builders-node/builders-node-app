@@ -3912,7 +3912,7 @@ select:disabled {
 /* ── Admin: applicant pipeline board ────────────────────────────────────────── */
 .view-toggle { display: inline-flex; border: 1px solid var(--line, var(--border)); border-radius: 8px; overflow: hidden; }
 .view-toggle__btn { font: inherit; font-size: 0.82rem; padding: 0.4rem 0.9rem; background: transparent; border: none; cursor: pointer; color: var(--text-muted, var(--muted)); }
-.view-toggle__btn--active { background: #16181d; color: #fff; }
+.view-toggle__btn--active { background: var(--brown); color: #fff; }
 :root[data-theme='dark'] .view-toggle__btn--active { background: var(--accent); }
 
 .pipeline-board {
@@ -6419,3 +6419,48 @@ body:has(.modal-overlay) .onboarding-toast { display: none; }
 .page-stack:has(.onboarding-toast) { padding-bottom: 96px; }
 .onboarding-toast__dismiss { opacity: 0.7; }
 .onboarding-toast__dismiss:hover { opacity: 1; }
+
+/* ── No outlines (DESIGN.md) ───────────────────────────────────────────────
+   Containers are told apart by fill, not by a hairline: white cards on the
+   cream page, and a soft cream fill for a box that sits inside a white card.
+   Dividers between rows and table lines stay; boxes around things go. */
+.panel, .status-card, .auth-card, .apartment-card, .hero-status-grid div,
+.hero-panel, .apply-panel, .dashboard-rail, .unit-card, .stay-card, .pass-card,
+.directory-card, .directory-search, .event-card, .compact-section,
+.compact-onboarding, .status-row, .residency-step, .maintenance-admin-card,
+.admin-user-profile, .admin-user-detail, .admin-user-document-panel,
+.admin-user-facts, .support-thread, .profile-savebar, .account-dropdown,
+.notif-dropdown, .referral-modal, .proof-modal, .profile-edit-modal,
+.user-drawer, .user-filter-bar, .admin-tabs, .admin-user-tabs, .bulk-bar,
+.pipeline-col, .view-toggle, .segmented, .type-form-wrap, .next-step,
+.applicant-card, .pipeline-card, .all-user-item, .event-rsvp__btn, .directory-optin, .directory-card--preview {
+  border-color: transparent !important;
+}
+.attention-card, .income-card-grid, .apartment-tile, .maintenance-item,
+.resource-admin-row, .plan-row, .invoice-row, .detail-box, .admin-user-stat,
+.assign-row, .referrer-row, .car-rules, .custom-plan-fields, .pass-perk,
+.applicant-answers__list {
+  border-color: transparent !important;
+  background-color: var(--surface-soft);
+}
+/* Chips and filters keep their own fills (and active states); only the ring goes. */
+.cal-day, .cal-slot, .day-chip, .type-chip, .designation-filter,
+.user-filter-button, .resident-chip { border-color: transparent; }
+.attention-card--active { background-color: rgba(234, 84, 4, 0.08) !important; }
+.attention-card:not(.attention-card--static):hover { border-color: transparent !important; background-color: rgba(234, 84, 4, 0.12) !important; }
+:root[data-theme='dark'] .attention-card--active { background-color: rgba(234, 84, 4, 0.14) !important; }
+/* Pipeline columns are tinted, so the cards inside them stay white. */
+.pipeline-col { background: var(--surface-soft) !important; }
+.pipeline-col__head strong { border-color: transparent !important; }
+.top-menu { border-bottom-color: transparent; }
+/* Fields: filled, no ring until focused. */
+.app-shell input:not([type='checkbox']):not([type='radio']),
+.app-shell textarea,
+.app-shell select,
+.app-shell .designation-search,
+.app-shell .directory-search { border-color: transparent !important; }
+.app-shell input:not([type='checkbox']):not([type='radio']):focus,
+.app-shell textarea:focus,
+.app-shell select:focus { border-color: var(--accent) !important; }
+.app-shell .applicant-card textarea,
+.app-shell .pipeline-card textarea { background: var(--surface-soft); }
