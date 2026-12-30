@@ -3327,8 +3327,8 @@ async function loadGuideLeads() {
                           <button className="ghost-button compact-button" onClick={() => void resendGuideKey(lead)}>
                             {lead.sentAt ? 'Resend key' : 'Send key'}
                           </button>
-                          <button className="compact-button applicant-action--danger" onClick={() => void deleteGuideLead(lead)}>
-                            Delete
+                          <button className="compact-button applicant-action--danger icon-only" title="Delete lead" aria-label="Delete lead" onClick={() => void deleteGuideLead(lead)}>
+                            <Trash2 size={15} />
                           </button>
                         </div>
                       </td>

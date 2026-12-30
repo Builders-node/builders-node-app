@@ -6734,3 +6734,81 @@ body:has(.modal-overlay) .onboarding-toast { display: none; }
 }
 .app-shell .units-table select { padding-left: 10px; }
 .app-shell .units-table__status { font-weight: 400; max-width: 170px; }
+
+/* ── Spacing (DESIGN.md › Spacing) ─────────────────────────────────────────
+   One scale for the whole platform: 4 · 8 · 12 · 16 · 24 · 32.
+   Page sections 24 apart, panels padded 24, things inside a panel 16 apart,
+   controls in a row 8 apart, label to field 8, title to its line 4. */
+.app-shell .main-content { padding: 32px; }
+@media (max-width: 760px) { .app-shell .main-content { padding: 16px; } }
+.app-shell .page-stack { gap: 24px; }
+.app-shell .page-header { gap: 24px; }
+.app-shell .page-header p { margin-top: 8px; }
+
+.app-shell .panel { padding: 24px; }
+.app-shell .admin-panel,
+.app-shell .admin-panel__head { gap: 16px; }
+.app-shell .admin-panel__head h2,
+.app-shell .panel h2 { margin: 0 0 4px; }
+.app-shell .admin-panel__head p { margin: 0; }
+.app-shell .admin-panel__head + * { margin-top: 0; }
+.app-shell .units-embedded > .admin-panel__head { margin-bottom: 0 !important; }
+
+/* Toolbars (search + filters) sit 16 above whatever they filter. */
+.app-shell .designation-toolbar { gap: 12px; margin-bottom: 16px; }
+.app-shell .admin-metrics,
+.app-shell .status-grid { gap: 16px; }
+
+/* Members list: the panel is edge-to-edge so rows can highlight full width;
+   everything inside lines up on the same 24px edge. */
+.app-shell .all-users-panel { padding: 24px 0 8px; }
+.app-shell .all-users-search { margin: 0 24px 12px; }
+.app-shell .user-filter-bar { padding: 0 24px 12px; }
+.app-shell .all-user-item { gap: 16px; padding-left: 24px; }
+.app-shell .all-user-item .all-user-row { padding: 16px 24px 16px 0; }
+.app-shell .all-user-item:not(:has(.all-user-check)) .all-user-row { padding-left: 0; }
+.app-shell .all-users-panel .selection-bar { margin-bottom: 8px; }
+
+/* Lists of cards. */
+.app-shell .applicant-list { gap: 12px; }
+.app-shell .applicant-card { gap: 16px; padding: 24px; }
+.app-shell .applicant-card__actions { gap: 8px; }
+
+/* Tables: 12 vertical, 16 between columns, flush with the panel edge. */
+.app-shell .units-table th { padding: 8px 16px 8px 0; }
+.app-shell .units-table td { padding: 12px 16px 12px 0; }
+.app-shell .units-table th:last-child,
+.app-shell .units-table td:last-child { padding-right: 0; }
+
+/* Forms. */
+.app-shell .user-edit-form,
+.app-shell .form-grid { gap: 16px; }
+.app-shell .user-edit-form label { gap: 8px; }
+.app-shell .user-edit-actions { gap: 8px; margin-top: 24px; }
+
+/* Tabs and filters: the track is as tall as the search field beside it (44). */
+.app-shell .tab-chip,
+.app-shell .segmented__opt,
+.app-shell .designation-filter,
+.app-shell .user-filter-button,
+.app-shell .view-toggle__btn { min-height: 38px; padding: 0 16px; font-size: 15px; }
+.app-shell .tab-row,
+.app-shell .segmented,
+.app-shell .designation-filter-bar,
+.app-shell .view-toggle { padding: 3px; border-radius: 9px; }
+.app-shell .designation-search { min-height: 44px; }
+
+/* Row actions: right-aligned, so a short label never shifts the column. */
+.app-shell .units-table__actions { gap: 8px; justify-content: flex-end; }
+.app-shell .compact-button.icon-only { padding: 0; width: 34px; }
+
+/* Applicant list: rows flush with the panel edge (same line as the search),
+   separated by a hairline instead of invisible card boxes. */
+.app-shell .applicant-list { gap: 0; }
+.app-shell .applicant-list > .applicant-card {
+  background: transparent;
+  border-radius: 0;
+  padding: 24px 0;
+}
+.app-shell .applicant-list > .applicant-card + .applicant-card { border-top: 1px solid var(--border) !important; }
+.app-shell .applicant-list > .applicant-card:first-child { padding-top: 8px; }

@@ -670,14 +670,6 @@ export function AllUsers({ currentUserId, currentUserRole }: AllUsersProps) {
           </div>
         </div>
 
-        {isSuperAdmin ? (
-          <div className="bulk-bar">
-            <label className="bulk-select-all">
-              <input type="checkbox" checked={allSelected} onChange={toggleSelectAll} aria-label="Select all" />
-              <span>Select all</span>
-            </label>
-          </div>
-        ) : null}
 
         <div className="all-users-list">
           {filteredUsers.length === 0 ? <div className="empty-state user-filter-empty">No users match this search or filter.</div> : null}
@@ -722,6 +714,9 @@ export function AllUsers({ currentUserId, currentUserRole }: AllUsersProps) {
         {isSuperAdmin && selectedIds.length > 0 ? (
           <div className="selection-bar" role="region" aria-label="Selected members">
             <strong className="selection-bar__count">{selectedIds.length} selected</strong>
+            {!allSelected ? (
+              <button className="selection-bar__clear" onClick={toggleSelectAll}>Select all</button>
+            ) : null}
             <button className="compact-button drawer-delete" disabled={isBulkDeleting} onClick={() => void bulkDelete()}>
               <Trash2 size={15} />
               {isBulkDeleting ? 'Deleting…' : `Delete ${selectedIds.length}`}
