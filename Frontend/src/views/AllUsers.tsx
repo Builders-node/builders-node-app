@@ -386,7 +386,8 @@ export function AllUsers({ currentUserId, currentUserRole }: AllUsersProps) {
     setIsSaving(true);
     setError(null);
     try {
-      const { monthlyAmount, nextDueDate, ...rest } = editForm;
+      // Role isn't sent: it changes from the Account card, which confirms first.
+      const { monthlyAmount, nextDueDate, role: _role, ...rest } = editForm;
       const updated = await apiRequest<UserDetail>(`/admin/users/${selectedUser.id}`, {
         method: 'PATCH',
         body: JSON.stringify({
@@ -828,14 +829,6 @@ export function AllUsers({ currentUserId, currentUserRole }: AllUsersProps) {
                           {/* The job bills this date and rolls it forward a
                               month, so it always shows the next one owed. */}
                         </label>
-                        <label>
-                          Role {isSuperAdmin ? '' : '(Super Admin only)'}
-                          <select value={editForm.role} disabled={!isSuperAdmin} onChange={(event) => setEditForm({ ...editForm, role: event.target.value })}>
-                            {roleOptions.map((role) => (
-                              <option key={role} value={role}>{roleLabel(role)}</option>
-                            ))}
-                          </select>
-                        </label>
                       </div>
                       <div className="user-edit-actions">
                         <button className="ghost-button compact-button" onClick={() => setIsEditing(false)} disabled={isSaving}>Cancel</button>
@@ -845,8 +838,17 @@ export function AllUsers({ currentUserId, currentUserRole }: AllUsersProps) {
                       </div>
                     </section>
                   ) : (
-                    <section className="panel">
-                      <h2>Account</h2>
+                    <section className="panel account-panel">
+                      <div className="account-panel__head">
+                        <h2>Account</h2>
+                        {/* Two ways to change things live on this card, so say
+                            which is which instead of leaving it to guesswork. */}
+                        <p>
+                          {isSuperAdmin && currentUserId !== selectedUser.id
+                            ? 'Role saves as soon as you pick it. Name, contact, membership and billing change with Edit.'
+                            : 'Name, contact, membership and billing change with Edit.'}
+                        </p>
+                      </div>
                       <div className="detail-box">
                         <div>
                           <span>Role</span>
@@ -865,15 +867,17 @@ export function AllUsers({ currentUserId, currentUserRole }: AllUsersProps) {
                           ) : (
                             <strong>
                               {roleLabel(selectedUser.role)}
-                              {/* Says why the control isn't there, rather than
-                                  leaving a Super Admin wondering where it went
-                                  when they open their own card. */}
-                              {currentUserId === selectedUser.id ? <small className="role-hint">your own role</small> : null}
+                              {/* Says why the control isn't there. */}
+                              <small className="role-hint">
+                                {currentUserId === selectedUser.id ? 'your own role' : 'only a Super Admin can change it'}
+                              </small>
                             </strong>
                           )}
                         </div>
+                        <div><span>Membership</span><strong>{selectedUser.membership?.status ? statusLabel(selectedUser.membership.status) : '—'}</strong></div>
+                        <div><span>Phone</span><strong>{selectedUser.profile?.phone || '—'}</strong></div>
+                        <div><span>Location</span><strong>{selectedUser.profile?.location || '—'}</strong></div>
                         <div><span>Email verified</span><strong>{selectedUser.emailVerifiedAt ? 'Yes' : 'No'}</strong></div>
-                        <div><span>Membership</span><strong>{selectedUser.membership?.status ?? '-'}</strong></div>
                         <div><span>Joined</span><strong>{formatDate(selectedUser.createdAt)}</strong></div>
                       </div>
                     </section>
