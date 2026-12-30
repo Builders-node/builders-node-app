@@ -13,6 +13,8 @@ import { BLOG, SITE_ORIGIN, blogPostData, blogPostMetadata } from '@/seo/site';
 import { LinkGrid } from '../../_components/LandingPage';
 import { AUDIENCE_LINKS, COMPARE_LINKS, COUNTRY_LINKS, GLOSSARY_LINKS } from '@/seo/links';
 import '../blog.css';
+import { Button } from '@/design/ui';
+import { C } from '@/design/tokens';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -30,16 +32,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 function ApplyCard() {
   return (
-    <div className="rounded-2xl p-6" style={{ background: 'linear-gradient(135deg, hsl(16 90% 38%), hsl(25 100% 50%))', color: '#fff' }}>
+    <div className="rounded-[12px] p-6" style={{ background: C.brown, color: C.white }}>
       <p className="text-lg font-light leading-snug">Coliving in Próspera for $999/month</p>
       <p className="mt-2 text-sm font-light opacity-90">Your own apartment, coworking, pool and gym. Stays of 1+ month.</p>
-      <Link
-        href="/apply"
-        className="mt-5 inline-block rounded-full px-5 py-2.5 text-[11px] tracking-[0.25em] uppercase font-semibold transition-transform hover:scale-105"
-        style={{ backgroundColor: 'hsl(0 0% 10%)', color: '#fff' }}
-      >
-        Apply
-      </Link>
+      <Button href="/apply" size="sm" className="mt-5">Apply</Button>
     </div>
   );
 }
@@ -68,7 +64,7 @@ export default async function BlogPostPage({ params }: Props) {
       <main>
         <article>
           <header className="px-8 md:px-12 pt-10 md:pt-14">
-            <nav aria-label="Breadcrumb" className="text-xs tracking-[0.15em] uppercase" style={{ color: colors.muted }}>
+            <nav aria-label="Breadcrumb" className="text-xs tracking-normal" style={{ color: colors.muted }}>
               <ol className="flex flex-wrap items-center gap-2 list-none p-0 m-0">
                 <li><Link href="/" style={{ color: 'inherit' }}>Home</Link></li>
                 <li aria-hidden="true">/</li>
@@ -79,7 +75,7 @@ export default async function BlogPostPage({ params }: Props) {
             </nav>
 
             <div className="max-w-4xl">
-              <h1 className="mt-8 text-4xl sm:text-5xl md:text-6xl font-light tracking-tight leading-[1.05]">{post.title}</h1>
+              <h1 className="mt-8 text-4xl sm:text-5xl md:text-6xl font-normal tracking-[-0.025em] leading-[1.05]">{post.title}</h1>
               <p className="mt-6 text-lg md:text-xl font-light leading-relaxed max-w-3xl" style={{ color: colors.muted }}>
                 {post.description}
               </p>
@@ -104,7 +100,7 @@ export default async function BlogPostPage({ params }: Props) {
             <img
               src={post.cover}
               alt={post.coverAlt}
-              className="mt-10 md:mt-14 w-full rounded-2xl object-cover"
+              className="mt-10 md:mt-14 w-full rounded-md object-cover"
               style={{ aspectRatio: '21 / 9' }}
               fetchPriority="high"
             />
@@ -113,7 +109,7 @@ export default async function BlogPostPage({ params }: Props) {
           <div className="px-8 md:px-12 mt-12 md:mt-16 grid gap-12 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-20">
             <div className="min-w-0 max-w-3xl">
               {post.headings.length > 1 ? (
-                <details className="lg:hidden mb-10 rounded-xl border p-5" style={{ borderColor: colors.border }}>
+                <details className="lg:hidden mb-10 rounded-md border p-5" style={{ borderColor: colors.border }}>
                   <summary className="cursor-pointer text-sm font-medium">On this page</summary>
                   <ol className="mt-4 space-y-2 text-sm list-none p-0">
                     {post.headings.map((heading) => (
@@ -130,7 +126,7 @@ export default async function BlogPostPage({ params }: Props) {
               {post.tags.length ? (
                 <ul className="mt-14 flex flex-wrap gap-2 list-none p-0" aria-label="Topics">
                   {post.tags.map((tag) => (
-                    <li key={tag} className="rounded-full px-3 py-1 text-xs" style={{ border: `1px solid ${colors.border}`, color: colors.muted }}>
+                    <li key={tag} className="rounded-md px-3 py-1 text-xs" style={{ border: `1px solid ${colors.border}`, color: colors.muted }}>
                       {tag}
                     </li>
                   ))}
@@ -143,7 +139,7 @@ export default async function BlogPostPage({ params }: Props) {
                     <img src="/terminus-logo-small.svg" alt="" className="h-5 w-5" style={{ filter: 'brightness(0) invert(1)' }} />
                   </span>
                   <div>
-                    <p className="text-xs tracking-[0.15em] uppercase" style={{ color: colors.muted }}>Written by</p>
+                    <p className="text-xs tracking-normal" style={{ color: colors.muted }}>Written by</p>
                     <p className="font-medium">{post.author}</p>
                   </div>
                 </div>
@@ -168,7 +164,7 @@ export default async function BlogPostPage({ params }: Props) {
         {related.length ? (
           <section className="px-8 md:px-12 mt-24 border-t pt-14 pb-24" style={{ borderColor: colors.border }} aria-label="Keep reading">
             <div className="flex items-end justify-between gap-6">
-              <h2 className="text-3xl md:text-4xl font-light tracking-tight">Keep reading</h2>
+              <h2 className="text-3xl md:text-4xl font-normal tracking-[-0.025em]">Keep reading</h2>
               <Link href={BLOG.path} className="text-sm font-medium hover:opacity-70" style={{ color: colors.text }}>
                 All posts →
               </Link>

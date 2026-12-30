@@ -6,10 +6,12 @@ import { Button } from '@/components/ui/button';
 import { apiRequest } from '@/lib/api';
 import { storedCampaignCode } from '@/lib/campaign';
 import logo from '@/assets/logo.svg';
+import { Button as BrandButton } from "@/design/ui";
+import { C } from '@/design/tokens';
 
-const textDark = 'hsl(0 0% 10%)';
-const textMuted = 'hsl(0 0% 36%)';
-const accent = '#EA5404';
+const textDark = C.text;
+const textMuted = C.muted;
+const accent = C.orange;
 
 /**
  * Remembered so a reader who comes back doesn't have to find the email again.
@@ -152,20 +154,16 @@ export function GuideGate({ site, homeHref, applyHref }: GuideGateProps) {
   return (
     <div
       className="landing-root"
-      style={{ minHeight: '100vh', backgroundColor: 'hsl(30 30% 96%)', color: textDark }}
+      style={{ minHeight: '100vh', backgroundColor: C.band, color: textDark }}
     >
       <header className="border-b" style={{ borderColor: 'hsl(0 0% 88%)' }}>
         <div className="flex items-center justify-between px-8 md:px-12" style={{ height: 68 }}>
           <a href={homeHref} className="flex items-center" aria-label="Builders Node">
             <img src={logo} alt="Builders Node" className="h-6 w-auto" />
           </a>
-          <a
-            href={applyHref}
-            className="rounded-full px-5 py-2 text-xs tracking-[0.15em] uppercase font-semibold transition-transform hover:scale-105"
-            style={{ backgroundColor: accent, color: '#fff' }}
-          >
+          <BrandButton href={applyHref} size="sm">
             Apply now
-          </a>
+          </BrandButton>
         </div>
       </header>
 
@@ -181,11 +179,11 @@ export function GuideGate({ site, homeHref, applyHref }: GuideGateProps) {
           <div className="max-w-md mx-auto text-center">
             <div
               className="mx-auto mb-7 flex items-center justify-center rounded-full"
-              style={{ width: 64, height: 64, background: '#FBE3D3', color: accent }}
+              style={{ width: 64, height: 64, background: C.sage, color: accent }}
             >
               <Lock className="w-7 h-7" />
             </div>
-            <h1 className="text-3xl sm:text-4xl font-light tracking-tight">The private guide</h1>
+            <h1 className="text-3xl sm:text-4xl font-normal tracking-[-0.025em]">The private guide</h1>
             <p className="mt-4 text-base leading-relaxed" style={{ color: textMuted }}>
               Enter your key to read it. Don&apos;t have one? Leave your email and we&apos;ll send it over.
             </p>
@@ -211,14 +209,14 @@ export function GuideGate({ site, homeHref, applyHref }: GuideGateProps) {
                   value={key}
                   onChange={(e) => { setKey(e.target.value); setError(null); }}
                   className="pl-10 border-0 bg-white shadow-sm focus-visible:ring-1"
-                  style={{ color: textDark, fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace' }}
+                  style={{ color: textDark }}
                 />
               </div>
               <Button
                 type="submit"
                 disabled={isChecking || !key.trim()}
-                className="h-12 text-xs tracking-[0.25em] uppercase font-semibold rounded-full"
-                style={{ backgroundColor: textDark, color: 'hsl(30 30% 96%)' }}
+                className="h-12 text-xs tracking-normal font-normal rounded-md"
+                style={{ backgroundColor: textDark, color: C.band }}
               >
                 {isChecking ? (
                   <>
@@ -237,11 +235,11 @@ export function GuideGate({ site, homeHref, applyHref }: GuideGateProps) {
             </form>
 
             <div className="my-10 flex items-center gap-4">
-              <span className="h-px flex-1" style={{ backgroundColor: 'hsl(0 0% 10% / 0.12)' }} />
-              <span className="text-xs tracking-[0.25em] uppercase" style={{ color: textMuted }}>
+              <span className="h-px flex-1" style={{ backgroundColor: C.line }} />
+              <span className="text-xs tracking-normal" style={{ color: textMuted }}>
                 No key?
               </span>
-              <span className="h-px flex-1" style={{ backgroundColor: 'hsl(0 0% 10% / 0.12)' }} />
+              <span className="h-px flex-1" style={{ backgroundColor: C.line }} />
             </div>
 
             {sentTo ? (
@@ -279,8 +277,8 @@ export function GuideGate({ site, homeHref, applyHref }: GuideGateProps) {
                 <Button
                   type="submit"
                   disabled={isSending}
-                  className="h-12 text-xs tracking-[0.25em] uppercase font-semibold rounded-full border"
-                  style={{ backgroundColor: 'transparent', borderColor: 'hsl(0 0% 10% / 0.25)', color: textDark }}
+                  className="h-12 text-xs tracking-normal font-normal rounded-md border"
+                  style={{ backgroundColor: 'transparent', borderColor: 'hsl(22 43% 10% / 0.25)', color: textDark }}
                 >
                   {isSending ? (
                     <>

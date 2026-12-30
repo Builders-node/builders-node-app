@@ -38,6 +38,10 @@ const CA_DESCRIPTION =
 export function GuideCta({ site = GUIDE_SOURCE, heading = CA_HEADING, description = CA_DESCRIPTION }: GuideCtaProps = {}) {
   // The gate page the success note points at: this site's own /guide.
   const guidePageHref = site === 'ca' ? caHref(CA_PATHS.guide) : '/guide';
+  // The main site wears the square, brown-and-olive look of its other pages.
+  const main = site === 'main';
+  const accentC = accent;
+  const round = main ? 'rounded-md' : 'rounded-full';
   const { toast } = useToast();
   const [email, setEmail] = useState('');
   const [isSending, setIsSending] = useState(false);
@@ -94,8 +98,8 @@ export function GuideCta({ site = GUIDE_SOURCE, heading = CA_HEADING, descriptio
   return (
     <section data-guide-cta className="px-6 sm:px-8 md:px-12 py-10 md:py-14 scroll-mt-24">
       <div
-        className="rounded-3xl px-7 py-12 sm:px-12 sm:py-14 md:px-16 md:py-16"
-        style={{ backgroundColor: panel }}
+        className={`${main ? 'rounded-[12px]' : 'rounded-3xl'} px-7 py-12 sm:px-12 sm:py-14 md:px-16 md:py-16`}
+        style={{ backgroundColor: main ? '#3A2116' : panel }}
       >
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           <div>
@@ -119,7 +123,7 @@ export function GuideCta({ site = GUIDE_SOURCE, heading = CA_HEADING, descriptio
                   className="inline-flex items-center gap-2 text-lg font-medium"
                   style={{ color: panelText }}
                 >
-                  <Check size={20} style={{ color: accent }} aria-hidden="true" />
+                  <Check size={20} style={{ color: accentC }} aria-hidden="true" />
                   {heldUp ? "We've got your address" : 'Your guide is on the way'}
                 </p>
                 {heldUp ? (
@@ -152,21 +156,21 @@ export function GuideCta({ site = GUIDE_SOURCE, heading = CA_HEADING, descriptio
                     placeholder="you@email.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="flex-1 min-w-0 rounded-full px-6 text-base outline-none"
+                    className={`flex-1 min-w-0 ${round} px-6 text-base outline-none`}
                     style={{
                       height: 56,
                       backgroundColor: field,
                       color: 'hsl(0 0% 10%)',
                       border: '1px solid transparent',
                     }}
-                    onFocus={(e) => { e.currentTarget.style.borderColor = accent; }}
+                    onFocus={(e) => { e.currentTarget.style.borderColor = accentC; }}
                     onBlur={(e) => { e.currentTarget.style.borderColor = 'transparent'; }}
                   />
                   <button
                     type="submit"
                     disabled={isSending}
-                    className="inline-flex items-center justify-center gap-2 rounded-full px-7 text-base font-semibold whitespace-nowrap transition-transform hover:scale-[1.03] disabled:opacity-70 disabled:hover:scale-100"
-                    style={{ height: 56, backgroundColor: accent, color: '#fff', border: 'none', cursor: 'pointer' }}
+                    className={`inline-flex items-center justify-center gap-2 ${round} px-7 text-base font-semibold whitespace-nowrap transition-transform hover:scale-[1.03] disabled:opacity-70 disabled:hover:scale-100`}
+                    style={{ height: 56, backgroundColor: accentC, color: '#fff', border: 'none', cursor: 'pointer' }}
                   >
                     {isSending ? (
                       <>

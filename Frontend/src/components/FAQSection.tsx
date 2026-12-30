@@ -2,6 +2,7 @@ import { Plus, Minus } from "lucide-react";
 import { useState } from "react";
 import { useGsapTitle } from "@/hooks/useGsapTitle";
 import { useBatch } from "@/lib/batch";
+import { C } from '@/design/tokens';
 
 const faqsFor = (firstArrival: string) => [
   {
@@ -46,9 +47,9 @@ const faqsFor = (firstArrival: string) => [
   },
 ];
 
-const textDark = "hsl(0 0% 10%)";
-const textMuted = "hsl(0 0% 36%)";
-const borderLight = "hsl(0 0% 10% / 0.12)";
+const textDark = C.text;
+const textMuted = C.muted;
+const borderLight = C.line;
 
 export type FAQ = { q: string; a: string };
 
@@ -64,7 +65,7 @@ const FAQSection = ({ items }: { items?: FAQ[] } = {}) => {
       <div>
         {/* Header */}
         <div className="mb-12">
-          <h2 ref={titleRef} className="text-5xl md:text-7xl font-light tracking-tight" style={{ color: textDark }}>
+          <h2 ref={titleRef} className="text-5xl md:text-7xl font-normal tracking-[-0.025em]" style={{ color: textDark }}>
             FAQ
           </h2>
         </div>
@@ -87,7 +88,7 @@ const FAQSection = ({ items }: { items?: FAQ[] } = {}) => {
                     </span>
                     <h3
                       className="text-lg md:text-xl font-light transition-colors duration-300"
-                      style={{ color: isOpen ? "hsl(16 90% 38%)" : textDark }}
+                      style={{ color: isOpen ? C.orange : textDark }}
                     >
                       {faq.q}
                     </h3>

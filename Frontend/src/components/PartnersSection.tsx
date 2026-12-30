@@ -1,6 +1,7 @@
 import { useGsapTitle } from "@/hooks/useGsapTitle";
 import nomadzLogo from "@/assets/nomadz-logo.png";
 import infinitaLogo from "@/assets/infinita-logo.png";
+import { C } from '@/design/tokens';
 
 const partners = [
   { name: "Nomadz", logo: nomadzLogo, url: "https://nomadz.xyz/", isImage: true },
@@ -8,9 +9,9 @@ const partners = [
   { name: "Próspera", logo: "PRÓSPERA", url: "https://prospera.co" },
 ];
 
-const textDark = "hsl(0 0% 10%)";
-const textMuted = "hsl(0 0% 36%)";
-const borderLight = "hsl(0 0% 10% / 0.12)";
+const textDark = C.text;
+const textMuted = C.muted;
+const borderLight = C.line;
 
 const PartnersSection = () => {
   const titleRef = useGsapTitle<HTMLHeadingElement>();
@@ -18,7 +19,7 @@ const PartnersSection = () => {
     <section className="py-20 md:py-28 px-8 md:px-12">
       <div>
         <div className="mb-16">
-          <h2 ref={titleRef} className="text-5xl md:text-7xl font-light tracking-tight" style={{ color: textDark }}>
+          <h2 ref={titleRef} className="text-5xl md:text-7xl font-normal tracking-[-0.025em]" style={{ color: textDark }}>
             Community built by
           </h2>
         </div>
@@ -30,7 +31,7 @@ const PartnersSection = () => {
               href={p.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center justify-center w-full h-24 rounded-lg transition-all duration-300 hover:scale-105"
+              className="group flex items-center justify-center w-full h-24 rounded-md transition-all duration-300 hover:scale-105"
               style={{ border: `1px solid ${borderLight}` }}
             >
               {p.isImage ? (

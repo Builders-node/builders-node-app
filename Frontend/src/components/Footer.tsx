@@ -1,10 +1,14 @@
 import { inAppClick, useAccountNav, useApplyNav } from "@/lib/applyNav";
 import { Mail, ArrowUpRight } from "lucide-react";
 import logo from "@/assets/logo.svg";
+import { C, T } from "@/design/tokens";
+import { Button, Chip, Eyebrow } from "@/design/ui";
 import { OPEN_CONSENT_EVENT } from "@/app/_components/ConsentBanner";
 import { AUDIENCE_LINKS, COMPARE_LINKS, COUNTRY_LINKS, GLOSSARY_LINKS, GUIDE_LINKS, HUBS, type SiteLink } from "@/seo/links";
 
 const textWhite = "hsl(0 0% 100%)";
+/** The hero card yellow, reused for the closing panel and the wordmark. */
+const SUN = C.sun;
 const textWhiteMuted = "hsl(0 0% 100% / 0.6)";
 const borderWhite = "hsl(0 0% 100% / 0.2)";
 
@@ -34,9 +38,9 @@ type FooterProps = {
 function FooterColumn({ title, links }: { title: string; links: SiteLink[] }) {
   return (
     <div>
-      <h4 className="text-[11px] tracking-[0.25em] uppercase mb-4" style={{ color: textWhiteMuted }}>
+      <Eyebrow as="h4" color={textWhiteMuted} className="mb-4">
         {title}
-      </h4>
+      </Eyebrow>
       <ul className="space-y-3 list-none p-0 m-0">
         {links.map((link) => (
           <li key={link.href}>
@@ -56,65 +60,65 @@ const Footer = ({ showEvents = true, comeBuild = true, seoLinks = true }: Footer
 
   return (
     <>
+    {comeBuild ? (
+      <section
+        aria-labelledby="come-build"
+        className="relative overflow-hidden px-8 md:px-12 py-28 md:py-40 flex flex-col items-center text-center"
+        style={{
+          backgroundColor: SUN,
+          color: C.text,
+          backgroundImage: "radial-gradient(rgba(58,33,22,0.14) 1.2px, transparent 1.2px)",
+          backgroundSize: "26px 26px",
+        }}
+      >
+        <Chip>Get in touch</Chip>
+        <h2
+          id="come-build"
+          className={`mt-7 mb-0 ${T.display} [text-wrap:balance]`}
+        >
+          Come build with us.
+        </h2>
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+          <Button onClick={openApply} size="lg">
+            Apply
+          </Button>
+          {WHATSAPP_URL ? (
+            <Button href={WHATSAPP_URL} target="_blank" variant="secondary" size="lg">
+              Chat on WhatsApp
+            </Button>
+          ) : null}
+        </div>
+        <a
+          href={`mailto:${CONTACT_EMAIL}`}
+          className="inline-block mt-8 text-sm border-b pb-0.5 transition-opacity hover:opacity-70"
+          style={{ borderColor: C.brown }}
+        >
+          {CONTACT_EMAIL}
+        </a>
+      </section>
+    ) : null}
     <footer
       id="contact"
-      className="px-8 md:px-12 pt-20 pb-12"
-      style={{ background: "linear-gradient(135deg, hsl(16 90% 38%), hsl(25 100% 50%))" }}
+      className="px-8 md:px-12 pt-20 pb-10"
+      style={{ background: C.brown }}
     >
       <div>
-        {/* Big CTA */}
-        {comeBuild ? (
-          <div className="mb-20">
-            <h2
-              className="text-5xl md:text-7xl lg:text-8xl font-light tracking-tight leading-[1.05] max-w-5xl [text-wrap:balance]"
-              style={{ color: textWhite }}
-            >
-              Come build with us.
-            </h2>
-            <div className="mt-10 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={openApply}
-                className="text-xs tracking-[0.25em] uppercase font-semibold rounded-full px-7 py-3.5 transition-all duration-300 hover:scale-105 cursor-pointer border-none"
-                style={{ backgroundColor: "hsl(0 0% 10%)", color: textWhite }}
-              >
-                Apply
-              </button>
-              {WHATSAPP_URL ? (
-                <a
-                  href={WHATSAPP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs tracking-[0.25em] uppercase font-semibold rounded-full px-7 py-3.5 border transition-all duration-300 hover:scale-105 hover:bg-white/10"
-                  style={{ color: textWhite, borderColor: "hsl(0 0% 100% / 0.7)" }}
-                >
-                  Chat on WhatsApp
-                </a>
-              ) : null}
-            </div>
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
-              className="inline-block mt-8 text-sm font-medium border-b pb-1 transition-opacity hover:opacity-80"
-              style={{ color: textWhite, borderColor: "hsl(0 0% 100% / 0.7)" }}
-            >
-              {CONTACT_EMAIL}
-            </a>
-          </div>
-        ) : (
+        {/* "Come build with us." sits in its own yellow panel above the footer. */}
+        {comeBuild ? null : (
         <div className="mb-20">
           <button
             onClick={openApply}
             className="group flex items-end justify-between w-full text-left"
           >
             <h2
-              className="text-5xl md:text-7xl lg:text-8xl font-light tracking-tight leading-[1] group-hover:opacity-70 transition-opacity"
+              className="text-5xl md:text-7xl lg:text-8xl font-normal tracking-[-0.025em] leading-[1] group-hover:opacity-70 transition-opacity"
               style={{ color: textWhite }}
             >
               Let's talk
             </h2>
             <div className="flex items-center gap-3 mb-2">
-              <span className="text-xs tracking-[0.25em] uppercase" style={{ color: textWhiteMuted }}>
-                APPLY NOW
+              <span className="text-xs tracking-normal" style={{ color: textWhiteMuted }}>
+                Apply now
               </span>
               <div
                 className="w-10 h-10 rounded-full border flex items-center justify-center group-hover:scale-110 transition-transform"
@@ -156,9 +160,7 @@ const Footer = ({ showEvents = true, comeBuild = true, seoLinks = true }: Footer
           ) : null}
 
           <div>
-            <h4 className="text-[11px] tracking-[0.25em] uppercase mb-4" style={{ color: textWhiteMuted }}>
-              Builders Node
-            </h4>
+            <Eyebrow as="h4" color={textWhiteMuted} className="mb-4">Builders Node</Eyebrow>
             <div className="space-y-3">
               {[
                 // From the root, so they work from the blog and /affiliate too.
@@ -212,16 +214,14 @@ const Footer = ({ showEvents = true, comeBuild = true, seoLinks = true }: Footer
               <button
                 type="button"
                 onClick={() => window.dispatchEvent(new Event(OPEN_CONSENT_EVENT))}
-                className="block text-sm hover:opacity-70 transition-opacity text-left"
+                className="block text-sm hover:opacity-70 transition-opacity text-left p-0 m-0 bg-transparent border-0 cursor-pointer"
                 style={{ color: textWhite }}
               >
                 Cookie settings
               </button>
             </div>
 
-            <h4 className="text-[11px] tracking-[0.25em] uppercase mt-10 mb-4" style={{ color: textWhiteMuted }}>
-              Social
-            </h4>
+            <Eyebrow as="h4" color={textWhiteMuted} className="mt-10 mb-4">Social</Eyebrow>
             <div className="space-y-3">
               {socialLinks.map((link) => (
                 <a
@@ -239,15 +239,20 @@ const Footer = ({ showEvents = true, comeBuild = true, seoLinks = true }: Footer
           </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="h-px w-full mb-6" style={{ backgroundColor: borderWhite }} />
-        <div className="flex items-center justify-between">
-          <p className="text-xs" style={{ color: textWhiteMuted }}>
-            © {new Date().getFullYear()} Builders Node. All rights reserved.
+        {/* Bottom: a big wordmark, then the small print. */}
+        <div className="h-px w-full" style={{ backgroundColor: borderWhite }} />
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 pt-10">
+          <p
+            aria-hidden="true"
+            className="font-normal tracking-[-0.05em] leading-[0.85] text-[12vw] md:text-[10vw] whitespace-nowrap"
+            style={{ color: SUN }}
+          >
+            ©Builders Node
           </p>
-          <p className="text-xs" style={{ color: textWhiteMuted }}>
-            Roatán, Honduras
-          </p>
+          <div className="flex md:flex-col gap-4 md:gap-1 md:items-end md:pb-3 text-xs" style={{ color: textWhiteMuted }}>
+            <span>Roatán, Honduras</span>
+            <span>© {new Date().getFullYear()} Builders Node. All rights reserved.</span>
+          </div>
         </div>
       </div>
     </footer>

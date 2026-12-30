@@ -15,6 +15,7 @@ import { apiRequest } from '../lib/api';
 import { goToApplyThanks } from '../lib/applyThanks';
 import { useStartingPrice } from '../lib/membership-plans';
 import type { PageId } from '../data/dashboard';
+import { C } from '@/design/tokens';
 
 type ApplyProps = {
   currentUserId: string | null;
@@ -74,15 +75,15 @@ export function Apply({ currentUserId, setActivePage, setCurrentUserId, setCurre
           openAffiliate: () => setActivePage('affiliate'),
         }}
       >
-      <div className="landing-root" style={{ minHeight: '100vh', backgroundColor: 'hsl(30 30% 93%)', color: 'hsl(0 0% 10%)' }}>
+      <div className="landing-root" style={{ minHeight: '100vh', backgroundColor: C.bg, color: C.text }}>
         {/* The site navbar, as on every other page. */}
         <Navbar standalone />
         <div style={{ height: 76 }} aria-hidden="true" />
 
         <main className="px-8 md:px-12 pb-28 pt-10 sm:pt-14">
           <div className="max-w-5xl mx-auto">
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight leading-[1.05]">Apply to Builders Node</h1>
-            <p className="mt-4 max-w-2xl text-base md:text-lg leading-relaxed" style={{ color: 'hsl(0 0% 36%)' }}>
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-normal tracking-[-0.025em] leading-[1.05]">Apply to Builders Node</h1>
+            <p className="mt-4 max-w-2xl text-base md:text-lg leading-relaxed" style={{ color: C.muted }}>
               A coliving community where founders, builders and creators live in the same tower, work on their own
               projects, and share dinners, sport and weekends. Coliving — {startingPrice}/month: private
               apartment, community, coworking, pool, gym and sauna.
@@ -92,7 +93,7 @@ export function Apply({ currentUserId, setActivePage, setCurrentUserId, setCurre
             <div className="apply-marquee mt-8 -mx-8 md:-mx-12">
               <div className="apply-marquee-track">
                 {[...features, ...features].map((feature, index) => (
-                  <div key={`${feature.label}-${index}`} className="relative flex-shrink-0 w-60 sm:w-64 h-56 sm:h-64 rounded-2xl overflow-hidden">
+                  <div key={`${feature.label}-${index}`} className="relative flex-shrink-0 w-60 sm:w-64 h-56 sm:h-64 rounded-[12px] overflow-hidden">
                     <img src={feature.img} alt={feature.label} className="absolute inset-0 w-full h-full object-cover" />
                     <div className="absolute inset-0" style={{ background: 'linear-gradient(to bottom, rgba(0,0,0,0.5), rgba(0,0,0,0.05) 45%)' }} />
                     <span className="absolute top-5 left-0 right-0 text-center text-white text-lg sm:text-xl font-medium px-3">{feature.label}</span>

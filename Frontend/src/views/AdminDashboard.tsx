@@ -4456,7 +4456,7 @@ function ApplicantFacts({ application }: { application: Applicant }) {
     <small style={{ display: 'block', marginTop: 4 }}>
       {parts.join(' · ')}
       {' · '}
-      <span style={stale ? { color: '#b45309', fontWeight: 700 } : undefined} title={stale ? 'Waiting on us for more than 5 days' : undefined}>
+      <span style={stale ? { color: '#b45309', fontWeight: 500 } : undefined} title={stale ? 'Waiting on us for more than 5 days' : undefined}>
         {inStage === 0 ? 'in this stage since today' : `${inStage}d in this stage`}
       </span>
     </small>

@@ -4,6 +4,7 @@ import { useStartingPrice } from "@/lib/membership-plans";
 import about1 from "@/assets/gallery-1.jpg";
 import about2 from "@/assets/gallery-2.jpg";
 import about3 from "@/assets/gallery-3.jpg";
+import { C } from '@/design/tokens';
 
 type AboutSectionProps = {
   /** A small label over the statement. The CA site has none. */
@@ -32,19 +33,19 @@ const AboutSection = ({ label, statement = DEFAULT_STATEMENT, body, showLearnMor
     <section
       id="about"
       className="py-20 md:py-32 px-8 md:px-12"
-      style={{ backgroundColor: "hsl(30 30% 93%)" }}
+      style={{ backgroundColor: C.bg }}
     >
       {/* Top large statement */}
       <div className="max-w-4xl mb-20 md:mb-32">
         {label ? (
-          <p className="text-xs tracking-[0.2em] uppercase mb-6" style={{ color: "hsl(0 0% 40%)" }}>
+          <p className="text-xs tracking-normal mb-6" style={{ color: "hsl(0 0% 40%)" }}>
             {label}
           </p>
         ) : null}
         <h2
           ref={titleRef}
-          className="text-3xl md:text-5xl lg:text-6xl font-light tracking-tight leading-[1.15]"
-          style={{ color: "hsl(0 0% 10%)" }}
+          className="text-3xl md:text-5xl lg:text-6xl font-normal tracking-[-0.025em] leading-[1.15]"
+          style={{ color: C.text }}
         >
           {statement}
         </h2>
@@ -55,7 +56,7 @@ const AboutSection = ({ label, statement = DEFAULT_STATEMENT, body, showLearnMor
         {/* Left column - label + photos */}
         <div>
           <p
-            className="text-xs tracking-[0.2em] uppercase mb-8"
+            className="text-xs tracking-normal mb-8"
             style={{ color: "hsl(0 0% 40%)" }}
           >
             Our Community
@@ -91,7 +92,7 @@ const AboutSection = ({ label, statement = DEFAULT_STATEMENT, body, showLearnMor
           {body ? (
             <p
               className="text-xl md:text-2xl font-light leading-relaxed mb-10"
-              style={{ color: "hsl(0 0% 10%)" }}
+              style={{ color: C.text }}
             >
               {body}
             </p>
@@ -99,7 +100,7 @@ const AboutSection = ({ label, statement = DEFAULT_STATEMENT, body, showLearnMor
           <>
           <h3
             className="text-xl md:text-2xl font-medium mb-6"
-            style={{ color: "hsl(0 0% 10%)" }}
+            style={{ color: C.text }}
           >
             Where ambition meets community.
           </h3>
@@ -127,8 +128,8 @@ const AboutSection = ({ label, statement = DEFAULT_STATEMENT, body, showLearnMor
             href="https://x.com/syrtsov_ivan/status/2085041095109419206"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm font-medium uppercase tracking-[0.15em] border-b pb-1 transition-opacity hover:opacity-70"
-            style={{ color: "hsl(0 0% 10%)", borderColor: "hsl(0 0% 10%)" }}
+            className="inline-flex items-center gap-2 text-sm font-medium tracking-normal border-b pb-1 transition-opacity hover:opacity-70"
+            style={{ color: C.text, borderColor: C.text }}
           >
             Learn more about us
             <span className="text-lg">→</span>

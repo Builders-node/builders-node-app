@@ -15,6 +15,7 @@ import advTennis from "@/assets/adv-tennis.webp";
 import advMeals from "@/assets/apply-food.webp";
 import advFitness from "@/assets/adv-fitness.webp";
 import advWorkshops from "@/assets/gallery-5.webp";
+import { C } from '@/design/tokens';
 
 const advantages = [
   { num: "/01", icon: Building2, title: "Duna Tower Service Room", tags: "ACCOMMODATION, PREMIUM", image: advRoom, description: "Fully furnished rooms designed for comfort and focus.\nLive in a space that supports both rest and productivity." },
@@ -24,16 +25,16 @@ const advantages = [
   { num: "/05", icon: Waves, title: "Las Verandas & Duna Pool", tags: "LEISURE, RESORT", image: advPool, description: "Resort-style infinity pool overlooking the Caribbean Sea, with poolside bar and lounge areas." },
   { num: "/06", icon: Trophy, title: "Tennis Court", tags: "SPORTS, LAS VERANDAS", image: advTennis, description: "You get access to a tennis court designed for performance and connection - where every match becomes an opportunity to improve your game, meet driven people, and be part of a high-level community." },
   
-  { num: "/07", icon: Utensils, title: "Nutrition Meals", tags: "COMING SOON", image: advMeals, description: "Clean, balanced meals designed for performance. A full meal plan with three daily meals, delivered consistently." },
+  { num: "/07", icon: Utensils, title: "Nutrition Meals", tags: "Coming soon", image: advMeals, description: "Clean, balanced meals designed for performance. A full meal plan with three daily meals, delivered consistently." },
   { num: "/08", icon: CircleDot, title: "Pickleball Court", tags: "SPORTS, COMMUNITY", image: advTennis, description: "Fast-growing sport perfect for networking and fun. Play pickleball in a resort setting with fellow entrepreneurs." },
   { num: "/09", icon: HeartPulse, title: "Fitness Classes", tags: "WELLNESS, GROUP", image: advFitness, description: "Group fitness sessions led by professional trainers. From HIIT to yoga, stay active and build connections." },
   { num: "/10", icon: BookOpen, title: "Workshops", tags: "EDUCATION, GROWTH", image: advWorkshops, description: "Regular workshops on business, technology, and personal development. Learn from experts and fellow community members." },
   { num: "/11", icon: Sparkles, title: "Cleaning Service", tags: "HOUSEKEEPING, MAINTENANCE", image: advRoom, description: "Regular housekeeping and cleaning services included with your stay. Focus on your work while we handle the upkeep of your living space." },
 ];
 
-const textDark = "hsl(0 0% 10%)";
-const textMuted = "hsl(0 0% 36%)";
-const borderLight = "hsl(0 0% 10% / 0.12)";
+const textDark = C.text;
+const textMuted = C.muted;
+const borderLight = C.line;
 
 type AdvantagesSectionProps = {
   /**
@@ -64,14 +65,14 @@ const AdvantagesSection = ({ only, rename }: AdvantagesSectionProps = {}) => {
       <div>
         {/* Header */}
         <div className="mb-16">
-          <p className="text-xs tracking-[0.25em] uppercase mb-4" style={{ color: textMuted }}>
+          <p className="text-xs tracking-normal mb-4" style={{ color: textMuted }}>
             Advantages
           </p>
           {/* Not rendered until the price is in. The animation splits this
               text into per-character spans on mount and can never re-split, so
               a heading rendered early would keep the fallback price forever. */}
           {priceSettled ? (
-            <h2 ref={titleRef} className="text-4xl md:text-6xl font-light tracking-tight mb-5" style={{ color: textDark }}>
+            <h2 ref={titleRef} className="text-4xl md:text-6xl font-normal tracking-[-0.025em] mb-5" style={{ color: textDark }}>
               Starting at {startingPrice}/month
             </h2>
           ) : null}
@@ -103,17 +104,17 @@ const AdvantagesSection = ({ only, rename }: AdvantagesSectionProps = {}) => {
                     </span>
                     <Icon
                       className="w-5 h-5 transition-colors duration-300 hidden md:block"
-                      style={{ color: isOpen ? "hsl(16 90% 38%)" : "hsl(0 0% 30%)" }}
+                      style={{ color: isOpen ? C.orange : "hsl(0 0% 30%)" }}
                     />
                     <h3
                       className="text-xl md:text-2xl font-light transition-colors duration-300"
-                      style={{ color: isOpen ? "hsl(16 90% 38%)" : textDark }}
+                      style={{ color: isOpen ? C.orange : textDark }}
                     >
                       {item.title}
                     </h3>
                   </div>
                   <span
-                    className="text-[11px] tracking-[0.2em] uppercase hidden md:block"
+                    className="text-[11px] tracking-normal hidden md:block"
                     style={{ color: textMuted }}
                   >
                     {item.tags}

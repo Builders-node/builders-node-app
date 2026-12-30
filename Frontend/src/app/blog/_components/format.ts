@@ -1,3 +1,4 @@
+import { C } from '@/design/tokens';
 export function formatDate(iso: string) {
   return new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', {
     year: 'numeric',
@@ -7,11 +8,12 @@ export function formatDate(iso: string) {
   });
 }
 
+/** Read from the shared design tokens (src/design/tokens.ts). */
 export const colors = {
-  text: 'hsl(0 0% 10%)',
-  muted: 'hsl(0 0% 36%)',
-  border: 'hsl(0 0% 10% / 0.12)',
-  card: 'hsl(30 30% 96%)',
-  accent: '#EA5404',
-  accentDark: '#B13B0A',
+  text: C.text,
+  muted: C.muted,
+  border: C.line,
+  card: C.band,
+  accent: C.orange,
+  accentDark: C.text,
 };

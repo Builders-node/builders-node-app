@@ -40,17 +40,17 @@ export function HubPage({
       <main>
         <header className="px-8 md:px-12 pt-10 md:pt-14 pb-6">
           <Breadcrumbs trail={[{ name: h1, path }]} />
-          <h1 className="mt-8 text-4xl sm:text-5xl md:text-6xl font-light tracking-tight leading-[1.05]">{h1}</h1>
+          <h1 className="mt-8 text-4xl sm:text-5xl md:text-6xl font-normal tracking-[-0.025em] leading-[1.05]">{h1}</h1>
           <p className="mt-6 text-lg md:text-xl font-light leading-relaxed max-w-3xl" style={{ color: colors.muted }}>{description}</p>
         </header>
 
         {groups.map((group) => (
           <section key={group.title} className="px-8 md:px-12 py-12" aria-label={group.title}>
-            <h2 className="text-xs tracking-[0.25em] uppercase font-semibold" style={{ color: colors.muted }}>{group.title}</h2>
+            <h2 className="text-xs tracking-normal font-normal" style={{ color: colors.muted }}>{group.title}</h2>
             <div className="mt-8 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
               {group.pages.map((page) => (
                 <Link key={page.slug} href={landingPath(page)} className="group block" style={{ color: colors.text }}>
-                  <div className="overflow-hidden rounded-2xl">
+                  <div className="overflow-hidden rounded-[12px]">
                     <img
                       src={page.cover}
                       alt={page.coverAlt}

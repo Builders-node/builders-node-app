@@ -6,10 +6,11 @@ import { colors } from '../blog/_components/format';
 import { COMPANY_PAGES } from '@/seo/pages';
 import { AUDIENCE_LINKS, GLOSSARY_LINKS, GUIDE_LINKS } from '@/seo/links';
 import { contentPageData } from '@/seo/site';
-import { DARK_PANEL, H2, Marker, PILL, PhotoHero, Statement, StatsStrip } from '../_components/landingKit';
+import { DARK_PANEL, H2, Marker, PhotoHero, Statement, StatsStrip } from '../_components/landingKit';
 import poolParty from '@/assets/gallery-1.jpg';
 import dinner from '@/assets/life/community-dinner.webp';
 import diving from '@/assets/life/diving.webp';
+import { buttonClass, buttonStyle } from '@/design/ui';
 
 /**
  * /about has its own layout instead of reusing homepage sections: a split
@@ -49,7 +50,6 @@ const PEOPLE: { href: string; label: string; img: string }[] = [
 ];
 
 const h2 = H2;
-const pill = PILL;
 const dark = DARK_PANEL;
 
 export function AboutView() {
@@ -78,19 +78,20 @@ export function AboutView() {
         <Statement
           label="Why we exist"
           text="Most founders build alone, in cities that make it expensive to try. We put them in one tower on a Caribbean island, next to people doing the same."
+          accents={['alone,', 'expensive', 'Caribbean', 'same.']}
           note="Builders Node isn’t a program or an accelerator. You get your own apartment, a coworking space with an ocean view, and dinners, sport and weekends with founders, engineers and creators who ship. What you build is up to you."
         />
 
         {/* Principles on a dark panel. */}
         <section className="px-4 md:px-6" aria-labelledby="believe">
-          <div className="rounded-3xl px-8 md:px-12 py-20 md:py-28 text-white" style={{ backgroundColor: dark }}>
+          <div className="rounded-[16px] px-8 md:px-12 py-20 md:py-28 text-white" style={{ backgroundColor: dark }}>
             <Marker label="What we believe" light />
             <h2 id="believe" className={`mt-6 ${h2} max-w-3xl`}>Four ideas behind the place</h2>
-            <ol className="mt-16 grid gap-px sm:grid-cols-2 list-none p-0 rounded-2xl overflow-hidden" style={{ backgroundColor: 'hsl(0 0% 100% / 0.1)' }}>
+            <ol className="mt-16 grid gap-3 md:gap-4 sm:grid-cols-2 list-none p-0 m-0">
               {PRINCIPLES.map((p) => (
-                <li key={p.title} className="p-8 md:p-10" style={{ backgroundColor: dark }}>
+                <li key={p.title} className="p-8 md:p-10 rounded-[12px]" style={{ backgroundColor: 'rgba(255, 255, 255, 0.06)' }}>
                   <span aria-hidden="true" className="block h-1.5 w-6 rounded-full" style={{ backgroundColor: colors.accent }} />
-                  <h3 className="mt-6 text-2xl md:text-3xl font-light tracking-tight">{p.title}</h3>
+                  <h3 className="mt-6 text-2xl md:text-3xl font-normal tracking-[-0.025em]">{p.title}</h3>
                   <p className="mt-4 text-sm md:text-base font-light leading-relaxed" style={{ color: 'hsl(0 0% 100% / 0.7)' }}>{p.text}</p>
                 </li>
               ))}
@@ -117,11 +118,11 @@ export function AboutView() {
           >
             {PEOPLE.map((p) => (
               <li key={p.href} className="shrink-0 w-[240px] md:w-[280px] snap-start">
-                <Link href={p.href} className="group block relative overflow-hidden rounded-2xl" style={{ aspectRatio: '3 / 4' }}>
+                <Link href={p.href} className="group block relative overflow-hidden rounded-[12px]" style={{ aspectRatio: '3 / 4' }}>
                   <img src={p.img} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
                   <span className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.65), rgba(0,0,0,0) 55%)' }} />
                   <span className="absolute left-5 right-5 bottom-5 flex items-center justify-between text-white">
-                    <span className="text-lg font-light tracking-tight">{p.label}</span>
+                    <span className="text-lg font-normal tracking-[-0.025em]">{p.label}</span>
                     <span aria-hidden="true">→</span>
                   </span>
                 </Link>
@@ -133,8 +134,8 @@ export function AboutView() {
         {/* Where. */}
         <section className="px-8 md:px-12 pb-24 md:pb-32 grid gap-12 lg:grid-cols-2 lg:items-center" aria-labelledby="where">
           <div className="grid grid-cols-2 gap-4">
-            <img src={dinner} alt="A community dinner at Builders Node" loading="lazy" className="w-full h-[260px] md:h-[420px] object-cover rounded-2xl" />
-            <img src={diving} alt="Diving on the reef off Roatán" loading="lazy" className="w-full h-[260px] md:h-[420px] object-cover rounded-2xl mt-10" />
+            <img src={dinner} alt="A community dinner at Builders Node" loading="lazy" className="w-full h-[260px] md:h-[420px] object-cover rounded-[12px]" />
+            <img src={diving} alt="Diving on the reef off Roatán" loading="lazy" className="w-full h-[260px] md:h-[420px] object-cover rounded-[12px] mt-10" />
           </div>
           <div>
             <Marker label="Where we are" />
@@ -144,10 +145,10 @@ export function AboutView() {
               startup city on the island with its own rules for business, and Duna Tower is where we live and work.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
-              <Link href="/location" className={`${pill} text-white`} style={{ backgroundColor: colors.text }}>
+              <Link href="/location" className={buttonClass({ size: 'lg' })} style={buttonStyle()}>
                 The location
               </Link>
-              <Link href="/life" className={`${pill} border hover:bg-white`} style={{ borderColor: colors.border, color: colors.text }}>
+              <Link href="/life" className={buttonClass({ size: 'lg', variant: 'secondary' })} style={buttonStyle('secondary')}>
                 A week here
               </Link>
             </div>

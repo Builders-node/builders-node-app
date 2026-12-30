@@ -8,6 +8,7 @@ import wed from "@/assets/week/wed.webp";
 import thu from "@/assets/week/thu.webp";
 import fri from "@/assets/week/fri.webp";
 import sat from "@/assets/week/sat.webp";
+import { C } from '@/design/tokens';
 
 /** One moment per day. Photos are our own, picked to match each line. */
 const DAYS = [
@@ -19,13 +20,12 @@ const DAYS = [
   { day: "Sat", moment: "Dive trip", image: sat },
 ];
 
-const textDark = "hsl(0 0% 10%)";
-const borderLight = "hsl(0 0% 10% / 0.12)";
+const textDark = C.text;
 
 /**
  * A week at Builders Node — a row of days to scroll through, in the same
  * shape as the landing's other sliders (MissionSection): light heading,
- * round arrow buttons, rounded-2xl cards, hidden scrollbar.
+ * round arrow buttons, rounded-md cards, hidden scrollbar.
  */
 const WeekSection = () => {
   const titleRef = useGsapTitle<HTMLHeadingElement>();
@@ -55,7 +55,7 @@ const WeekSection = () => {
   };
 
   const arrow = (enabled: boolean) => ({
-    borderColor: borderLight,
+    backgroundColor: C.band,
     color: enabled ? textDark : "hsl(0 0% 80%)",
     opacity: enabled ? 1 : 0.4,
   });
@@ -63,7 +63,7 @@ const WeekSection = () => {
   return (
     <section id="week" className="py-24 md:py-32">
       <div className="px-8 md:px-12 flex items-end justify-between gap-6 mb-10">
-        <h2 ref={titleRef} className="text-4xl md:text-6xl font-light tracking-tight" style={{ color: textDark }}>
+        <h2 ref={titleRef} className="text-4xl md:text-6xl font-normal tracking-[-0.025em]" style={{ color: textDark }}>
           A week at Builders Node
         </h2>
         <div className="hidden sm:flex items-center gap-3 flex-none">
@@ -71,7 +71,7 @@ const WeekSection = () => {
             type="button"
             aria-label="Previous days"
             onClick={() => scroll(-1)}
-            className="w-10 h-10 rounded-full border flex items-center justify-center transition-all duration-300 hover:bg-[hsl(0_0%_10%)] hover:text-white"
+            className="w-10 h-10 rounded-md flex items-center justify-center transition-all duration-300 hover:bg-[#3A2116] hover:text-white"
             style={arrow(canLeft)}
           >
             <ChevronLeft className="w-4 h-4" />
@@ -80,7 +80,7 @@ const WeekSection = () => {
             type="button"
             aria-label="Next days"
             onClick={() => scroll(1)}
-            className="w-10 h-10 rounded-full border flex items-center justify-center transition-all duration-300 hover:bg-[hsl(0_0%_10%)] hover:text-white"
+            className="w-10 h-10 rounded-md flex items-center justify-center transition-all duration-300 hover:bg-[#3A2116] hover:text-white"
             style={arrow(canRight)}
           >
             <ChevronRight className="w-4 h-4" />
@@ -99,10 +99,10 @@ const WeekSection = () => {
         <div className="flex-shrink-0 w-3 md:w-7" />
         {DAYS.map((item) => (
           <article key={item.day} className="flex-shrink-0 snap-start" style={{ width: "min(300px, 70vw)" }}>
-            <div className="rounded-2xl overflow-hidden aspect-[3/4]">
+            <div className="rounded-[12px] overflow-hidden aspect-[3/4]">
               <img src={item.image} alt={item.moment} loading="lazy" decoding="async" className="w-full h-full object-cover" />
             </div>
-            <p className="mt-5 text-[11px] tracking-[0.2em] uppercase" style={{ color: "hsl(16 90% 38%)" }}>
+            <p className="mt-5 text-[11px] tracking-normal" style={{ color: C.orange }}>
               {item.day}
             </p>
             <p className="mt-2 text-xl md:text-2xl font-light" style={{ color: textDark }}>

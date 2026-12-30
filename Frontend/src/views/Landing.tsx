@@ -4,6 +4,7 @@ import Navbar from '@/components/Navbar';
 import HeroSection from '@/components/HeroSection';
 import MissionSection from '@/components/MissionSection';
 import IntroSection from '@/components/IntroSection';
+import { ScatterStats } from '@/app/_components/coliving/scatter-stats';
 import GallerySection from '@/components/GallerySection';
 import TwitterSection from '@/components/TwitterSection';
 import FAQSection from '@/components/FAQSection';
@@ -16,6 +17,7 @@ import WeekSection from '@/components/WeekSection';
 import { GuideCta } from '@/sites/ca/components/GuideCta';
 import { ApplyNavProvider, AccountNavProvider } from '@/lib/applyNav';
 import type { PageId } from '../data/dashboard';
+import { C } from '@/design/tokens';
 
 /** Tweets the main landing leaves out; the CA site shows them all. */
 const MAIN_HIDDEN_TWEETS = ['@anna9vakh', '@techno0ptimist', '@erickbrimen', '@aubreydegrey', '@ThatMrE'];
@@ -45,7 +47,7 @@ export function Landing({ setActivePage, currentUserId }: LandingProps) {
           openAffiliate: () => setActivePage('affiliate'),
         }}
       >
-      <div className="landing-root min-h-screen" style={{ backgroundColor: 'hsl(30 30% 93%)', color: 'hsl(0 0% 10%)' }}>
+      <div className="landing-root min-h-screen" style={{ backgroundColor: C.bg, color: C.text }}>
         <Navbar />
         <HeroSection />
         <GuideCta
@@ -58,6 +60,7 @@ export function Landing({ setActivePage, currentUserId }: LandingProps) {
         <PricingSection />
         <WeekSection />
         <WhereYouLiveSection />
+        <ScatterStats statement={<>We build around <span className="underline decoration-1 underline-offset-[6px]">the work</span>, not <span className="underline decoration-1 underline-offset-[6px]">the trip</span>.</>} stats={[{ value: '$999', label: 'Per month' }, { value: '260', label: 'Mbps internet' }, { value: '40', label: 'Min to a company' }]} />
         <MissionSection
           showCommunity={false}
           showStartups={false}

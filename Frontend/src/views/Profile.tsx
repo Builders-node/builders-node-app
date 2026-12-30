@@ -741,7 +741,7 @@ export function Profile({ currentUserId, setActivePage }: ProfileProps) {
             </div>
 
             <div>
-              <label style={{ display: 'block', marginBottom: 8, fontWeight: 600, fontSize: '0.85rem' }}>
+              <label style={{ display: 'block', marginBottom: 8, fontWeight: 500, fontSize: '0.85rem' }}>
                 Day of the week
               </label>
               {/* One day, not several: this sets a standing weekly slot rather
@@ -779,7 +779,7 @@ export function Profile({ currentUserId, setActivePage }: ProfileProps) {
                 ))}
               </select>
               {cleaning?.slotsSource === 'default' ? (
-                <small style={{ display: 'block', marginTop: 4, color: '#6b7280', fontSize: '0.72rem' }}>
+                <small style={{ display: 'block', marginTop: 4, color: 'var(--muted)', fontSize: '0.72rem' }}>
                   {/* Say plainly that these aren't the provider's live times.
                       The soft old wording read as a normal footnote, so a
                       provider outage looked like an ordinary list of hours. */}

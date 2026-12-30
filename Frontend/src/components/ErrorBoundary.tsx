@@ -1,4 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
+import { C } from '@/design/tokens';
 
 type Props = { children: ReactNode };
 type State = { failed: boolean };
@@ -45,7 +46,7 @@ export class ErrorBoundary extends Component<Props, State> {
           fontFamily: 'system-ui, -apple-system, sans-serif',
         }}
       >
-        <p style={{ margin: 0, fontSize: 18, fontWeight: 600 }}>Something went wrong.</p>
+        <p style={{ margin: 0, fontSize: 18, fontWeight: 500 }}>Something went wrong.</p>
         <button
           type="button"
           onClick={() => window.location.reload()}
@@ -53,11 +54,11 @@ export class ErrorBoundary extends Component<Props, State> {
             minHeight: 44,
             padding: '0 20px',
             border: 0,
-            borderRadius: 999,
-            background: '#EA5404',
+            borderRadius: 6,
+            background: C.orange,
             color: '#fff',
-            fontSize: 16,
-            fontWeight: 600,
+            fontSize: 14,
+            fontWeight: 400,
             cursor: 'pointer',
           }}
         >
