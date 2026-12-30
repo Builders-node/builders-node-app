@@ -3,12 +3,12 @@ import { Plane, PlaneLanding } from 'lucide-react';
 import { colors } from '../../blog/_components/format';
 import { DARK_PANEL, Marker, PILL, STATS } from '../landingKit';
 import type { Landing, Section } from '@/seo/landings';
-import { ApplyButton, Faq, GhostButton, Img, P, Paras, Pricing, pad2, sectionsOf, type Photo } from './kit';
+import { ApplyButton, Faq, GhostButton, Img, P, Paras, Pricing, sectionsOf, type Photo } from './kit';
 
 /**
  * The one template for the "coliving from …" pages, built around the trip:
  * a boarding pass beside the heading, a departures board for the flights,
- * the rest of the copy as stops on a route, the numbers on landing, then
+ * the rest of the copy with photos between, the numbers on landing, then
  * pricing and the FAQ. The copy comes unchanged from seo/landings.ts.
  */
 
@@ -101,13 +101,11 @@ function DeparturesBoard({ items }: { items: string[] }) {
   );
 }
 
-function Stop({ section, n }: { section: Section; n: number }) {
+function Stop({ section }: { section: Section }) {
   return (
-    <section className="relative pl-10 md:pl-16 pb-16 md:pb-20">
-      <span aria-hidden="true" className="absolute left-0 top-1 w-4 h-4 rounded-full border-4" style={{ borderColor: colors.accent, backgroundColor: 'hsl(30 30% 93%)' }} />
-      <p className="m-0 text-xs tracking-[0.25em] uppercase font-semibold" style={{ color: colors.accentDark }}>Stop {pad2(n)}</p>
-      <h2 className="mt-3 mb-6 text-3xl md:text-4xl font-light tracking-tight leading-[1.1]">{section.h}</h2>
-      <div className="max-w-3xl"><Paras section={section} /></div>
+    <section className="border-t py-12 md:py-16" style={{ borderColor: colors.border }}>
+      <h2 className="m-0 mb-6 text-3xl md:text-4xl font-light tracking-tight leading-[1.1]">{section.h}</h2>
+      <Paras section={section} />
       {section.list ? (
         <ul className="mt-6 list-none p-0 m-0 flex flex-wrap gap-2">
           {section.list.map((item) => (
@@ -164,22 +162,19 @@ export function ColivingFromTemplate({ page }: { page: Landing }) {
         </section>
       ) : null}
 
-      {/* The rest of the copy as stops along a route. */}
-      <div className="px-8 md:px-12">
-        <div className="mx-auto max-w-5xl relative">
-          <span aria-hidden="true" className="absolute left-[7px] top-2 bottom-0 border-l-2 border-dashed" style={{ borderColor: 'hsl(16 90% 45% / 0.35)' }} />
+      {/* The rest of the copy, with a photo after every few sections. */}
+      <div className="px-8 md:px-12 pb-16">
+        <div className="mx-auto max-w-3xl">
           {route.map((s, i) => (
             <div key={s.h}>
-              <Stop section={s} n={i + 1} />
+              <Stop section={s} />
               {i % 3 === 1 && ROUTE_PHOTOS[Math.floor(i / 3)] ? (
-                <div className="pl-10 md:pl-16 pb-16 md:pb-20">
-                  <figure className="m-0 relative">
-                    <Img photo={ROUTE_PHOTOS[Math.floor(i / 3)]} className="w-full aspect-[16/9] rounded-2xl" />
-                    <figcaption className="absolute top-4 left-4 rounded-full bg-white px-3 py-1.5 text-[10px] tracking-[0.2em] uppercase font-semibold">
-                      {ROUTE_PHOTOS[Math.floor(i / 3)].label}
-                    </figcaption>
-                  </figure>
-                </div>
+                <figure className="m-0 relative pb-12 md:pb-16">
+                  <Img photo={ROUTE_PHOTOS[Math.floor(i / 3)]} className="w-full aspect-[16/9] rounded-2xl" />
+                  <figcaption className="absolute top-4 left-4 rounded-full bg-white px-3 py-1.5 text-[10px] tracking-[0.2em] uppercase font-semibold">
+                    {ROUTE_PHOTOS[Math.floor(i / 3)].label}
+                  </figcaption>
+                </figure>
               ) : null}
             </div>
           ))}
