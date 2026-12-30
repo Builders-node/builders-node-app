@@ -25,6 +25,7 @@ const ORIGIN: Record<string, { code: string; name: string }> = {
 /** Photos between the stops, in order. */
 const ROUTE_PHOTOS: Photo[] = [P.coworking, P.diving, P.sunset, P.dinner];
 
+
 function BoardingPass({ code, name }: { code: string; name: string }) {
   const rows = [
     { k: 'Time zone', v: 'UTC−6' },
@@ -33,7 +34,7 @@ function BoardingPass({ code, name }: { code: string; name: string }) {
     { k: 'Internet', v: STATS[2].value },
   ];
   return (
-    <div className="relative rounded-2xl bg-white overflow-hidden shadow-lg rotate-[1.5deg]" aria-label={`From ${name} to Roatán`}>
+    <div className="relative rounded-2xl bg-white overflow-hidden shadow-2xl rotate-[1.5deg]" aria-label={`From ${name} to Roatán`}>
       <div className="px-6 md:px-8 pt-6 flex items-center justify-between text-[10px] tracking-[0.2em] uppercase font-semibold" style={{ color: colors.muted }}>
         <span>Boarding pass</span>
         <span style={{ color: colors.accentDark }}>Builders Node</span>
@@ -64,8 +65,6 @@ function BoardingPass({ code, name }: { code: string; name: string }) {
         ))}
       </dl>
       <div className="relative px-6 md:px-8 py-4 flex items-center justify-between text-white" style={{ backgroundColor: colors.accent }}>
-        <span aria-hidden="true" className="absolute -top-3 -left-3 w-6 h-6 rounded-full" style={{ backgroundColor: 'hsl(30 30% 93%)' }} />
-        <span aria-hidden="true" className="absolute -top-3 -right-3 w-6 h-6 rounded-full" style={{ backgroundColor: 'hsl(30 30% 93%)' }} />
         <span className="text-[10px] tracking-[0.2em] uppercase font-semibold">Gate · Duna Tower, Próspera</span>
         <span aria-hidden="true" className="flex gap-[3px] h-6">
           {[2, 1, 3, 1, 2, 1, 1, 3, 2, 1, 2, 1, 3, 1].map((w, i) => (
@@ -130,29 +129,26 @@ export function ColivingFromTemplate({ page }: { page: Landing }) {
 
   return (
     <>
-      <header className="px-8 md:px-12 pt-10 md:pt-16 grid gap-12 lg:grid-cols-12 items-center">
-        <div className="lg:col-span-6">
-          <p className="m-0 text-xs tracking-[0.25em] uppercase font-semibold" style={{ color: colors.accentDark }}>{page.eyebrow}</p>
-          <h1 className="mt-6 mb-0 text-5xl sm:text-6xl md:text-7xl font-light tracking-tight leading-[1.02] [text-wrap:balance]">{page.h1}</h1>
-          <p className="mt-6 mb-0 max-w-xl text-lg md:text-xl font-light leading-relaxed" style={{ color: colors.muted }}>{page.intro}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <ApplyButton />
-            <GhostButton href="/blog/how-to-get-to-roatan-from-the-us-and-canada" label="Travel guide" />
+      <header className="px-4 md:px-6 pt-4">
+        <div className="relative overflow-hidden rounded-3xl min-h-[82vh] flex items-center">
+          <Img photo={{ ...P.room, src: page.cover, alt: page.coverAlt }} eager className="absolute inset-0 w-full h-full" />
+          <span aria-hidden="true" className="absolute inset-0" style={{ background: 'linear-gradient(90deg, rgba(20,12,6,0.78) 0%, rgba(20,12,6,0.45) 50%, rgba(20,12,6,0.15) 100%)' }} />
+          <div className="relative w-full px-8 md:px-12 py-14 md:py-20 grid gap-12 lg:grid-cols-12 items-center text-white">
+            <div className="lg:col-span-6">
+              <p className="m-0 text-xs tracking-[0.25em] uppercase font-semibold" style={{ color: 'hsl(0 0% 100% / 0.75)' }}>{page.eyebrow}</p>
+              <h1 className="mt-6 mb-0 text-5xl sm:text-6xl md:text-7xl font-light tracking-tight leading-[1.02] [text-wrap:balance]">{page.h1}</h1>
+              <p className="mt-6 mb-0 max-w-xl text-lg md:text-xl font-light leading-relaxed" style={{ color: 'hsl(0 0% 100% / 0.85)' }}>{page.intro}</p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <ApplyButton />
+                <GhostButton href="/blog/how-to-get-to-roatan-from-the-us-and-canada" label="Travel guide" light />
+              </div>
+            </div>
+            <div className="lg:col-span-6 lg:pl-6" style={{ color: colors.text }}>
+              <BoardingPass code={origin.code} name={origin.name} />
+            </div>
           </div>
         </div>
-        <div className="lg:col-span-6 lg:pl-6">
-          <BoardingPass code={origin.code} name={origin.name} />
-        </div>
       </header>
-
-      <section className="px-8 md:px-12 pt-16 md:pt-24">
-        <div className="relative overflow-hidden rounded-2xl">
-          <Img photo={{ ...P.room, src: page.cover, alt: page.coverAlt }} eager className="w-full aspect-[4/3] md:aspect-[21/9]" />
-          <span className="absolute left-4 bottom-4 md:left-6 md:bottom-6 inline-flex items-center gap-3 rounded-full bg-white/90 backdrop-blur px-4 py-2 text-[11px] tracking-[0.2em] uppercase font-semibold">
-            {origin.name} <Plane className="w-3.5 h-3.5" style={{ color: colors.accent }} aria-hidden="true" /> Roatán
-          </span>
-        </div>
-      </section>
 
       {/* Flights: copy on the left, the routes on a departures board. */}
       {flights ? (
