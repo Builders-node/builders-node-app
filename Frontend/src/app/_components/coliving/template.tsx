@@ -2,8 +2,9 @@ import { Building2, Sparkles, Waves, Wifi } from 'lucide-react';
 import { STATS } from '../landingKit';
 import type { Landing } from '@/seo/landings';
 import { Img, P, sectionsOf, splitSentence, type Photo } from './kit';
-import { Btn, CategoryList, StatRows, H2, Label, MONO, PAD, PhotoQuote, PriceCard, R, RenewFaq, Rows, Text, Tiles } from './renew';
+import { Btn, CategoryList, H2, Label, MONO, PAD, PhotoQuote, PriceCard, R, RenewFaq, Rows, Text, Tiles } from './renew';
 import { CardHero, ShapedSection, Statement } from './glossy';
+import { ScatterStats } from './scatter-stats';
 
 /**
  * The one template for the "coliving for …" pages, in the Renew style:
@@ -44,7 +45,7 @@ export function ColivingTemplate({ page }: { page: Landing }) {
       <Statement>{page.intro}</Statement>
 
       <div id="numbers" />
-      <StatRowsBlock />
+      <ScatterStats statement={<>We build around <span className="underline decoration-1 underline-offset-[6px]">the work</span>, not <span className="underline decoration-1 underline-offset-[6px]">the trip</span>.</>} stats={[{ value: '$999', label: 'Per month' }, { value: '260', label: 'Mbps internet' }, { value: '40', label: 'Min to a company' }]} />
 
       <div className="pt-20 md:pt-28" />
       <ShapedSection label="Who it is for" section={lead} photos={[pickBySlug(WIDE, page.slug), P.coworking, pickBySlug(WIDE, page.slug, 2)]} />
@@ -112,12 +113,3 @@ export function ColivingTemplate({ page }: { page: Landing }) {
   );
 }
 
-function StatRowsBlock() {
-  return (
-    <StatRows
-      label="Measured stats"
-      title="Coliving built around the work, not the trip."
-      stats={STATS.map((s, i) => ({ value: s.value, label: s.label, note: NOTES[i] }))}
-    />
-  );
-}

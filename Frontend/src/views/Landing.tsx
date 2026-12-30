@@ -4,6 +4,7 @@ import Navbar from '@/components/Navbar';
 import HeroSection from '@/components/HeroSection';
 import MissionSection from '@/components/MissionSection';
 import IntroSection from '@/components/IntroSection';
+import { ScatterStats } from '@/app/_components/coliving/scatter-stats';
 import GallerySection from '@/components/GallerySection';
 import TwitterSection from '@/components/TwitterSection';
 import FAQSection from '@/components/FAQSection';
@@ -54,6 +55,7 @@ export function Landing({ setActivePage, currentUserId }: LandingProps) {
           description={null}
         />
         <IntroSection />
+        <ScatterStats statement={<>We build around <span className="underline decoration-1 underline-offset-[6px]">the work</span>, not <span className="underline decoration-1 underline-offset-[6px]">the trip</span>.</>} stats={[{ value: '$999', label: 'Per month' }, { value: '260', label: 'Mbps internet' }, { value: '40', label: 'Min to a company' }]} />
         <GallerySection items={MAIN_GALLERY_ITEMS} />
         <PricingSection />
         <WeekSection />
