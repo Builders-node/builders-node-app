@@ -370,7 +370,7 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
                           </span>
                           <h3
                             className="text-lg md:text-xl font-light transition-colors duration-300"
-                            style={{ color: isOpen ? 'hsl(55 47% 43%)' : textDark }}
+                            style={{ color: isOpen ? '#EA5404' : textDark }}
                           >
                             {faq.q}
                           </h3>

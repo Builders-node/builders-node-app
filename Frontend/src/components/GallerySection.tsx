@@ -184,7 +184,7 @@ const GallerySection = ({ items = defaultItems }: { items?: GalleryItem[] } = {}
           <button
             onClick={openApply}
             className="mt-6 px-6 py-2.5 text-sm font-medium tracking-wide rounded-none transition-all duration-300 hover:scale-105 pointer-events-auto"
-            style={{ backgroundColor: "hsl(55 47% 43%)", color: "hsl(0 0% 100%)" }}
+            style={{ backgroundColor: "#EA5404", color: "hsl(0 0% 100%)" }}
           >
             Apply
           </button>
@@ -272,7 +272,7 @@ const GallerySection = ({ items = defaultItems }: { items?: GalleryItem[] } = {}
           <button
             onClick={openApply}
             className="mt-6 px-6 py-2.5 text-sm font-medium tracking-wide rounded-none transition-all duration-300 hover:scale-105 pointer-events-auto"
-            style={{ backgroundColor: "hsl(55 47% 43%)", color: "hsl(0 0% 100%)" }}
+            style={{ backgroundColor: "#EA5404", color: "hsl(0 0% 100%)" }}
           >
             Apply
           </button>

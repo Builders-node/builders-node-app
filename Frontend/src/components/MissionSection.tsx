@@ -215,7 +215,7 @@ const MissionSection = ({
                 style={{
                   background: i % 2 === 0
                     ? "#3A2116"
-                    : "#A0973A",
+                    : "#EA5404",
                   width: "min(420px, 75vw)",
                   height: `${governanceCardHeight}px`,
                 }}
@@ -313,7 +313,7 @@ const MissionSection = ({
                 style={{
                   background: i % 2 === 0
                     ? "#3A2116"
-                    : "#A0973A",
+                    : "#EA5404",
                   width: "min(420px, 75vw)",
                   height: "520px",
                 }}

@@ -40,7 +40,7 @@ export function GuideCta({ site = GUIDE_SOURCE, heading = CA_HEADING, descriptio
   const guidePageHref = site === 'ca' ? caHref(CA_PATHS.guide) : '/guide';
   // The main site wears the square, brown-and-olive look of its other pages.
   const main = site === 'main';
-  const accentC = main ? '#A0973A' : accent;
+  const accentC = accent;
   const round = main ? 'rounded-none' : 'rounded-full';
   const { toast } = useToast();
   const [email, setEmail] = useState('');

@@ -7,7 +7,7 @@ import { Img, P, type Photo } from './kit';
 
 /**
  * The look of the coliving pages: a warm cream page, brown-black text,
- * olive / periwinkle / brown / sage tiles, tiny monospace labels, square
+ * orange / periwinkle / brown / sage tiles, tiny monospace labels, square
  * buttons and square photos, thin rules between rows.
  */
 
@@ -18,7 +18,7 @@ export const R = {
   muted: '#6F655D',
   line: 'rgba(38, 23, 15, 0.12)',
   brown: '#3A2116',
-  olive: '#A0973A',
+  orange: '#EA5404',
   blue: '#CDD6F6',
   sage: '#DCDACB',
   white: '#FFFFFF',
@@ -67,7 +67,7 @@ export function Rows({ items }: { items: string[] }) {
     <ul className="mt-6 list-none p-0 m-0 border-t" style={{ borderColor: R.line }}>
       {items.map((item) => (
         <li key={item} className={`flex gap-4 items-baseline border-b py-3.5 ${TEXT}`} style={{ borderColor: R.line, color: R.text }}>
-          <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 translate-y-[-2px]" style={{ backgroundColor: R.olive }} />
+          <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 translate-y-[-2px]" style={{ backgroundColor: R.orange }} />
           {item}
         </li>
       ))}
@@ -99,7 +99,7 @@ export function StatRows({ label, title, stats }: { label: string; title: string
                 <div className="grid gap-6 lg:grid-cols-12 px-4 pb-6 items-end">
                   <div className="lg:col-span-5">
                     <div className="inline-flex flex-col justify-between w-[220px] h-[120px] p-4" style={{ backgroundColor: R.brown, color: R.white }}>
-                      <span className="inline-flex w-7 h-7 items-center justify-center" style={{ backgroundColor: R.olive }} aria-hidden="true">
+                      <span className="inline-flex w-7 h-7 items-center justify-center" style={{ backgroundColor: R.orange }} aria-hidden="true">
                         <span className="w-3 h-3 rounded-full border border-white/80" />
                       </span>
                       <span className={MONO} style={{ color: 'rgba(255,255,255,0.7)' }}>Builders Node · Próspera</span>

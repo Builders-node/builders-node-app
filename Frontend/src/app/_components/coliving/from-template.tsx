@@ -33,7 +33,7 @@ function BoardingPass({ code, name }: { code: string; name: string }) {
     <div className="shadow-2xl" style={{ backgroundColor: R.bg, color: R.text }} aria-label={`From ${name} to Roatán`}>
       <div className="px-6 pt-5 flex items-center justify-between">
         <Label>Boarding pass</Label>
-        <Label color={R.olive}>Builders Node</Label>
+        <Label color={R.orange}>Builders Node</Label>
       </div>
       <div className="px-6 pt-5 pb-6 flex items-end justify-between gap-4">
         <div>
@@ -154,7 +154,7 @@ export function ColivingFromTemplate({ page }: { page: Landing }) {
 
       <Tiles
         tiles={[
-          { bg: R.olive, fg: R.white, small: 'Time zone', big: 'UTC−6', title: 'All year, no daylight saving', note: 'Your working day stays in sync with home.' },
+          { bg: R.orange, fg: R.white, small: 'Time zone', big: 'UTC−6', title: 'All year, no daylight saving', note: 'Your working day stays in sync with home.' },
           { bg: R.blue, small: 'Price', big: '$999', title: 'A month, everything in', note: 'Studio, coworking, pool, gym, sauna and the community.' },
           { bg: R.brown, fg: R.white, small: 'Internet', big: '260', title: 'Mbps in the coworking', note: 'Calls, uploads and remote work without waiting.' },
           { bg: R.sage, small: 'Company', big: '40 min', title: 'To register in Próspera', note: 'Help with Próspera E-Residency is part of the stay.' },

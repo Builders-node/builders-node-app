@@ -85,7 +85,7 @@ const Navbar = ({ standalone = false }: NavbarProps = {}) => {
           className="h-full transition-[width] duration-100 ease-out"
           style={{
             width: `${progress}%`,
-            background: "linear-gradient(90deg, hsl(22 45% 16%), hsl(55 47% 43%))",
+            background: "linear-gradient(90deg, hsl(22 45% 16%), #EA5404)",
           }}
         />
       </div>

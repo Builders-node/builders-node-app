@@ -102,7 +102,7 @@ const WeekSection = () => {
             <div className="rounded-none overflow-hidden aspect-[3/4]">
               <img src={item.image} alt={item.moment} loading="lazy" decoding="async" className="w-full h-full object-cover" />
             </div>
-            <p className="mt-5 text-[11px] font-mono tracking-[0.14em] uppercase" style={{ color: "hsl(55 47% 43%)" }}>
+            <p className="mt-5 text-[11px] font-mono tracking-[0.14em] uppercase" style={{ color: "#EA5404" }}>
               {item.day}
             </p>
             <p className="mt-2 text-xl md:text-2xl font-light" style={{ color: textDark }}>

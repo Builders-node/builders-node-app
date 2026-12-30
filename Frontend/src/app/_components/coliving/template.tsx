@@ -97,7 +97,7 @@ export function ColivingTemplate({ page }: { page: Landing }) {
       </section>
       <Tiles
         tiles={[
-          { bg: R.olive, fg: R.white, small: 'Internet', big: '260', title: 'Mbps in the coworking', note: 'Symmetric enough for calls, uploads and remote work.' },
+          { bg: R.orange, fg: R.white, small: 'Internet', big: '260', title: 'Mbps in the coworking', note: 'Symmetric enough for calls, uploads and remote work.' },
           { bg: R.blue, small: 'Time zone', big: 'UTC−6', title: 'In sync with North America', note: 'Central Standard Time all year, no daylight saving.' },
           { bg: R.brown, fg: R.white, small: 'Company', big: '40 min', title: 'To register in Próspera', note: 'Help with Próspera E-Residency is part of the stay.' },
           { bg: R.sage, small: 'Stay', big: '1 mo+', title: 'Minimum stay', note: 'Come for a month or longer and change dates with the team.' },

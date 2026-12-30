@@ -103,11 +103,11 @@ const AdvantagesSection = ({ only, rename }: AdvantagesSectionProps = {}) => {
                     </span>
                     <Icon
                       className="w-5 h-5 transition-colors duration-300 hidden md:block"
-                      style={{ color: isOpen ? "hsl(55 47% 43%)" : "hsl(0 0% 30%)" }}
+                      style={{ color: isOpen ? "#EA5404" : "hsl(0 0% 30%)" }}
                     />
                     <h3
                       className="text-xl md:text-2xl font-light transition-colors duration-300"
-                      style={{ color: isOpen ? "hsl(55 47% 43%)" : textDark }}
+                      style={{ color: isOpen ? "#EA5404" : textDark }}
                     >
                       {item.title}
                     </h3>
