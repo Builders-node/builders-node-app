@@ -18,7 +18,7 @@ Próspera has its own regulatory framework, built for speed and clarity. Compani
 
 ## Starting a company
 
-You can register and launch a business in as little as 40 minutes using Próspera's regulatory sandbox. That is the main reason many founders come: to set up a company quickly and run it from somewhere with a community of other builders.
+You can register and launch a business in as little as 40 minutes using Próspera's regulatory sandbox. That is the main reason many founders come: to set up a company quickly and run it from somewhere with a community of other builders. The full process, with fees, is in our guide to [registering a company in Próspera](/blog/how-to-register-a-company-in-prospera).
 
 ## Taxes
 
