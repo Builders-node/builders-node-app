@@ -1470,7 +1470,7 @@ async function loadGuideLeads() {
     const note = window.prompt('Note (optional) — e.g. "Wise transfer, 2 referrals"', '') ?? '';
     setError(null);
     try {
-      await apiRequest(`/admin/affiliates/${row.id}/payouts`, {
+      await apiRequest(`/admin/partners/${row.id}/payouts`, {
         method: 'POST',
         body: JSON.stringify({ amountCents: Math.round(dollars * 100), note }),
       });
@@ -1484,7 +1484,7 @@ async function loadGuideLeads() {
   async function undoAffiliatePayout(payoutId: string) {
     if (!window.confirm('Remove this payout? What they are owed goes back up.')) return;
     try {
-      await apiRequest(`/admin/affiliates/payouts/${payoutId}`, { method: 'DELETE' });
+      await apiRequest(`/admin/partners/payouts/${payoutId}`, { method: 'DELETE' });
       setNotice('Payout removed.');
       await loadAffiliates();
     } catch (caught) {
@@ -1494,7 +1494,7 @@ async function loadGuideLeads() {
 
   async function loadAffiliates() {
     try {
-      setAffiliates(await apiRequest<AffiliateRow[]>('/admin/affiliates'));
+      setAffiliates(await apiRequest<AffiliateRow[]>('/admin/partners'));
     } catch (caught) {
       setError(errorText(caught, 'Could not load affiliates.'));
     }
@@ -1522,7 +1522,7 @@ async function loadGuideLeads() {
         params.set('to', next.toISOString().slice(0, 10));
       }
       const query = params.toString();
-      setCampaigns(await apiRequest<CampaignLink[]>(`/admin/campaigns${query ? `?${query}` : ''}`));
+      setCampaigns(await apiRequest<CampaignLink[]>(`/admin/links${query ? `?${query}` : ''}`));
     } catch (caught) {
       setError(errorText(caught, 'Could not load traffic links.'));
     }
@@ -1532,7 +1532,7 @@ async function loadGuideLeads() {
     if (!campaignForm) return;
     setError(null);
     try {
-      await apiRequest('/admin/campaigns', { method: 'POST', body: JSON.stringify(campaignForm) });
+      await apiRequest('/admin/links', { method: 'POST', body: JSON.stringify(campaignForm) });
       setCampaignForm(null);
       setNotice('Link created.');
       await loadCampaigns();
@@ -1544,7 +1544,7 @@ async function loadGuideLeads() {
   async function setCampaignActive(id: string, active: boolean) {
     setError(null);
     try {
-      await apiRequest(`/admin/campaigns/${id}`, { method: 'PATCH', body: JSON.stringify({ active }) });
+      await apiRequest(`/admin/links/${id}`, { method: 'PATCH', body: JSON.stringify({ active }) });
       setNotice(active ? 'Link is live again.' : 'Link retired — its numbers are kept.');
       await loadCampaigns();
     } catch (caught) {
@@ -1558,7 +1558,7 @@ async function loadGuideLeads() {
     if (!window.confirm(`Delete "${link.label}" and ${visits}? Retiring it instead keeps the numbers.`)) return;
     setError(null);
     try {
-      await apiRequest(`/admin/campaigns/${link.id}`, { method: 'DELETE' });
+      await apiRequest(`/admin/links/${link.id}`, { method: 'DELETE' });
       setNotice('Link deleted.');
       await loadCampaigns();
     } catch (caught) {
@@ -2114,7 +2114,7 @@ async function loadGuideLeads() {
     setGlobalMessage(null);
     setIsSavingAffiliate(true);
     try {
-      const data = await apiRequest<GlobalSettings>('/admin/settings/global/affiliate-reward', {
+      const data = await apiRequest<GlobalSettings>('/admin/settings/global/partner-reward', {
         method: 'PUT',
         body: JSON.stringify({ rewardCents: Math.round(dollars * 100) }),
       });

@@ -24,7 +24,7 @@ export function ReferralModal({ userId, inviteLink, referralCode, onClose }: Ref
   const value = mode === 'link' ? inviteLink : referralCode;
 
   useEffect(() => {
-    apiRequest<{ referredCount: number }>(`/users/${userId}/referrals`)
+    apiRequest<{ referredCount: number }>(`/users/${userId}/invites`)
       .then((data) => setCount(data.referredCount))
       .catch(() => setCount(null));
   }, [userId]);

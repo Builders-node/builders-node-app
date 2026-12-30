@@ -11,7 +11,7 @@ import { AffiliatesService } from './affiliates.service';
  * through /auth/signup like every other account and carries a `source` so an
  * affiliate can be told apart from anyone else afterwards.
  */
-@Controller('public/affiliates')
+@Controller(['public/affiliates', 'public/partners'])
 export class PublicAffiliatesController {
   constructor(private readonly affiliates: AffiliatesService) {}
 
@@ -21,7 +21,7 @@ export class PublicAffiliatesController {
   }
 }
 
-@Controller('admin/affiliates')
+@Controller(['admin/affiliates', 'admin/partners'])
 @UseGuards(AdminGuard)
 export class AdminAffiliatesController {
   constructor(private readonly affiliates: AffiliatesService) {}

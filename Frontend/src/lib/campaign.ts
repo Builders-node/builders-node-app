@@ -87,7 +87,7 @@ export function captureCampaignFromUrl(): void {
   // `keepalive`, because some pages leave straight away — a guide link with
   // its key redirects to the guide as soon as the key checks out, and without
   // it that navigation can cancel the count on its way out.
-  void apiRequest(`/public/campaigns/${encodeURIComponent(fromUrl)}/visit`, {
+  void apiRequest(`/public/links/${encodeURIComponent(fromUrl)}/visit`, {
     method: 'POST',
     keepalive: true,
     body: JSON.stringify({ visitorKey: visitorKey() }),

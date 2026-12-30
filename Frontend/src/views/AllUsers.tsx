@@ -71,7 +71,7 @@ type UserDetail = {
   summary: { paidTotalCents: number; openPayments: number; supportTickets: number };
 };
 
-/** Who brought whom, across everyone — the `/admin/referrals` payload. */
+/** Who brought whom, across everyone — the `/admin/invites` payload (served as /admin/referrals too). */
 type ReferralsReport = {
   totals: { applications: number; withReferral: number; withoutReferral: number; referrers: number };
   referrers: Array<{
@@ -221,7 +221,7 @@ export function AllUsers({ currentUserId, currentUserRole }: AllUsersProps) {
 
   // Loaded once and kept — the tab count needs it even while People is showing.
   useEffect(() => {
-    apiRequest<ReferralsReport>('/admin/referrals')
+    apiRequest<ReferralsReport>('/admin/invites')
       .then(setReport)
       .catch((caught) => setError(errorText(caught, 'Could not load referrals.')));
   }, []);
