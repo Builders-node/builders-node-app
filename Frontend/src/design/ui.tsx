@@ -20,7 +20,9 @@ export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const VARIANT: Record<ButtonVariant, { className: string; style: CSSProperties }> = {
   primary: { className: 'border border-transparent hover:brightness-110', style: { backgroundColor: C.orange, color: C.white } },
-  secondary: { className: 'border bg-transparent hover:bg-[#3A2116] hover:text-white', style: { borderColor: C.brown, color: C.text } },
+  // Colours as classes, not inline style: an inline colour would beat the
+  // hover class and leave brown text on the brown hover fill.
+  secondary: { className: 'border border-[#3A2116] bg-transparent text-[#26170F] hover:bg-[#3A2116] hover:text-white', style: {} },
   onDark: { className: 'border bg-white/5 backdrop-blur-sm hover:bg-white/15', style: { borderColor: 'rgba(255,255,255,0.6)', color: C.white } },
   light: { className: 'border border-transparent hover:opacity-90', style: { backgroundColor: C.white, color: C.text } },
 };
