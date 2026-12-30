@@ -68,3 +68,16 @@ export async function apiRequest<T>(path: string, options?: RequestInit): Promis
 
   return response.json() as Promise<T>;
 }
+
+/**
+ * The text to show for a failed request. A network failure surfaces as the
+ * browser's bare "Failed to fetch", which says nothing about what broke, so it
+ * gets the caller's own message (what we were trying to do) plus a hint.
+ */
+export function errorText(caught: unknown, fallback: string): string {
+  if (caught instanceof ApiError) return caught.message;
+  if (caught instanceof TypeError || (caught instanceof Error && /failed to fetch|load failed|networkerror/i.test(caught.message))) {
+    return `${fallback} The server didn’t respond — check the connection and try again.`;
+  }
+  return caught instanceof Error && caught.message ? caught.message : fallback;
+}

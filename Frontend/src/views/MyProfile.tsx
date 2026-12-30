@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { PhoneInput } from '../components/PhoneInput';
 import { Camera, Eye, EyeOff, Github, Globe, Linkedin, Lock, MapPin, Trash2, Twitter, X } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
 import { useProfile, useSaveProfile, type Links } from '../lib/queries';
@@ -335,7 +336,7 @@ export function MyProfile({ currentUserId }: { currentUserId?: string | null }) 
         </label>
         <label>
           Phone
-          <input value={form.phone} onChange={(e) => patch({ phone: e.target.value })} placeholder="+504 …" />
+          <PhoneInput value={form.phone} onChange={(phone) => patch({ phone })} />
         </label>
       </section>
 
