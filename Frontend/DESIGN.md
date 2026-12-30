@@ -133,3 +133,23 @@ Don't:
 - Use light (300) headings.
 - Use yellow outside the hero card, or olive at all.
 - Change the page copy to fit a layout.
+
+## Where the system lives in code
+
+Everything above is implemented once, in `src/design/`. Pages use these instead of hand-written classes and hex values.
+
+- `src/design/tokens.ts`
+  - `C`: every colour (`C.bg`, `C.band`, `C.text`, `C.muted`, `C.line`, `C.brown`, `C.orange`, `C.sun`, …). No raw hex or `hsl()` for brand colours in components.
+  - `T`: type scale (`T.label`, `T.body`, `T.h2`, `T.display`).
+  - `PAD`, `SECTION_Y`, `RADIUS`: spacing and corners.
+- `src/design/ui.tsx`
+  - `<Button variant size block href onClick>`: the only button. Variants: `primary` (orange), `secondary` (brown outline), `onDark` (white outline on photos and dark panels), `light` (white fill). Sizes: `sm` (navbar), `md`, `lg` (page CTAs). For a Next `<Link>` or a third-party button, use `buttonClass()` and `buttonStyle()`.
+  - `<Eyebrow>`: small sentence-case label.
+  - `<Chip>`: small filled tag ("Get in touch", "Most popular").
+  - `<SectionHeading eyebrow title>`: eyebrow plus section heading.
+
+The older helpers (`R`, `Btn`, `Label` in `coliving/renew.tsx`; `colors` in `blog/_components/format.ts`; `PILL` in `landingKit.tsx`) now read from these and are kept only as aliases.
+
+## Scroll animation rule
+
+A pinned ScrollTrigger (the homepage intro) adds space below it. It must set `refreshPriority: 1` and call `ScrollTrigger.sort(); ScrollTrigger.refresh();` after it is created. Otherwise every heading animation further down fires early, before the heading is on screen.

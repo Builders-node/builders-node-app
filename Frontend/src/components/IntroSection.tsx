@@ -4,11 +4,13 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
+import { C } from "@/design/tokens";
+
 gsap.registerPlugin(ScrollTrigger);
 
-const textDark = "hsl(22 43% 10%)";
-const textMuted = "hsl(27 9% 40%)";
-const accent = "#EA5404";
+const textDark = C.text;
+const textMuted = C.muted;
+const accent = C.orange;
 
 const STATEMENT =
   "A coliving community where founders, builders and creators live in the same tower, work on their own projects, and share dinners, sport and weekends.";
@@ -51,6 +53,10 @@ const IntroSection = () => {
             end: pin ? "+=140%" : "bottom 40%",
             scrub: 0.6,
             pin,
+            // The pin adds 140% of the viewport below this section. Measure it
+            // first, so every trigger further down (the heading animations)
+            // is placed after that space instead of firing early.
+            refreshPriority: 1,
           },
         });
         tl.to(label, { opacity: 1, y: 0, duration: 0.6 })
@@ -60,6 +66,10 @@ const IntroSection = () => {
             0.2,
           )
           .to(accents, { color: accent, duration: 0.8, stagger: 0.25 }, ">-0.4");
+        // Triggers further down were created before this one; re-sort and
+        // re-measure them now that the pin spacing exists.
+        ScrollTrigger.sort();
+        ScrollTrigger.refresh();
         return () => tl.scrollTrigger?.kill();
       };
       mm.add("(min-width: 768px)", () => build(true));
@@ -74,7 +84,7 @@ const IntroSection = () => {
       ref={sectionRef}
       id="about"
       className="py-24 md:py-0 md:min-h-screen px-8 md:px-12 flex flex-col items-center justify-center text-center"
-      style={{ backgroundColor: "hsl(48 47% 96%)" }}
+      style={{ backgroundColor: C.bg }}
     >
       <p data-label className="text-sm md:text-base" style={{ color: textMuted }}>
         ( What Builders Node is )

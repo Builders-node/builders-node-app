@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import type { Section } from '@/seo/landings';
 import { Img, type Photo } from './kit';
 import { Btn, H2, Label, PAD, R, Rows, Text } from './renew';
+import { C } from '@/design/tokens';
 
 /**
  * Pieces in the second reference style (bright colour card beside a photo,
@@ -9,7 +10,7 @@ import { Btn, H2, Label, PAD, R, Rows, Text } from './renew';
  * Renew palette and fonts so both styles read as one site.
  */
 
-export const SUN = '#E9D83E';
+export const SUN = C.sun;
 
 /** A rounded triangle, drawn soft and see-through over the hero photo. */
 function SoftShape() {

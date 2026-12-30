@@ -1,12 +1,13 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { C, T } from '@/design/tokens';
 
-const MONO = 'text-[12px] md:text-[13px] tracking-normal';
-const TEXT = '#26170F';
-const MUTED = '#6F655D';
-const LINE = 'rgba(38,23,15,0.12)';
-const ORANGE = '#EA5404';
+const MONO = T.label;
+const TEXT = C.text;
+const MUTED = C.muted;
+const LINE = C.line;
+const ORANGE = C.orange;
 
 /**
  * The guide's table of contents. The item for the section being read is

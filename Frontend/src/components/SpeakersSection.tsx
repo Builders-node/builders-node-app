@@ -7,6 +7,7 @@ import aubreyDeGreyImg from "@/assets/aubrey-de-grey.webp";
 import navalRavikantImg from "@/assets/naval-ravikant.webp";
 import balajiImg from "@/assets/balaji-srinivasan.webp";
 import brianArmstrongImg from "@/assets/brian-armstrong.webp";
+import { C } from '@/design/tokens';
 
 interface Speaker {
   name: string;
@@ -72,7 +73,7 @@ const SpeakersSection = () => {
   return (
     <section
       className="py-24 md:py-32 relative overflow-hidden"
-      style={{ backgroundColor: "hsl(48 47% 96%)", color: "hsl(22 43% 10%)" }}
+      style={{ backgroundColor: C.bg, color: C.text }}
     >
       {/* Subtle network pattern overlay */}
       <div

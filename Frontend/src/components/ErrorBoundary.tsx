@@ -1,4 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
+import { C } from '@/design/tokens';
 
 type Props = { children: ReactNode };
 type State = { failed: boolean };
@@ -54,7 +55,7 @@ export class ErrorBoundary extends Component<Props, State> {
             padding: '0 20px',
             border: 0,
             borderRadius: 999,
-            background: '#3A2116',
+            background: C.brown,
             color: '#fff',
             fontSize: 16,
             fontWeight: 600,

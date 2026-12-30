@@ -1,4 +1,5 @@
 import { useGsapTitle } from "@/hooks/useGsapTitle";
+import { C } from '@/design/tokens';
 
 /**
  * Where the tower is: a short orientation on Roatán and Próspera beside a map.
@@ -16,15 +17,15 @@ const MAP_SRC = `https://maps.google.com/maps?q=${DUNA_TOWER.lat},${DUNA_TOWER.l
 
 // The landing's own palette and type: light headings, muted body, the
 // same accent as everywhere else.
-const textDark = "hsl(22 43% 10%)";
-const textMuted = "hsl(27 9% 40%)";
-const borderLight = "hsl(22 43% 10% / 0.12)";
-const accent = "#EA5404";
+const textDark = C.text;
+const textMuted = C.muted;
+const borderLight = C.line;
+const accent = C.orange;
 
 const WhereYouLiveSection = () => {
   const titleRef = useGsapTitle<HTMLHeadingElement>();
   return (
-  <section id="location" className="py-24 md:py-32 px-8 md:px-12" style={{ backgroundColor: "hsl(48 47% 96%)" }}>
+  <section id="location" className="py-24 md:py-32 px-8 md:px-12" style={{ backgroundColor: C.bg }}>
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
       <div>
         <h2 ref={titleRef} className="text-4xl md:text-6xl font-normal tracking-[-0.025em] mb-8" style={{ color: textDark }}>

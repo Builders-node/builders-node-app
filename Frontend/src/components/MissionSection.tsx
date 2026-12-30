@@ -8,9 +8,10 @@ import govEfficiency from "@/assets/governance-efficiency.jpg";
 import govSupport from "@/assets/governance-support.jpg";
 import govSecurity from "@/assets/governance-security.jpg";
 import govAccess from "@/assets/governance-access.jpg";
+import { C } from '@/design/tokens';
 
-const textDark = "hsl(22 43% 10%)";
-const textMuted = "hsl(27 9% 40%)";
+const textDark = C.text;
+const textMuted = C.muted;
 
 const governanceItems = [
   { icon: FileText, title: "Start your business faster", desc: "Register and launch your business in as little as 40 minutes using Próspera's regulatory sandbox.\n\nNo complex bureaucracy - just a clear, streamlined path from idea to operation.", image: govClarity },
@@ -171,7 +172,7 @@ const MissionSection = ({
                 onClick={() => scroll("left")}
                 className="w-10 h-10 rounded-md flex items-center justify-center transition-all duration-300 hover:bg-[#3A2116] hover:text-white"
                 style={{
-                  backgroundColor: "hsl(46 27% 91%)",
+                  backgroundColor: C.band,
                   color: canScrollLeft ? textDark : "hsl(0 0% 80%)",
                   opacity: canScrollLeft ? 1 : 0.4,
                 }}
@@ -183,7 +184,7 @@ const MissionSection = ({
                 onClick={() => scroll("right")}
                 className="w-10 h-10 rounded-md flex items-center justify-center transition-all duration-300 hover:bg-[#3A2116] hover:text-white"
                 style={{
-                  backgroundColor: "hsl(46 27% 91%)",
+                  backgroundColor: C.band,
                   color: canScrollRight ? textDark : "hsl(0 0% 80%)",
                   opacity: canScrollRight ? 1 : 0.4,
                 }}
@@ -213,8 +214,8 @@ const MissionSection = ({
                 className="group relative rounded-[12px] overflow-hidden cursor-default flex flex-col justify-between flex-shrink-0"
                 style={{
                   background: i % 2 === 0
-                    ? "#3A2116"
-                    : "#EA5404",
+                    ? C.brown
+                    : C.orange,
                   width: "min(420px, 75vw)",
                   height: `${governanceCardHeight}px`,
                 }}
@@ -267,7 +268,7 @@ const MissionSection = ({
                 onClick={() => scroll2("left")}
                 className="w-10 h-10 rounded-md flex items-center justify-center transition-all duration-300 hover:bg-[#3A2116] hover:text-white"
                 style={{
-                  backgroundColor: "hsl(46 27% 91%)",
+                  backgroundColor: C.band,
                   color: canScroll2Left ? textDark : "hsl(0 0% 80%)",
                   opacity: canScroll2Left ? 1 : 0.4,
                 }}
@@ -279,7 +280,7 @@ const MissionSection = ({
                 onClick={() => scroll2("right")}
                 className="w-10 h-10 rounded-md flex items-center justify-center transition-all duration-300 hover:bg-[#3A2116] hover:text-white"
                 style={{
-                  backgroundColor: "hsl(46 27% 91%)",
+                  backgroundColor: C.band,
                   color: canScroll2Right ? textDark : "hsl(0 0% 80%)",
                   opacity: canScroll2Right ? 1 : 0.4,
                 }}
@@ -311,8 +312,8 @@ const MissionSection = ({
                 className={`group relative rounded-[12px] overflow-hidden flex flex-col justify-between flex-shrink-0 ${item.url ? 'cursor-pointer' : 'cursor-default'}`}
                 style={{
                   background: i % 2 === 0
-                    ? "#3A2116"
-                    : "#EA5404",
+                    ? C.brown
+                    : C.orange,
                   width: "min(420px, 75vw)",
                   height: "520px",
                 }}

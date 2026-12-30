@@ -15,6 +15,7 @@ import advTennis from "@/assets/adv-tennis.webp";
 import advMeals from "@/assets/apply-food.webp";
 import advFitness from "@/assets/adv-fitness.webp";
 import advWorkshops from "@/assets/gallery-5.webp";
+import { C } from '@/design/tokens';
 
 const advantages = [
   { num: "/01", icon: Building2, title: "Duna Tower Service Room", tags: "ACCOMMODATION, PREMIUM", image: advRoom, description: "Fully furnished rooms designed for comfort and focus.\nLive in a space that supports both rest and productivity." },
@@ -31,9 +32,9 @@ const advantages = [
   { num: "/11", icon: Sparkles, title: "Cleaning Service", tags: "HOUSEKEEPING, MAINTENANCE", image: advRoom, description: "Regular housekeeping and cleaning services included with your stay. Focus on your work while we handle the upkeep of your living space." },
 ];
 
-const textDark = "hsl(22 43% 10%)";
-const textMuted = "hsl(27 9% 40%)";
-const borderLight = "hsl(22 43% 10% / 0.12)";
+const textDark = C.text;
+const textMuted = C.muted;
+const borderLight = C.line;
 
 type AdvantagesSectionProps = {
   /**
@@ -103,11 +104,11 @@ const AdvantagesSection = ({ only, rename }: AdvantagesSectionProps = {}) => {
                     </span>
                     <Icon
                       className="w-5 h-5 transition-colors duration-300 hidden md:block"
-                      style={{ color: isOpen ? "#EA5404" : "hsl(0 0% 30%)" }}
+                      style={{ color: isOpen ? C.orange : "hsl(0 0% 30%)" }}
                     />
                     <h3
                       className="text-xl md:text-2xl font-light transition-colors duration-300"
-                      style={{ color: isOpen ? "#EA5404" : textDark }}
+                      style={{ color: isOpen ? C.orange : textDark }}
                     >
                       {item.title}
                     </h3>

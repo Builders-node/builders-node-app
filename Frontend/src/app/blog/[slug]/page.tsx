@@ -13,6 +13,8 @@ import { BLOG, SITE_ORIGIN, blogPostData, blogPostMetadata } from '@/seo/site';
 import { LinkGrid } from '../../_components/LandingPage';
 import { AUDIENCE_LINKS, COMPARE_LINKS, COUNTRY_LINKS, GLOSSARY_LINKS } from '@/seo/links';
 import '../blog.css';
+import { Button } from '@/design/ui';
+import { C } from '@/design/tokens';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -30,16 +32,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 function ApplyCard() {
   return (
-    <div className="rounded-[12px] p-6" style={{ background: '#3A2116', color: '#fff' }}>
+    <div className="rounded-[12px] p-6" style={{ background: C.brown, color: C.white }}>
       <p className="text-lg font-light leading-snug">Coliving in Próspera for $999/month</p>
       <p className="mt-2 text-sm font-light opacity-90">Your own apartment, coworking, pool and gym. Stays of 1+ month.</p>
-      <Link
-        href="/apply"
-        className="mt-5 inline-block rounded-md px-5 py-2.5 text-[11px] tracking-normal font-normal transition-transform hover:scale-105"
-        style={{ backgroundColor: 'hsl(22 43% 10%)', color: '#fff' }}
-      >
-        Apply
-      </Link>
+      <Button href="/apply" size="sm" className="mt-5">Apply</Button>
     </div>
   );
 }

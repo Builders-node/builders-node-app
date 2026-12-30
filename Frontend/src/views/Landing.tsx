@@ -17,6 +17,7 @@ import WeekSection from '@/components/WeekSection';
 import { GuideCta } from '@/sites/ca/components/GuideCta';
 import { ApplyNavProvider, AccountNavProvider } from '@/lib/applyNav';
 import type { PageId } from '../data/dashboard';
+import { C } from '@/design/tokens';
 
 /** Tweets the main landing leaves out; the CA site shows them all. */
 const MAIN_HIDDEN_TWEETS = ['@anna9vakh', '@techno0ptimist', '@erickbrimen', '@aubreydegrey', '@ThatMrE'];
@@ -46,7 +47,7 @@ export function Landing({ setActivePage, currentUserId }: LandingProps) {
           openAffiliate: () => setActivePage('affiliate'),
         }}
       >
-      <div className="landing-root min-h-screen" style={{ backgroundColor: 'hsl(48 47% 96%)', color: 'hsl(22 43% 10%)' }}>
+      <div className="landing-root min-h-screen" style={{ backgroundColor: C.bg, color: C.text }}>
         <Navbar />
         <HeroSection />
         <GuideCta

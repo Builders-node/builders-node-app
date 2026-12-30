@@ -1,6 +1,7 @@
-const textDark = "hsl(22 43% 10%)";
-const textMuted = "hsl(27 9% 40%)";
-const borderLight = "hsl(22 43% 10% / 0.12)";
+import { C } from '@/design/tokens';
+const textDark = C.text;
+const textMuted = C.muted;
+const borderLight = C.line;
 
 const items = [
   { num: "/01", title: "We build a community" },
@@ -10,7 +11,7 @@ const items = [
 
 const CommunitySection = () => {
   return (
-    <section className="py-24 md:py-32 px-8 md:px-12" style={{ backgroundColor: "hsl(48 47% 96%)" }}>
+    <section className="py-24 md:py-32 px-8 md:px-12" style={{ backgroundColor: C.bg }}>
       <div className="space-y-0">
         {items.map((item, i) => (
           <div

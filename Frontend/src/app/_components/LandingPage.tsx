@@ -8,8 +8,10 @@ import { colors } from '../blog/_components/format';
 import { KIND_META, landingPath, type Landing } from '@/seo/landings';
 import { GUIDE_LINKS, HUBS, type SiteLink } from '@/seo/links';
 import { contentPageData, contentPageMetadata } from '@/seo/site';
+import { Button } from '@/design/ui';
+import { C } from '@/design/tokens';
 
-const gradient = '#3A2116';
+const gradient = C.brown;
 
 export function landingMetadata(page: Landing): Metadata {
   return contentPageMetadata({ path: landingPath(page), title: page.title, description: page.description, image: page.cover });
@@ -88,20 +90,8 @@ export function LandingPage({ page }: { page: Landing }) {
               <h1 className="mt-4 text-4xl sm:text-5xl md:text-6xl font-normal tracking-[-0.025em] leading-[1.05]">{page.h1}</h1>
               <p className="mt-6 text-lg md:text-xl font-light leading-relaxed max-w-3xl" style={{ color: colors.muted }}>{page.intro}</p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link
-                  href="/apply"
-                  className="rounded-md px-7 py-3.5 text-xs tracking-normal font-normal text-white transition-transform hover:scale-105"
-                  style={{ backgroundColor: '#EA5404' }}
-                >
-                  Apply
-                </Link>
-                <Link
-                  href={hub.href}
-                  className="rounded-md px-7 py-3.5 text-xs tracking-normal font-normal border transition-colors hover:bg-white"
-                  style={{ borderColor: colors.border, color: colors.text }}
-                >
-                  {hub.label}
-                </Link>
+                <Button href="/apply" size="lg">Apply</Button>
+                <Button href={hub.href} size="lg" variant="secondary">{hub.label}</Button>
               </div>
             </div>
             <img
@@ -178,13 +168,7 @@ export function LandingPage({ page }: { page: Landing }) {
                 <div className="rounded-[12px] p-6" style={{ background: gradient, color: '#fff' }}>
                   <p className="text-lg font-light leading-snug">Coliving in Próspera for $999/month</p>
                   <p className="mt-2 text-sm font-light opacity-90">Your own apartment, coworking, pool and gym. Stays of 1+ month.</p>
-                  <Link
-                    href="/apply"
-                    className="mt-5 inline-block rounded-md px-5 py-2.5 text-[11px] tracking-normal font-normal transition-transform hover:scale-105"
-                    style={{ backgroundColor: 'hsl(22 43% 10%)', color: '#fff' }}
-                  >
-                    Apply
-                  </Link>
+                  <Button href="/apply" size="sm" variant="light" className="mt-5">Apply</Button>
                 </div>
                 <nav aria-label="Related pages">
                   <p className="text-xs tracking-normal font-normal" style={{ color: colors.muted }}>Related</p>

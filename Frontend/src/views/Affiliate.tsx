@@ -12,16 +12,18 @@ import { useGsapTitle } from '@/hooks/useGsapTitle';
 import { TELEGRAM_COMMUNITY_URL } from '@/lib/telegram';
 import heroImage from '@/assets/gallery-9.webp';
 import type { PageId } from '../data/dashboard';
+import { Button } from '@/design/ui';
+import { C } from '@/design/tokens';
 
 type AffiliateProps = {
   setActivePage: (page: PageId) => void;
   currentUserId?: string | null;
 };
 
-const textDark = 'hsl(22 43% 10%)';
-const textMuted = 'hsl(27 9% 40%)';
-const borderLight = 'hsl(22 43% 10% / 0.12)';
-const accent = '#EA5404';
+const textDark = C.text;
+const textMuted = C.muted;
+const borderLight = C.line;
+const accent = C.orange;
 
 /**
  * Stamped on any account created from this page.
@@ -157,7 +159,7 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
             openAffiliate: scrollToForm,
           }}
         >
-          <div className="landing-root min-h-screen" style={{ backgroundColor: 'hsl(48 47% 96%)', color: textDark }}>
+          <div className="landing-root min-h-screen" style={{ backgroundColor: C.bg, color: textDark }}>
             {/* The site navbar, as on every other page. */}
             <Navbar standalone />
             <div style={{ height: 76 }} aria-hidden="true" />
@@ -168,7 +170,7 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
             <section className="px-4 md:px-6 pt-16 md:pt-24 pb-16">
               <div className="px-4 md:px-6 text-center">
                 <div className="mx-auto max-w-5xl">
-                  <p className="text-xs tracking-normal font-normal mb-6" style={{ color: '#26170F' }}>
+                  <p className="text-xs tracking-normal font-normal mb-6" style={{ color: C.text }}>
                     Affiliate programme
                   </p>
                   {/* Not rendered until the payout is known — see titleRef. */}
@@ -198,22 +200,12 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
                       form below is for the payout, not for access — which is
                       why it sits second rather than competing here. */}
                   <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-                    <button
-                      type="button"
-                      onClick={getMyLink}
-                      className="inline-flex items-center justify-center rounded-md px-8 py-4 text-xs tracking-normal font-normal transition-all duration-300 hover:scale-105 cursor-pointer"
-                      style={{ backgroundColor: accent, color: '#fff', border: 'none' }}
-                    >
+                    <Button onClick={getMyLink} size="lg">
                       {currentUserId ? 'Open my affiliate page' : 'Sign up & get my link'}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={scrollToTerms}
-                      className="inline-flex items-center justify-center rounded-md px-8 py-4 text-xs tracking-normal font-normal transition-all duration-300 hover:scale-105 cursor-pointer bg-transparent hover:bg-white"
-                      style={{ border: '1px solid hsl(22 43% 10% / 0.25)', color: textDark }}
-                    >
+                    </Button>
+                    <Button onClick={scrollToTerms} size="lg" variant="secondary">
                       How it works
-                    </button>
+                    </Button>
                   </div>
                   <p className="mt-4 text-sm" style={{ color: textMuted }}>
                     {currentUserId ? (
@@ -271,7 +263,7 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
                 {steps.map((step) => {
                   const Icon = step.icon;
                   return (
-                    <div key={step.title} className="p-7 md:p-8" style={{ backgroundColor: 'hsl(48 47% 96%)' }}>
+                    <div key={step.title} className="p-7 md:p-8" style={{ backgroundColor: C.bg }}>
                       <div className="flex items-center gap-3 mb-5">
                         <span className="text-xs tracking-[0.15em]" style={{ color: textMuted }}>
                           {step.num}
@@ -292,7 +284,7 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
 
             {/* The terms, stated once and plainly */}
             <section className="px-8 md:px-12 py-20 md:py-28">
-              <div className="rounded-sm p-10 md:p-16" style={{ background: '#3A2116' }}>
+              <div className="rounded-sm p-10 md:p-16" style={{ background: C.brown }}>
                 <p className="text-xs tracking-normal mb-5" style={{ color: 'hsl(0 0% 100% / 0.65)' }}>
                   The terms
                 </p>
@@ -370,7 +362,7 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
                           </span>
                           <h3
                             className="text-lg md:text-xl font-light transition-colors duration-300"
-                            style={{ color: isOpen ? '#EA5404' : textDark }}
+                            style={{ color: isOpen ? C.orange : textDark }}
                           >
                             {faq.q}
                           </h3>
@@ -406,14 +398,9 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
                   Create an account and your affiliate page is right there — link, code, and a running count of
                   everyone who joined through you. No application, no waiting.
                 </p>
-                <button
-                  type="button"
-                  onClick={getMyLink}
-                  className="mt-9 inline-flex items-center justify-center rounded-md px-8 py-4 text-xs tracking-normal font-normal transition-all duration-300 hover:scale-105 cursor-pointer"
-                  style={{ backgroundColor: accent, color: '#fff', border: 'none' }}
-                >
+                <Button onClick={getMyLink} size="lg" className="mt-9">
                   {currentUserId ? 'Open my affiliate page' : 'Sign up & get my link'}
-                </button>
+                </Button>
                 <p className="mt-6 text-sm" style={{ color: textMuted }}>
                   Questions first?{' '}
                   <a href={TELEGRAM_COMMUNITY_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2" style={{ color: textDark }}>

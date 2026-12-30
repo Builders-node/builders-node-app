@@ -1,6 +1,7 @@
 import { useGsapTitle } from "@/hooks/useGsapTitle";
 import { HeroVideo } from "@/components/HeroVideo";
 import { useApplyNav } from "@/lib/applyNav";
+import { Button } from "@/design/ui";
 
 const HeroSection = () => {
   const openApply = useApplyNav();
@@ -18,7 +19,7 @@ const HeroSection = () => {
 
       {/* Main content — centered */}
       <div className="relative z-10 w-full px-6 md:px-12 flex flex-col items-center text-center gap-6">
-        <h1 ref={titleRef} className="text-4xl sm:text-5xl md:text-6xl lg:text-[5.5rem] font-light leading-[1.05] text-white max-w-6xl tracking-tight">
+        <h1 ref={titleRef} className="text-4xl sm:text-5xl md:text-6xl lg:text-[5.5rem] font-normal leading-[1.02] text-white max-w-6xl tracking-[-0.035em]">
           Coliving in Próspera
         </h1>
         <p className="text-base md:text-lg text-white/70 max-w-xl leading-relaxed">
@@ -28,23 +29,18 @@ const HeroSection = () => {
             for the visitor who wants to read first. It scrolls to the guide
             form just below the hero. */}
         <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
-          <button
-            onClick={openApply}
-            className="text-white text-xs tracking-normal font-normal rounded-md px-6 py-3 transition-all duration-300 hover:scale-105 cursor-pointer border-none"
-            style={{ backgroundColor: "#EA5404" }}
-          >
+          <Button onClick={openApply} size="lg">
             Apply now
-          </button>
-          <button
-            type="button"
+          </Button>
+          <Button
+            variant="onDark"
+            size="lg"
             onClick={() =>
               document.querySelector<HTMLElement>("[data-guide-cta]")?.scrollIntoView({ behavior: "smooth", block: "start" })
             }
-            className="text-xs tracking-normal font-normal rounded-md px-6 py-3 border border-white/40 bg-white/5 backdrop-blur-sm transition-all duration-300 hover:scale-105 hover:bg-white/10 cursor-pointer"
-            style={{ color: "#fff" }}
           >
             Get guide
-          </button>
+          </Button>
         </div>
       </div>
     </section>

@@ -4,6 +4,8 @@ import { ArrowRight } from 'lucide-react';
 import { INCLUDED, type Landing, type Section } from '@/seo/landings';
 import type { SiteLink } from '@/seo/links';
 import { Img, P, type Photo } from './kit';
+import { C, PAD as TOKEN_PAD, T } from '@/design/tokens';
+import { Button, Eyebrow } from '@/design/ui';
 
 /**
  * The look of the coliving pages: a warm cream page, brown-black text,
@@ -11,42 +13,21 @@ import { Img, P, type Photo } from './kit';
  * buttons and square photos, thin rules between rows.
  */
 
-export const R = {
-  bg: '#FAF8F1',
-  band: '#EFECE2',
-  text: '#26170F',
-  muted: '#6F655D',
-  line: 'rgba(38, 23, 15, 0.12)',
-  brown: '#3A2116',
-  orange: '#EA5404',
-  blue: '#CDD6F6',
-  sage: '#DCDACB',
-  white: '#FFFFFF',
-};
-
-export const PAD = 'px-6 md:px-12 lg:px-16';
-export const MONO = 'text-[12px] md:text-[13px] tracking-normal';
-export const H2 = 'text-3xl md:text-[2.6rem] font-normal tracking-[-0.025em] leading-[1.1]';
-export const TEXT = 'text-[15px] md:text-base leading-relaxed';
+/** Kept as aliases so the coliving templates read the shared tokens. */
+export const R = C;
+export const PAD = TOKEN_PAD;
+export const MONO = T.label;
+export const H2 = T.h2;
+export const TEXT = T.body;
 
 export function Label({ children, color = R.muted, className = '' }: { children: ReactNode; color?: string; className?: string }) {
-  return <p className={`m-0 ${MONO} ${className}`} style={{ color }}>{children}</p>;
+  return <Eyebrow color={color} className={className}>{children}</Eyebrow>;
 }
 
-export function Btn({ href = '/apply', children, variant = 'dark' }: { href?: string; children: ReactNode; variant?: 'dark' | 'light' | 'outline' | 'line' }) {
-  const style =
-    variant === 'dark'
-      ? { backgroundColor: R.orange, color: R.white }
-      : variant === 'light'
-        ? { backgroundColor: R.white, color: R.text }
-        : variant === 'line'
-          ? { border: `1px solid ${R.text}`, color: R.text }
-          : { border: '1px solid rgba(255,255,255,0.6)', color: R.white };
-  return (
-    <Link href={href} className={`inline-flex items-center justify-center rounded-md px-5 py-3.5 ${MONO} transition-opacity hover:opacity-85`} style={style}>
-      {children}
-    </Link>
-  );
+const BTN_VARIANT = { dark: 'primary', light: 'light', outline: 'onDark', line: 'secondary' } as const;
+
+export function Btn({ href = '/apply', children, variant = 'dark' }: { href?: string; children: ReactNode; variant?: keyof typeof BTN_VARIANT }) {
+  return <Button href={href} variant={BTN_VARIANT[variant]} size="lg">{children}</Button>;
 }
 
 export function Text({ section, color = R.muted, className = '' }: { section: Pick<Section, 'p'>; color?: string; className?: string }) {
@@ -252,7 +233,7 @@ export function RenewFaq({ page }: { page: Landing }) {
 
 export function RenewLinks({ links, title = 'Keep exploring' }: { links: SiteLink[]; title?: string }) {
   return (
-    <section className={`${PAD} py-16 border-t`} style={{ borderColor: R.line }} aria-label={title}>
+    <section className={`${PAD} py-16`} aria-label={title}>
       <Label>{title}</Label>
       <ul className="mt-6 list-none p-0 m-0 grid sm:grid-cols-2 lg:grid-cols-3 border-t" style={{ borderColor: R.line }}>
         {links.map((l) => (

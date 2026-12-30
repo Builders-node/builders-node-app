@@ -1,10 +1,11 @@
-import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { colors } from '../blog/_components/format';
+import { Button, buttonClass } from '@/design/ui';
+import { C } from '@/design/tokens';
 
 /** Shared pieces for the landing-style pages (About, coliving pages). */
 
-export const DARK_PANEL = '#3A2116';
+export const DARK_PANEL = C.brown;
 
 export const STATS = [
   { value: '$999', label: 'a month, private apartment included' },
@@ -13,8 +14,8 @@ export const STATS = [
   { value: '40 min', label: 'to register a company in Próspera' },
 ];
 
-export const PILL =
-  'inline-flex items-center justify-center rounded-md px-8 py-4 text-xs tracking-normal font-normal transition-all duration-300 hover:scale-105';
+/** @deprecated use <Button> from '@/design/ui'. */
+export const PILL = buttonClass({ size: 'lg' });
 
 export const H2 = 'text-4xl md:text-6xl font-normal tracking-[-0.025em] leading-[1.05]';
 
@@ -59,16 +60,8 @@ export function PhotoHero({
             {intro}
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <Link
-              href="/apply"
-              className={`${PILL} text-white`}
-              style={{ backgroundColor: colors.accent }}
-            >
-              Apply
-            </Link>
-            <Link href={secondary.href} className={`${PILL} border text-white hover:bg-white hover:text-black`} style={{ borderColor: 'hsl(0 0% 100% / 0.5)' }}>
-              {secondary.label}
-            </Link>
+            <Button href="/apply" size="lg">Apply</Button>
+            <Button href={secondary.href} size="lg" variant="onDark">{secondary.label}</Button>
           </div>
         </div>
       </div>

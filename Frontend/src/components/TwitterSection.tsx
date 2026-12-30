@@ -1,5 +1,6 @@
 import { ExternalLink } from "lucide-react";
 import { useGsapTitle } from "@/hooks/useGsapTitle";
+import { C } from '@/design/tokens';
 
 interface Tweet {
   name: string;
@@ -138,7 +139,7 @@ const TweetCard = ({ tweet }: { tweet: Tweet }) => (
     rel="noopener noreferrer"
     className="block rounded-[12px] p-6 transition-all duration-300 hover:-translate-y-1"
     style={{
-      backgroundColor: "hsl(46 27% 91%)",
+      backgroundColor: C.band,
     }}
   >
     <div className="flex items-start gap-3 mb-4">
@@ -151,10 +152,10 @@ const TweetCard = ({ tweet }: { tweet: Tweet }) => (
         }}
       />
       <div className="min-w-0 flex-1">
-        <p className="font-semibold text-sm leading-tight truncate" style={{ color: "hsl(22 43% 10%)" }}>
+        <p className="font-semibold text-sm leading-tight truncate" style={{ color: C.text }}>
           {tweet.name}
         </p>
-        <p className="text-xs mt-0.5" style={{ color: "hsl(27 9% 40%)" }}>
+        <p className="text-xs mt-0.5" style={{ color: C.muted }}>
           {tweet.handle}
         </p>
       </div>
@@ -179,7 +180,7 @@ const TweetCard = ({ tweet }: { tweet: Tweet }) => (
 
     <div
       className="flex items-center gap-2 mt-4 pt-4 text-xs tracking-normal"
-      style={{ color: "hsl(27 9% 40%)", borderTop: "1px solid hsl(22 43% 10% / 0.08)" }}
+      style={{ color: C.muted, borderTop: "1px solid hsl(22 43% 10% / 0.08)" }}
     >
       <span>{tweet.date}</span>
       <span style={{ color: "hsl(22 43% 10% / 0.2)" }}>·</span>
@@ -197,19 +198,19 @@ const TwitterSection = ({ hide = [] }: { hide?: string[] } = {}) => {
     <section className="py-24 md:py-32">
       {/* Header */}
       <div className="px-8 md:px-12 mb-16">
-        <p className="text-xs tracking-normal mb-4" style={{ color: "hsl(27 9% 40%)" }}>
+        <p className="text-xs tracking-normal mb-4" style={{ color: C.muted }}>
           Community
         </p>
         <h2
           ref={titleRef}
           className="text-4xl md:text-6xl font-normal tracking-[-0.025em] mb-5"
-          style={{ color: "hsl(22 43% 10%)" }}
+          style={{ color: C.text }}
         >
           What People Are Saying
         </h2>
         <p
           className="text-base md:text-lg font-light max-w-lg"
-          style={{ color: "hsl(27 9% 40%)" }}
+          style={{ color: C.muted }}
         >
           Voices from founders, investors, and builders who've experienced Próspera and the Builders Node community.
         </p>

@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { SiteChrome } from './_components/SiteChrome';
 import { LinkGrid } from './_components/LandingPage';
 import { colors } from './blog/_components/format';
 import { AUDIENCE_LINKS, GUIDE_LINKS } from '@/seo/links';
+import { Button } from '@/design/ui';
 
 export const metadata: Metadata = {
   title: 'Page not found — Builders Node',
@@ -22,20 +22,8 @@ export default function NotFound() {
             The link may be old or mistyped. Try one of these instead.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              href="/"
-              className="rounded-md px-7 py-3.5 text-xs tracking-normal font-normal text-white transition-transform hover:scale-105"
-              style={{ backgroundColor: '#EA5404' }}
-            >
-              Go to the homepage
-            </Link>
-            <Link
-              href="/blog"
-              className="rounded-md px-7 py-3.5 text-xs tracking-normal font-normal border transition-colors hover:bg-white"
-              style={{ borderColor: colors.border, color: colors.text }}
-            >
-              Read the blog
-            </Link>
+            <Button href="/" size="lg">Go to the homepage</Button>
+            <Button href="/blog" size="lg" variant="secondary">Read the blog</Button>
           </div>
         </section>
         <LinkGrid title="Popular pages" links={[{ label: 'Pricing', href: '/pricing' }, { label: 'About', href: '/about' }, { label: 'Apply', href: '/apply' }, ...GUIDE_LINKS, ...AUDIENCE_LINKS.slice(0, 3)]} />

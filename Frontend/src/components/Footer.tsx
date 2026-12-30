@@ -1,12 +1,14 @@
 import { inAppClick, useAccountNav, useApplyNav } from "@/lib/applyNav";
 import { Mail, ArrowUpRight } from "lucide-react";
 import logo from "@/assets/logo.svg";
+import { C, T } from "@/design/tokens";
+import { Button, Chip, Eyebrow } from "@/design/ui";
 import { OPEN_CONSENT_EVENT } from "@/app/_components/ConsentBanner";
 import { AUDIENCE_LINKS, COMPARE_LINKS, COUNTRY_LINKS, GLOSSARY_LINKS, GUIDE_LINKS, HUBS, type SiteLink } from "@/seo/links";
 
 const textWhite = "hsl(0 0% 100%)";
 /** The hero card yellow, reused for the closing panel and the wordmark. */
-const SUN = "#E9D83E";
+const SUN = C.sun;
 const textWhiteMuted = "hsl(0 0% 100% / 0.6)";
 const borderWhite = "hsl(0 0% 100% / 0.2)";
 
@@ -36,9 +38,9 @@ type FooterProps = {
 function FooterColumn({ title, links }: { title: string; links: SiteLink[] }) {
   return (
     <div>
-      <h4 className="text-[11px] tracking-normal mb-4" style={{ color: textWhiteMuted }}>
+      <Eyebrow as="h4" color={textWhiteMuted} className="mb-4">
         {title}
-      </h4>
+      </Eyebrow>
       <ul className="space-y-3 list-none p-0 m-0">
         {links.map((link) => (
           <li key={link.href}>
@@ -64,45 +66,32 @@ const Footer = ({ showEvents = true, comeBuild = true, seoLinks = true }: Footer
         className="relative overflow-hidden px-8 md:px-12 py-28 md:py-40 flex flex-col items-center text-center"
         style={{
           backgroundColor: SUN,
-          color: "#26170F",
+          color: C.text,
           backgroundImage: "radial-gradient(rgba(58,33,22,0.14) 1.2px, transparent 1.2px)",
           backgroundSize: "26px 26px",
         }}
       >
-        <span className="rounded-md px-3 py-1.5 text-[12px]" style={{ backgroundColor: "#3A2116", color: SUN }}>
-          Get in touch
-        </span>
+        <Chip>Get in touch</Chip>
         <h2
           id="come-build"
-          className="mt-7 text-5xl md:text-7xl font-normal tracking-[-0.035em] leading-[1.02] [text-wrap:balance]"
+          className={`mt-7 mb-0 ${T.display} [text-wrap:balance]`}
         >
           Come build with us.
         </h2>
         <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-          <button
-            type="button"
-            onClick={openApply}
-            className="text-sm font-normal rounded-md px-7 py-3.5 transition-transform duration-300 hover:scale-105 cursor-pointer border-none"
-            style={{ backgroundColor: "#EA5404", color: textWhite }}
-          >
+          <Button onClick={openApply} size="lg">
             Apply
-          </button>
+          </Button>
           {WHATSAPP_URL ? (
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm font-normal rounded-md px-7 py-3.5 border transition-colors duration-300 hover:bg-[#3A2116] hover:text-[#E9D83E]"
-              style={{ borderColor: "#3A2116" }}
-            >
+            <Button href={WHATSAPP_URL} target="_blank" variant="secondary" size="lg">
               Chat on WhatsApp
-            </a>
+            </Button>
           ) : null}
         </div>
         <a
           href={`mailto:${CONTACT_EMAIL}`}
           className="inline-block mt-8 text-sm border-b pb-0.5 transition-opacity hover:opacity-70"
-          style={{ borderColor: "#3A2116" }}
+          style={{ borderColor: C.brown }}
         >
           {CONTACT_EMAIL}
         </a>
@@ -111,7 +100,7 @@ const Footer = ({ showEvents = true, comeBuild = true, seoLinks = true }: Footer
     <footer
       id="contact"
       className="px-8 md:px-12 pt-20 pb-10"
-      style={{ background: "#3A2116" }}
+      style={{ background: C.brown }}
     >
       <div>
         {/* "Come build with us." sits in its own yellow panel above the footer. */}
@@ -171,9 +160,7 @@ const Footer = ({ showEvents = true, comeBuild = true, seoLinks = true }: Footer
           ) : null}
 
           <div>
-            <h4 className="text-[11px] tracking-normal mb-4" style={{ color: textWhiteMuted }}>
-              Builders Node
-            </h4>
+            <Eyebrow as="h4" color={textWhiteMuted} className="mb-4">Builders Node</Eyebrow>
             <div className="space-y-3">
               {[
                 // From the root, so they work from the blog and /affiliate too.
@@ -234,9 +221,7 @@ const Footer = ({ showEvents = true, comeBuild = true, seoLinks = true }: Footer
               </button>
             </div>
 
-            <h4 className="text-[11px] tracking-normal mt-10 mb-4" style={{ color: textWhiteMuted }}>
-              Social
-            </h4>
+            <Eyebrow as="h4" color={textWhiteMuted} className="mt-10 mb-4">Social</Eyebrow>
             <div className="space-y-3">
               {socialLinks.map((link) => (
                 <a

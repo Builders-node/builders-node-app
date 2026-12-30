@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { colors } from '../../blog/_components/format';
 import { CompanySections } from '../CompanySections';
-import { H2, Marker, PILL } from '../landingKit';
+import { H2, Marker } from '../landingKit';
 import { INCLUDED, type Landing, type Section } from '@/seo/landings';
 import pool from '@/assets/life/pool.webp';
 import dinner from '@/assets/life/community-dinner.webp';
@@ -21,6 +21,8 @@ import wed from '@/assets/week/wed.webp';
 import thu from '@/assets/week/thu.webp';
 import fri from '@/assets/week/fri.webp';
 import sat from '@/assets/week/sat.webp';
+import { Button } from '@/design/ui';
+import { C } from '@/design/tokens';
 
 /** Shared pieces for the coliving layouts in ./layouts.tsx. */
 
@@ -68,25 +70,17 @@ export const pad2 = (n: number) => String(n).padStart(2, '0');
 
 export function ApplyButton({ label = 'Apply', className = '' }: { label?: string; className?: string }) {
   return (
-    <Link
-      href="/apply"
-      className={`${PILL} text-white ${className}`}
-      style={{ backgroundColor: colors.accent }}
-    >
+    <Button href="/apply" size="lg" className={className}>
       {label}
-    </Link>
+    </Button>
   );
 }
 
 export function GhostButton({ href, label, light = false }: { href: string; label: string; light?: boolean }) {
   return (
-    <Link
-      href={href}
-      className={`${PILL} border ${light ? 'text-white border-white/40 bg-white/5 backdrop-blur-sm hover:bg-white/10' : 'hover:bg-white'}`}
-      style={light ? undefined : { borderColor: colors.border, color: colors.text }}
-    >
+    <Button href={href} size="lg" variant={light ? 'onDark' : 'secondary'}>
       {label}
-    </Link>
+    </Button>
   );
 }
 
@@ -224,16 +218,12 @@ export function CtaBand({ text }: { text: string }) {
     <section className="px-4 md:px-6 py-10">
       <div
         className="rounded-[12px] px-8 md:px-12 py-12 md:py-16 flex flex-col md:flex-row md:items-center md:justify-between gap-8 text-white"
-        style={{ background: '#3A2116' }}
+        style={{ background: C.brown }}
       >
         <p className="m-0 max-w-2xl text-3xl md:text-5xl font-normal tracking-[-0.025em] leading-[1.1]">{text}</p>
-        <Link
-          href="/apply"
-          className={`${PILL} shrink-0 text-white`}
-          style={{ backgroundColor: colors.text }}
-        >
+        <Button href="/apply" size="lg" className="shrink-0">
           Apply
-        </Link>
+        </Button>
       </div>
     </section>
   );

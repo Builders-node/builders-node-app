@@ -8,6 +8,7 @@ import wed from "@/assets/week/wed.webp";
 import thu from "@/assets/week/thu.webp";
 import fri from "@/assets/week/fri.webp";
 import sat from "@/assets/week/sat.webp";
+import { C } from '@/design/tokens';
 
 /** One moment per day. Photos are our own, picked to match each line. */
 const DAYS = [
@@ -19,7 +20,7 @@ const DAYS = [
   { day: "Sat", moment: "Dive trip", image: sat },
 ];
 
-const textDark = "hsl(22 43% 10%)";
+const textDark = C.text;
 
 /**
  * A week at Builders Node — a row of days to scroll through, in the same
@@ -54,7 +55,7 @@ const WeekSection = () => {
   };
 
   const arrow = (enabled: boolean) => ({
-    backgroundColor: "hsl(46 27% 91%)",
+    backgroundColor: C.band,
     color: enabled ? textDark : "hsl(0 0% 80%)",
     opacity: enabled ? 1 : 0.4,
   });
@@ -101,7 +102,7 @@ const WeekSection = () => {
             <div className="rounded-[12px] overflow-hidden aspect-[3/4]">
               <img src={item.image} alt={item.moment} loading="lazy" decoding="async" className="w-full h-full object-cover" />
             </div>
-            <p className="mt-5 text-[11px] tracking-normal" style={{ color: "#EA5404" }}>
+            <p className="mt-5 text-[11px] tracking-normal" style={{ color: C.orange }}>
               {item.day}
             </p>
             <p className="mt-2 text-xl md:text-2xl font-light" style={{ color: textDark }}>

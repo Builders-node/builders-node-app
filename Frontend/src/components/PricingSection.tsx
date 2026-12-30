@@ -7,6 +7,7 @@ import apartment from "@/assets/pricing/apartment.webp";
 import seaViewRoom from "@/assets/adv-room.jpg";
 import coworking from "@/assets/pricing/coworking.jpg";
 import pool from "@/assets/pricing/pool.avif";
+import { C } from '@/design/tokens';
 
 type Photo = { src: string; alt: string };
 
@@ -49,16 +50,16 @@ const PLANS: Plan[] = [
 
 // The landing's own palette and type — light headings, muted body,
 // tracked labels and buttons — rather than the mock-up's heavier weights.
-const textDark = "hsl(22 43% 10%)";
-const textMuted = "hsl(27 9% 40%)";
-const accent = "#EA5404";
+const textDark = C.text;
+const textMuted = C.muted;
+const accent = C.orange;
 
 const PricingSection = () => {
   const openApply = useApplyNav();
   const [gallery, setGallery] = useState<{ plan: Plan; index: number } | null>(null);
 
   return (
-    <section id="pricing" className="py-24 md:py-32 px-8 md:px-12" style={{ backgroundColor: "hsl(48 47% 96%)" }}>
+    <section id="pricing" className="py-24 md:py-32 px-8 md:px-12" style={{ backgroundColor: C.bg }}>
       {/* One plan, across the full width. */}
       <div className="grid grid-cols-1 gap-6">
         {PLANS.map((plan) => (

@@ -15,6 +15,7 @@ import { apiRequest } from '../lib/api';
 import { goToApplyThanks } from '../lib/applyThanks';
 import { useStartingPrice } from '../lib/membership-plans';
 import type { PageId } from '../data/dashboard';
+import { C } from '@/design/tokens';
 
 type ApplyProps = {
   currentUserId: string | null;
@@ -74,7 +75,7 @@ export function Apply({ currentUserId, setActivePage, setCurrentUserId, setCurre
           openAffiliate: () => setActivePage('affiliate'),
         }}
       >
-      <div className="landing-root" style={{ minHeight: '100vh', backgroundColor: 'hsl(48 47% 96%)', color: 'hsl(22 43% 10%)' }}>
+      <div className="landing-root" style={{ minHeight: '100vh', backgroundColor: C.bg, color: C.text }}>
         {/* The site navbar, as on every other page. */}
         <Navbar standalone />
         <div style={{ height: 76 }} aria-hidden="true" />
@@ -82,7 +83,7 @@ export function Apply({ currentUserId, setActivePage, setCurrentUserId, setCurre
         <main className="px-8 md:px-12 pb-28 pt-10 sm:pt-14">
           <div className="max-w-5xl mx-auto">
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-normal tracking-[-0.025em] leading-[1.05]">Apply to Builders Node</h1>
-            <p className="mt-4 max-w-2xl text-base md:text-lg leading-relaxed" style={{ color: 'hsl(27 9% 40%)' }}>
+            <p className="mt-4 max-w-2xl text-base md:text-lg leading-relaxed" style={{ color: C.muted }}>
               A coliving community where founders, builders and creators live in the same tower, work on their own
               projects, and share dinners, sport and weekends. Coliving — {startingPrice}/month: private
               apartment, community, coworking, pool, gym and sauna.

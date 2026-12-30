@@ -12,6 +12,7 @@ import tedxImg from "@/assets/events/tedx.webp";
 import eventPoker from "@/assets/event-poker.jpg";
 import eventCommunity from "@/assets/event-community.jpg";
 import eventProspera from "@/assets/event-prospera.jpg";
+import { C } from '@/design/tokens';
 
 type EventType = { title: string; description: string; category: string; date: string; location?: string; image: string; link: string; type: "upcoming" | "previous" };
 
@@ -72,12 +73,12 @@ const EventCard = ({ event }: { event: EventType }) => (
     </div>
     <div className="flex items-start justify-between mt-3 gap-2">
       <div>
-        <h3 className="text-lg md:text-xl font-light leading-tight" style={{ color: "hsl(22 43% 10%)" }}>{event.title}</h3>
+        <h3 className="text-lg md:text-xl font-light leading-tight" style={{ color: C.text }}>{event.title}</h3>
         <span className="text-xs tracking-normal mt-1 block" style={{ color: "hsl(0 0% 40%)" }}>{event.category}</span>
-        <span className="text-[11px] tracking-wide mt-1 block" style={{ color: "hsl(27 9% 40%)" }}>{event.date}{event.location ? ` · ${event.location}` : ""}</span>
-        <p className="text-xs font-light mt-2 line-clamp-3" style={{ color: "hsl(27 9% 40%)" }}>{event.description}</p>
+        <span className="text-[11px] tracking-wide mt-1 block" style={{ color: C.muted }}>{event.date}{event.location ? ` · ${event.location}` : ""}</span>
+        <p className="text-xs font-light mt-2 line-clamp-3" style={{ color: C.muted }}>{event.description}</p>
       </div>
-      <ArrowUpRight className="w-4 h-4 flex-shrink-0 mt-1" style={{ color: "hsl(22 43% 10%)" }} />
+      <ArrowUpRight className="w-4 h-4 flex-shrink-0 mt-1" style={{ color: C.text }} />
     </div>
   </a>
 );
@@ -99,10 +100,10 @@ const EventsSection = () => {
   };
 
   return (
-    <section id="events" className="py-24 md:py-32 px-8 md:px-12" style={{ backgroundColor: "hsl(48 47% 96%)" }}>
+    <section id="events" className="py-24 md:py-32 px-8 md:px-12" style={{ backgroundColor: C.bg }}>
       <div>
         <div className="flex items-end justify-between border-b border-foreground/20 pb-6 mb-8">
-          <h2 ref={titleRef} className="text-5xl md:text-7xl font-normal tracking-[-0.025em]" style={{ color: "hsl(22 43% 10%)" }}>
+          <h2 ref={titleRef} className="text-5xl md:text-7xl font-normal tracking-[-0.025em]" style={{ color: C.text }}>
             Events
           </h2>
         </div>
@@ -114,8 +115,8 @@ const EventsSection = () => {
               onClick={() => handleTabChange(tab)}
               className="text-xs tracking-normal pb-1 transition-all border-b-2"
               style={{
-                color: activeTab === tab ? "hsl(22 43% 10%)" : "hsl(27 9% 40%)",
-                borderColor: activeTab === tab ? "hsl(22 43% 10%)" : "transparent",
+                color: activeTab === tab ? C.text : C.muted,
+                borderColor: activeTab === tab ? C.text : "transparent",
               }}
             >
               {tab}

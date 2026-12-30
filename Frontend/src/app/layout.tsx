@@ -6,6 +6,7 @@ import { ConsentBanner } from './_components/ConsentBanner';
 import { KEYWORDS, OG_IMAGE, OG_IMAGE_ALT, ROUTES, SITE_NAME, SITE_ORIGIN } from '@/seo/site';
 import '../tailwind.css';
 import '../styles.css';
+import { C } from '@/design/tokens';
 
 /** Inter, self-hosted by Next at build time, so every visitor gets the same
  * face instead of whatever their system has (see design.md). */
@@ -52,7 +53,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#3A2116',
+  themeColor: C.brown,
 };
 
 /**

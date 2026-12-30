@@ -4,6 +4,7 @@ import logo from '@/assets/logo.svg';
 import { takeApplyThanks } from '../lib/applyThanks';
 import { TELEGRAM_COMMUNITY_URL } from '../lib/telegram';
 import type { PageId } from '../data/dashboard';
+import { C } from '@/design/tokens';
 
 type ApplyThanksProps = {
   setActivePage: (page: PageId) => void;
@@ -35,7 +36,7 @@ export function ApplyThanks({ setActivePage, currentUserId }: ApplyThanksProps) 
   return (
     <div
       className="landing-root"
-      style={{ minHeight: '100vh', backgroundColor: 'hsl(46 27% 91%)', color: 'hsl(22 43% 10%)' }}
+      style={{ minHeight: '100vh', backgroundColor: C.band, color: C.text }}
     >
       <header className="border-b" style={{ borderColor: 'hsl(0 0% 88%)' }}>
         <div className="flex items-center justify-between px-8 md:px-12" style={{ height: 68 }}>
@@ -54,7 +55,7 @@ export function ApplyThanks({ setActivePage, currentUserId }: ApplyThanksProps) 
         <div className="max-w-2xl mx-auto text-center">
           <div
             className="mx-auto mb-8 flex items-center justify-center rounded-full"
-            style={{ width: 72, height: 72, background: '#DCDACB', color: '#3A2116' }}
+            style={{ width: 72, height: 72, background: C.sage, color: C.brown }}
           >
             <CheckCircle2 className="w-9 h-9" />
           </div>
@@ -67,14 +68,14 @@ export function ApplyThanks({ setActivePage, currentUserId }: ApplyThanksProps) 
 
           {justApplied ? (
             <>
-              <p className="mt-6 text-base md:text-lg leading-relaxed" style={{ color: 'hsl(27 9% 40%)' }}>
+              <p className="mt-6 text-base md:text-lg leading-relaxed" style={{ color: C.muted }}>
                 Your application is in. Someone here reads every one of them by hand, so give us a few days — you&apos;ll
                 hear back either way.
               </p>
               {applicant.email ? (
                 <p
                   className="mt-4 inline-flex items-center gap-2 text-sm"
-                  style={{ color: 'hsl(27 9% 40%)' }}
+                  style={{ color: C.muted }}
                 >
                   <Mail size={15} aria-hidden="true" />
                   We&apos;ve emailed a confirmation to <strong style={{ color: 'hsl(0 0% 20%)' }}>{applicant.email}</strong>
@@ -84,7 +85,7 @@ export function ApplyThanks({ setActivePage, currentUserId }: ApplyThanksProps) 
           ) : (
             // No handoff: a refresh, a shared link, or somebody who never
             // applied. Saying "your application is in" here would be a lie.
-            <p className="mt-6 text-base md:text-lg leading-relaxed" style={{ color: 'hsl(27 9% 40%)' }}>
+            <p className="mt-6 text-base md:text-lg leading-relaxed" style={{ color: C.muted }}>
               Applications are reviewed by hand, and everyone hears back by email. If you haven&apos;t applied yet, the
               form is still open.
             </p>
@@ -95,7 +96,7 @@ export function ApplyThanks({ setActivePage, currentUserId }: ApplyThanksProps) 
               type="button"
               onClick={() => setActivePage(currentUserId ? 'profile' : 'landing')}
               className="h-12 px-7 text-xs tracking-normal font-normal rounded-md"
-              style={{ backgroundColor: 'hsl(22 43% 10%)', color: 'hsl(46 27% 91%)' }}
+              style={{ backgroundColor: C.text, color: C.band }}
             >
               {currentUserId ? 'Go to your account' : 'Back to site'}
             </button>
@@ -104,14 +105,14 @@ export function ApplyThanks({ setActivePage, currentUserId }: ApplyThanksProps) 
                 type="button"
                 onClick={() => setActivePage('apply')}
                 className="h-12 px-7 text-xs tracking-normal font-normal rounded-md border"
-                style={{ borderColor: 'hsl(22 43% 10% / 0.25)', color: 'hsl(22 43% 10%)' }}
+                style={{ borderColor: 'hsl(22 43% 10% / 0.25)', color: C.text }}
               >
                 Apply now
               </button>
             ) : null}
           </div>
 
-          <p className="mt-10 text-sm" style={{ color: 'hsl(27 9% 40%)' }}>
+          <p className="mt-10 text-sm" style={{ color: C.muted }}>
             While you wait —{' '}
             <a
               href={TELEGRAM_COMMUNITY_URL}

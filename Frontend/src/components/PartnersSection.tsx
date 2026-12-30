@@ -1,6 +1,7 @@
 import { useGsapTitle } from "@/hooks/useGsapTitle";
 import nomadzLogo from "@/assets/nomadz-logo.png";
 import infinitaLogo from "@/assets/infinita-logo.png";
+import { C } from '@/design/tokens';
 
 const partners = [
   { name: "Nomadz", logo: nomadzLogo, url: "https://nomadz.xyz/", isImage: true },
@@ -8,9 +9,9 @@ const partners = [
   { name: "Próspera", logo: "PRÓSPERA", url: "https://prospera.co" },
 ];
 
-const textDark = "hsl(22 43% 10%)";
-const textMuted = "hsl(27 9% 40%)";
-const borderLight = "hsl(22 43% 10% / 0.12)";
+const textDark = C.text;
+const textMuted = C.muted;
+const borderLight = C.line;
 
 const PartnersSection = () => {
   const titleRef = useGsapTitle<HTMLHeadingElement>();

@@ -6,10 +6,11 @@ import { colors } from '../blog/_components/format';
 import { COMPANY_PAGES } from '@/seo/pages';
 import { AUDIENCE_LINKS, GLOSSARY_LINKS, GUIDE_LINKS } from '@/seo/links';
 import { contentPageData } from '@/seo/site';
-import { DARK_PANEL, H2, Marker, PILL, PhotoHero, Statement, StatsStrip } from '../_components/landingKit';
+import { DARK_PANEL, H2, Marker, PhotoHero, Statement, StatsStrip } from '../_components/landingKit';
 import poolParty from '@/assets/gallery-1.jpg';
 import dinner from '@/assets/life/community-dinner.webp';
 import diving from '@/assets/life/diving.webp';
+import { buttonClass, buttonStyle } from '@/design/ui';
 
 /**
  * /about has its own layout instead of reusing homepage sections: a split
@@ -49,7 +50,6 @@ const PEOPLE: { href: string; label: string; img: string }[] = [
 ];
 
 const h2 = H2;
-const pill = PILL;
 const dark = DARK_PANEL;
 
 export function AboutView() {
@@ -144,10 +144,10 @@ export function AboutView() {
               startup city on the island with its own rules for business, and Duna Tower is where we live and work.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
-              <Link href="/location" className={`${pill} text-white`} style={{ backgroundColor: colors.text }}>
+              <Link href="/location" className={buttonClass({ size: 'lg' })} style={buttonStyle()}>
                 The location
               </Link>
-              <Link href="/life" className={`${pill} border hover:bg-white`} style={{ borderColor: colors.border, color: colors.text }}>
+              <Link href="/life" className={buttonClass({ size: 'lg', variant: 'secondary' })} style={buttonStyle('secondary')}>
                 A week here
               </Link>
             </div>

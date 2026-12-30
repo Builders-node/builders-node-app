@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { Button } from '@/design/ui';
+import { C } from '@/design/tokens';
 
 type ConsentWindow = Window & {
   bnConsent?: { stored: string | null; optIn: boolean };
@@ -53,40 +55,30 @@ export function ConsentBanner() {
       aria-label="Cookie preferences"
       className="fixed inset-x-3 bottom-3 z-[1000] mx-auto max-w-md rounded-[12px] p-6 md:inset-x-auto md:right-6 md:bottom-6 md:p-7"
       style={{
-        backgroundColor: 'hsl(46 27% 91%)',
+        backgroundColor: C.band,
         border: '1px solid hsl(22 43% 10% / 0.12)',
-        color: 'hsl(22 43% 10%)',
+        color: C.text,
         boxShadow: '0 24px 60px rgba(0, 0, 0, 0.18)',
       }}
     >
-      <p className="m-0 text-xs tracking-normal font-normal" style={{ color: '#3A2116' }}>
+      <p className="m-0 text-xs tracking-normal font-normal" style={{ color: C.brown }}>
         Cookies
       </p>
-      <p className="mt-3 mb-0 text-sm font-light leading-relaxed" style={{ color: 'hsl(27 9% 40%)' }}>
+      <p className="mt-3 mb-0 text-sm font-light leading-relaxed" style={{ color: C.muted }}>
         {optIn
           ? 'We use cookies for analytics and advertising to understand how the site is used. Nothing is tracked unless you accept.'
           : 'We use cookies for analytics and advertising to understand how the site is used. You can turn them off at any time.'}{' '}
-        <a href="/privacy.html" className="underline underline-offset-4 font-medium" style={{ color: '#26170F' }}>
+        <a href="/privacy.html" className="underline underline-offset-4 font-medium" style={{ color: C.text }}>
           Privacy policy
         </a>
       </p>
       <div className="mt-6 flex flex-wrap gap-3">
-        <button
-          type="button"
-          onClick={() => choose(true)}
-          className="cursor-pointer rounded-md px-7 py-3 text-xs tracking-normal font-normal text-white transition-all duration-300 hover:scale-105"
-          style={{ backgroundColor: '#EA5404', border: 'none' }}
-        >
+        <Button onClick={() => choose(true)} size="lg">
           Accept
-        </button>
-        <button
-          type="button"
-          onClick={() => choose(false)}
-          className="cursor-pointer rounded-md px-7 py-3 text-xs tracking-normal font-normal transition-all duration-300 hover:scale-105 bg-transparent hover:bg-white"
-          style={{ border: '1px solid hsl(22 43% 10% / 0.12)', color: 'hsl(22 43% 10%)' }}
-        >
+        </Button>
+        <Button onClick={() => choose(false)} size="lg" variant="secondary">
           Decline
-        </button>
+        </Button>
       </div>
     </div>
   );

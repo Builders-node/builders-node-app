@@ -3,18 +3,12 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { C as TOKENS, T } from '@/design/tokens';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const C = {
-  bg: '#FAF8F1',
-  text: '#26170F',
-  muted: '#6F655D',
-  line: 'rgba(38,23,15,0.18)',
-  brown: '#3A2116',
-  orange: '#EA5404',
-};
-const MONO = 'text-[12px] md:text-[13px] tracking-normal';
+const C = { ...TOKENS, line: 'rgba(38,23,15,0.18)' };
+const MONO = T.label;
 
 export type ScatterStat = { value: string; label: string };
 

@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { inAppClick, useApplyNav, useAccountNav } from "@/lib/applyNav";
 import logo from "@/assets/logo.svg";
+import { Button } from "@/design/ui";
+import { C } from '@/design/tokens';
 
 const useScrollProgress = () => {
   const [progress, setProgress] = useState(0);
@@ -50,8 +52,8 @@ const Navbar = ({ standalone = false }: NavbarProps = {}) => {
   /** In-page section links, from the homepage when this isn't it. */
   const sectionHref = (href: string) => (standalone && href.startsWith("#") ? `/${href}` : href);
   const progress = useScrollProgress();
-  const textColor = scrolled ? "hsl(22 43% 10%)" : "hsl(0 0% 100%)";
-  const mutedColor = scrolled ? "hsl(27 9% 40%)" : "hsl(0 0% 100% / 0.6)";
+  const textColor = scrolled ? C.text : "hsl(0 0% 100%)";
+  const mutedColor = scrolled ? C.muted : "hsl(0 0% 100% / 0.6)";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50);
@@ -126,29 +128,12 @@ const Navbar = ({ standalone = false }: NavbarProps = {}) => {
             ),
           )}
           <div className="ml-2 flex items-center gap-2">
-            <a
-              href="/apply"
-              onClick={inAppClick(openApply)}
-              className="inline-block px-5 py-2 text-sm font-semibold tracking-wide rounded-md transition-all duration-300 hover:scale-105"
-              style={{
-                backgroundColor: "#EA5404",
-                color: "hsl(0 0% 100%)",
-               
-              }}
-            >
+            <Button href="/apply" onClick={inAppClick(openApply)} size="sm">
               Apply
-            </a>
-            <button
-              onClick={currentUserId ? openAccount : openLogin}
-              className="px-5 py-2 text-sm font-medium tracking-wide rounded-md transition-all duration-300 hover:scale-105 border"
-              style={{
-                borderColor: scrolled ? "hsl(22 43% 10% / 0.25)" : "hsl(0 0% 100% / 0.55)",
-                color: textColor,
-                backgroundColor: "transparent",
-              }}
-            >
+            </Button>
+            <Button onClick={currentUserId ? openAccount : openLogin} size="sm" variant={scrolled ? "secondary" : "onDark"}>
               {currentUserId ? "My account" : "Log in"}
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -169,7 +154,7 @@ const Navbar = ({ standalone = false }: NavbarProps = {}) => {
       </div>
 
       {/* Divider line */}
-      <div className="mx-8 md:mx-12 h-px" style={{ backgroundColor: "hsl(22 43% 10% / 0.12)" }} />
+      <div className="mx-8 md:mx-12 h-px" style={{ backgroundColor: C.line }} />
 
       {mobileOpen && (
         <>
@@ -177,13 +162,13 @@ const Navbar = ({ standalone = false }: NavbarProps = {}) => {
           <div
             id="landing-mobile-menu"
             className="md:hidden fixed left-0 top-0 w-full h-[100dvh] z-[9999] flex flex-col px-8 pt-24 pb-12"
-            style={{ backgroundColor: "hsl(48 47% 96%)" }}
+            style={{ backgroundColor: C.bg }}
           >
             {/* Same 44px target, centred on where the 24px icon always sat. */}
             <button
               type="button"
               className="absolute top-2.5 right-[22px] inline-flex items-center justify-center w-11 h-11"
-              style={{ color: "hsl(22 43% 10%)" }}
+              style={{ color: C.text }}
               onClick={() => setMobileOpen(false)}
               aria-label="Close menu"
             >
@@ -196,10 +181,10 @@ const Navbar = ({ standalone = false }: NavbarProps = {}) => {
                     key={item.label}
                     href={affiliateHref}
                     className="block text-2xl tracking-wide font-light text-left"
-                    style={{ color: "hsl(22 43% 10%)" }}
+                    style={{ color: C.text }}
                     onClick={inAppClick(() => { openAffiliate(); setMobileOpen(false); })}
                   >
-                    <span className="text-xs mr-3" style={{ color: "hsl(27 9% 40%)" }}>{item.num}</span>
+                    <span className="text-xs mr-3" style={{ color: C.muted }}>{item.num}</span>
                     {item.label}
                   </a>
                 ) : (
@@ -207,31 +192,22 @@ const Navbar = ({ standalone = false }: NavbarProps = {}) => {
                     key={item.label}
                     href={sectionHref(item.href!)}
                     className="block text-2xl tracking-wide font-light"
-                    style={{ color: "hsl(22 43% 10%)" }}
+                    style={{ color: C.text }}
                     onClick={() => setMobileOpen(false)}
                   >
-                    <span className="text-xs mr-3" style={{ color: "hsl(27 9% 40%)" }}>{item.num}</span>
+                    <span className="text-xs mr-3" style={{ color: C.muted }}>{item.num}</span>
                     {item.label}
                   </a>
                 ),
               )}
             </div>
             <div className="mt-auto flex flex-col gap-3">
-              <a
-                href="/apply"
-                onClick={inAppClick(() => { openApply(); setMobileOpen(false); })}
-                className="block w-full px-5 py-4 text-sm font-semibold tracking-wide rounded-md text-center"
-                style={{ backgroundColor: "#EA5404", color: "hsl(0 0% 100%)" }}
-              >
+              <Button href="/apply" onClick={inAppClick(() => { openApply(); setMobileOpen(false); })} size="lg" block>
                 Apply
-              </a>
-              <button
-                onClick={() => { (currentUserId ? openAccount : openLogin)(); setMobileOpen(false); }}
-                className="w-full px-5 py-4 text-sm font-medium tracking-wide rounded-md border"
-                style={{ borderColor: "hsl(22 43% 10% / 0.2)", color: "hsl(22 43% 10%)", backgroundColor: "transparent" }}
-              >
+              </Button>
+              <Button onClick={() => { (currentUserId ? openAccount : openLogin)(); setMobileOpen(false); }} size="lg" variant="secondary" block>
                 {currentUserId ? "My account" : "Log in"}
-              </button>
+              </Button>
             </div>
           </div>
         </>

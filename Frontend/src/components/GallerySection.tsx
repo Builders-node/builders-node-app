@@ -13,11 +13,12 @@ import gallery7 from "@/assets/gallery-7.webp";
 import gallery8 from "@/assets/gallery-8.webp";
 import gallery9 from "@/assets/gallery-9.webp";
 import gallery10 from "@/assets/gallery-10.webp";
+import { C } from '@/design/tokens';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const textDark = "hsl(22 43% 10%)";
-const textMuted = "hsl(27 9% 40%)";
+const textDark = C.text;
+const textMuted = C.muted;
 
 export interface GalleryItem {
   src: string;
@@ -160,7 +161,7 @@ const GallerySection = ({ items = defaultItems }: { items?: GalleryItem[] } = {}
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative overflow-hidden" style={{ backgroundColor: "hsl(48 47% 96%)" }}>
+    <section ref={sectionRef} className="relative overflow-hidden" style={{ backgroundColor: C.bg }}>
       {/* Mobile: grid layout */}
       <div className="md:hidden py-12 px-4">
         <div className="text-center mb-8">
@@ -184,7 +185,7 @@ const GallerySection = ({ items = defaultItems }: { items?: GalleryItem[] } = {}
           <button
             onClick={openApply}
             className="mt-6 px-6 py-2.5 text-sm font-medium tracking-wide rounded-md transition-all duration-300 hover:scale-105 pointer-events-auto"
-            style={{ backgroundColor: "#EA5404", color: "hsl(0 0% 100%)" }}
+            style={{ backgroundColor: C.orange, color: "hsl(0 0% 100%)" }}
           >
             Apply
           </button>
@@ -272,7 +273,7 @@ const GallerySection = ({ items = defaultItems }: { items?: GalleryItem[] } = {}
           <button
             onClick={openApply}
             className="mt-6 px-6 py-2.5 text-sm font-medium tracking-wide rounded-md transition-all duration-300 hover:scale-105 pointer-events-auto"
-            style={{ backgroundColor: "#EA5404", color: "hsl(0 0% 100%)" }}
+            style={{ backgroundColor: C.orange, color: "hsl(0 0% 100%)" }}
           >
             Apply
           </button>
