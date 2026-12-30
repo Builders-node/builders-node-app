@@ -20,7 +20,6 @@ const DAYS = [
 ];
 
 const textDark = "hsl(22 43% 10%)";
-const borderLight = "hsl(22 43% 10% / 0.12)";
 
 /**
  * A week at Builders Node — a row of days to scroll through, in the same
@@ -55,7 +54,7 @@ const WeekSection = () => {
   };
 
   const arrow = (enabled: boolean) => ({
-    borderColor: borderLight,
+    backgroundColor: "hsl(46 27% 91%)",
     color: enabled ? textDark : "hsl(0 0% 80%)",
     opacity: enabled ? 1 : 0.4,
   });
@@ -71,7 +70,7 @@ const WeekSection = () => {
             type="button"
             aria-label="Previous days"
             onClick={() => scroll(-1)}
-            className="w-10 h-10 rounded-none border flex items-center justify-center transition-all duration-300 hover:bg-[hsl(0_0%_10%)] hover:text-white"
+            className="w-10 h-10 rounded-none flex items-center justify-center transition-all duration-300 hover:bg-[#3A2116] hover:text-white"
             style={arrow(canLeft)}
           >
             <ChevronLeft className="w-4 h-4" />
@@ -80,7 +79,7 @@ const WeekSection = () => {
             type="button"
             aria-label="Next days"
             onClick={() => scroll(1)}
-            className="w-10 h-10 rounded-none border flex items-center justify-center transition-all duration-300 hover:bg-[hsl(0_0%_10%)] hover:text-white"
+            className="w-10 h-10 rounded-none flex items-center justify-center transition-all duration-300 hover:bg-[#3A2116] hover:text-white"
             style={arrow(canRight)}
           >
             <ChevronRight className="w-4 h-4" />

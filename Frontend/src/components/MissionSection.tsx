@@ -11,7 +11,6 @@ import govAccess from "@/assets/governance-access.jpg";
 
 const textDark = "hsl(22 43% 10%)";
 const textMuted = "hsl(27 9% 40%)";
-const borderLight = "hsl(22 43% 10% / 0.12)";
 
 const governanceItems = [
   { icon: FileText, title: "Start your business faster", desc: "Register and launch your business in as little as 40 minutes using Próspera's regulatory sandbox.\n\nNo complex bureaucracy - just a clear, streamlined path from idea to operation.", image: govClarity },
@@ -170,9 +169,9 @@ const MissionSection = ({
               <button
                 aria-label="Scroll left"
                 onClick={() => scroll("left")}
-                className="w-10 h-10 rounded-none border flex items-center justify-center transition-all duration-300 hover:bg-[hsl(0_0%_10%)] hover:text-white"
+                className="w-10 h-10 rounded-none flex items-center justify-center transition-all duration-300 hover:bg-[#3A2116] hover:text-white"
                 style={{
-                  borderColor: borderLight,
+                  backgroundColor: "hsl(46 27% 91%)",
                   color: canScrollLeft ? textDark : "hsl(0 0% 80%)",
                   opacity: canScrollLeft ? 1 : 0.4,
                 }}
@@ -182,9 +181,9 @@ const MissionSection = ({
               <button
                 aria-label="Scroll right"
                 onClick={() => scroll("right")}
-                className="w-10 h-10 rounded-none border flex items-center justify-center transition-all duration-300 hover:bg-[hsl(0_0%_10%)] hover:text-white"
+                className="w-10 h-10 rounded-none flex items-center justify-center transition-all duration-300 hover:bg-[#3A2116] hover:text-white"
                 style={{
-                  borderColor: borderLight,
+                  backgroundColor: "hsl(46 27% 91%)",
                   color: canScrollRight ? textDark : "hsl(0 0% 80%)",
                   opacity: canScrollRight ? 1 : 0.4,
                 }}
@@ -266,9 +265,9 @@ const MissionSection = ({
               <button
                 aria-label="Scroll left"
                 onClick={() => scroll2("left")}
-                className="w-10 h-10 rounded-none border flex items-center justify-center transition-all duration-300 hover:bg-[hsl(0_0%_10%)] hover:text-white"
+                className="w-10 h-10 rounded-none flex items-center justify-center transition-all duration-300 hover:bg-[#3A2116] hover:text-white"
                 style={{
-                  borderColor: borderLight,
+                  backgroundColor: "hsl(46 27% 91%)",
                   color: canScroll2Left ? textDark : "hsl(0 0% 80%)",
                   opacity: canScroll2Left ? 1 : 0.4,
                 }}
@@ -278,9 +277,9 @@ const MissionSection = ({
               <button
                 aria-label="Scroll right"
                 onClick={() => scroll2("right")}
-                className="w-10 h-10 rounded-none border flex items-center justify-center transition-all duration-300 hover:bg-[hsl(0_0%_10%)] hover:text-white"
+                className="w-10 h-10 rounded-none flex items-center justify-center transition-all duration-300 hover:bg-[#3A2116] hover:text-white"
                 style={{
-                  borderColor: borderLight,
+                  backgroundColor: "hsl(46 27% 91%)",
                   color: canScroll2Right ? textDark : "hsl(0 0% 80%)",
                   opacity: canScroll2Right ? 1 : 0.4,
                 }}
