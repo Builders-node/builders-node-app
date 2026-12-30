@@ -1,19 +1,16 @@
-import Link from 'next/link';
 import { Plane, PlaneLanding } from 'lucide-react';
-import { colors } from '../../blog/_components/format';
-import { DARK_PANEL, Marker, PILL, STATS } from '../landingKit';
+import { STATS } from '../landingKit';
 import type { Landing, Section } from '@/seo/landings';
-import { ApplyButton, Faq, GhostButton, Img, P, Paras, Pricing, sectionsOf, type Photo } from './kit';
+import { Img, P, sectionsOf, type Photo } from './kit';
+import { ShapedSection } from './glossy';
+import { Btn, H2, Label, MONO, PAD, PriceCard, R, RenewFaq, Rows, Text, Tiles } from './renew';
 
 /**
- * The one template for the "coliving from …" pages, built around the trip:
- * a boarding pass beside the heading, a departures board for the flights,
- * the rest of the copy with photos between, the numbers on landing, then
- * pricing and the FAQ. The copy comes unchanged from seo/landings.ts.
+ * The one template for the "coliving from …" pages, in the Renew style:
+ * the cover photo as the hero with a boarding pass on it, the flights on a
+ * departures board, the rest of the copy with photos between, tiles,
+ * pricing and the FAQ. Copy comes unchanged from seo/landings.ts.
  */
-
-const WHITE_MUTED = 'hsl(0 0% 100% / 0.62)';
-const LINE = 'hsl(0 0% 100% / 0.12)';
 
 const ORIGIN: Record<string, { code: string; name: string }> = {
   'united-states': { code: 'USA', name: 'United States' },
@@ -22,53 +19,52 @@ const ORIGIN: Record<string, { code: string; name: string }> = {
   europe: { code: 'EUR', name: 'Europe' },
 };
 
-/** Photos between the stops, in order. */
-const ROUTE_PHOTOS: Photo[] = [P.coworking, P.diving, P.sunset, P.dinner];
-
+/** Photos between the sections, in order. */
+const BETWEEN: Photo[] = [P.coworking, P.diving, P.sunset, P.dinner];
 
 function BoardingPass({ code, name }: { code: string; name: string }) {
   const rows = [
     { k: 'Time zone', v: 'UTC−6' },
-    { k: 'Minimum stay', v: STATS[1].value },
+    { k: 'Min. stay', v: STATS[1].value },
     { k: 'Per month', v: STATS[0].value },
     { k: 'Internet', v: STATS[2].value },
   ];
   return (
-    <div className="relative rounded-2xl bg-white overflow-hidden shadow-2xl rotate-[1.5deg]" aria-label={`From ${name} to Roatán`}>
-      <div className="px-6 md:px-8 pt-6 flex items-center justify-between text-[10px] tracking-[0.2em] uppercase font-semibold" style={{ color: colors.muted }}>
-        <span>Boarding pass</span>
-        <span style={{ color: colors.accentDark }}>Builders Node</span>
+    <div className="shadow-2xl" style={{ backgroundColor: R.bg, color: R.text }} aria-label={`From ${name} to Roatán`}>
+      <div className="px-6 pt-5 flex items-center justify-between">
+        <Label>Boarding pass</Label>
+        <Label color={R.olive}>Builders Node</Label>
       </div>
-      <div className="px-6 md:px-8 pt-6 pb-8 flex items-end justify-between gap-4">
+      <div className="px-6 pt-5 pb-6 flex items-end justify-between gap-4">
         <div>
-          <p className="m-0 text-[10px] tracking-[0.2em] uppercase" style={{ color: colors.muted }}>From</p>
-          <p className="m-0 mt-1 text-5xl md:text-6xl font-light tracking-tight">{code}</p>
-          <p className="m-0 mt-1 text-sm font-light" style={{ color: colors.muted }}>{name}</p>
+          <Label>From</Label>
+          <p className="m-0 mt-1 text-5xl md:text-6xl tracking-[-0.04em]">{code}</p>
+          <p className="m-0 mt-1 text-xs" style={{ color: R.muted }}>{name}</p>
         </div>
-        <div className="flex-1 flex items-center gap-2 pb-8" aria-hidden="true">
-          <span className="flex-1 border-t border-dashed" style={{ borderColor: colors.border }} />
-          <Plane className="w-5 h-5" style={{ color: colors.accent }} />
-          <span className="flex-1 border-t border-dashed" style={{ borderColor: colors.border }} />
+        <div className="flex-1 flex items-center gap-2 pb-7" aria-hidden="true">
+          <span className="flex-1 border-t border-dashed" style={{ borderColor: R.line }} />
+          <Plane className="w-4 h-4" strokeWidth={1.4} />
+          <span className="flex-1 border-t border-dashed" style={{ borderColor: R.line }} />
         </div>
         <div className="text-right">
-          <p className="m-0 text-[10px] tracking-[0.2em] uppercase" style={{ color: colors.muted }}>To</p>
-          <p className="m-0 mt-1 text-5xl md:text-6xl font-light tracking-tight">RTB</p>
-          <p className="m-0 mt-1 text-sm font-light" style={{ color: colors.muted }}>Roatán</p>
+          <Label>To</Label>
+          <p className="m-0 mt-1 text-5xl md:text-6xl tracking-[-0.04em]">RTB</p>
+          <p className="m-0 mt-1 text-xs" style={{ color: R.muted }}>Roatán</p>
         </div>
       </div>
-      <dl className="m-0 px-6 md:px-8 pb-6 grid grid-cols-2 sm:grid-cols-4 gap-4 border-t border-dashed pt-6" style={{ borderColor: colors.border }}>
+      <dl className="m-0 px-6 py-5 grid grid-cols-2 sm:grid-cols-4 gap-4 border-t border-dashed" style={{ borderColor: R.line }}>
         {rows.map((r) => (
           <div key={r.k}>
-            <dt className="text-[10px] tracking-[0.2em] uppercase" style={{ color: colors.muted }}>{r.k}</dt>
-            <dd className="m-0 mt-1 text-lg font-light whitespace-nowrap">{r.v}</dd>
+            <dt className={MONO} style={{ color: R.muted }}>{r.k}</dt>
+            <dd className="m-0 mt-1 text-base whitespace-nowrap">{r.v}</dd>
           </div>
         ))}
       </dl>
-      <div className="relative px-6 md:px-8 py-4 flex items-center justify-between text-white" style={{ backgroundColor: colors.accent }}>
-        <span className="text-[10px] tracking-[0.2em] uppercase font-semibold">Gate · Duna Tower, Próspera</span>
-        <span aria-hidden="true" className="flex gap-[3px] h-6">
+      <div className="px-6 py-3.5 flex items-center justify-between" style={{ backgroundColor: R.brown, color: R.white }}>
+        <span className={MONO}>Gate · Duna Tower, Próspera</span>
+        <span aria-hidden="true" className="flex gap-[3px] h-5">
           {[2, 1, 3, 1, 2, 1, 1, 3, 2, 1, 2, 1, 3, 1].map((w, i) => (
-            <span key={i} className="h-full bg-white/90" style={{ width: w }} />
+            <span key={i} className="h-full bg-white/85" style={{ width: w }} />
           ))}
         </span>
       </div>
@@ -78,21 +74,22 @@ function BoardingPass({ code, name }: { code: string; name: string }) {
 
 /** "City — Airline" list items as rows on a departures board. */
 function DeparturesBoard({ items }: { items: string[] }) {
+  const line = 'rgba(255,255,255,0.12)';
   return (
-    <div className="rounded-2xl overflow-hidden text-white" style={{ backgroundColor: DARK_PANEL }}>
-      <div className="px-6 py-4 flex items-center justify-between border-b" style={{ borderColor: LINE }}>
-        <span className="flex items-center gap-3 text-[11px] tracking-[0.2em] uppercase font-semibold">
-          <PlaneLanding className="w-4 h-4" style={{ color: colors.accent }} aria-hidden="true" /> To Roatán (RTB)
+    <div style={{ backgroundColor: R.brown, color: R.white }}>
+      <div className="px-5 py-4 flex items-center justify-between border-b" style={{ borderColor: line }}>
+        <span className={`flex items-center gap-3 ${MONO}`}>
+          <PlaneLanding className="w-4 h-4" strokeWidth={1.4} aria-hidden="true" /> To Roatán (RTB)
         </span>
-        <span className="text-[11px] tracking-[0.2em] uppercase" style={{ color: WHITE_MUTED }}>Routes</span>
+        <span className={MONO} style={{ color: 'rgba(255,255,255,0.55)' }}>Routes</span>
       </div>
       <ul className="list-none m-0 p-0">
         {items.map((item) => {
           const [city, rest] = item.split(/\s+[—–-]\s+/, 2);
           return (
-            <li key={item} className="px-6 py-4 grid grid-cols-12 gap-3 items-baseline border-b last:border-b-0" style={{ borderColor: LINE }}>
-              <span className="col-span-12 sm:col-span-5 text-lg font-light">{rest ? city : item}</span>
-              {rest ? <span className="col-span-12 sm:col-span-7 text-sm font-light" style={{ color: WHITE_MUTED }}>{rest}</span> : null}
+            <li key={item} className="px-5 py-3.5 grid grid-cols-12 gap-3 items-baseline border-b last:border-b-0" style={{ borderColor: line }}>
+              <span className="col-span-12 sm:col-span-5 text-base">{rest ? city : item}</span>
+              {rest ? <span className={`col-span-12 sm:col-span-7 ${MONO}`} style={{ color: 'rgba(255,255,255,0.6)' }}>{rest}</span> : null}
             </li>
           );
         })}
@@ -101,18 +98,13 @@ function DeparturesBoard({ items }: { items: string[] }) {
   );
 }
 
-function Stop({ section }: { section: Section }) {
+function Block({ section, n }: { section: Section; n: number }) {
   return (
-    <section className="border-t py-12 md:py-16" style={{ borderColor: colors.border }}>
-      <h2 className="m-0 mb-6 text-3xl md:text-4xl font-light tracking-tight leading-[1.1]">{section.h}</h2>
-      <Paras section={section} />
-      {section.list ? (
-        <ul className="mt-6 list-none p-0 m-0 flex flex-wrap gap-2">
-          {section.list.map((item) => (
-            <li key={item} className="rounded-full border px-4 py-2 text-sm font-light" style={{ borderColor: colors.border, backgroundColor: 'hsl(0 0% 100% / 0.45)' }}>{item}</li>
-          ))}
-        </ul>
-      ) : null}
+    <section className="border-t py-12 md:py-14" style={{ borderColor: R.line }}>
+      <Label>{String(n).padStart(2, '0')}</Label>
+      <h2 className={`mt-3 mb-5 ${H2} !text-2xl md:!text-[2rem]`}>{section.h}</h2>
+      <Text section={section} />
+      {section.list ? <Rows items={section.list} /> : null}
     </section>
   );
 }
@@ -123,88 +115,74 @@ export function ColivingFromTemplate({ page }: { page: Landing }) {
   // The flights section (the first one with a list, else the first) goes on the board.
   const flightsAt = Math.max(0, sections.findIndex((s) => s.list));
   const flights = sections[flightsAt];
-  const route = sections.filter((_, i) => i !== flightsAt);
+  const [first, ...route] = sections.filter((_, i) => i !== flightsAt);
 
   return (
-    <>
-      <header className="px-4 md:px-6 pt-4">
-        <div className="relative overflow-hidden rounded-3xl min-h-[82vh] flex items-center">
-          <Img photo={{ ...P.room, src: page.cover, alt: page.coverAlt }} eager className="absolute inset-0 w-full h-full" />
-          <span aria-hidden="true" className="absolute inset-0" style={{ background: 'linear-gradient(90deg, rgba(20,12,6,0.78) 0%, rgba(20,12,6,0.45) 50%, rgba(20,12,6,0.15) 100%)' }} />
-          <div className="relative w-full px-8 md:px-12 py-14 md:py-20 grid gap-12 lg:grid-cols-12 items-center text-white">
-            <div className="lg:col-span-6">
-              <p className="m-0 text-xs tracking-[0.25em] uppercase font-semibold" style={{ color: 'hsl(0 0% 100% / 0.75)' }}>{page.eyebrow}</p>
-              <h1 className="mt-6 mb-0 text-5xl sm:text-6xl md:text-7xl font-light tracking-tight leading-[1.02] [text-wrap:balance]">{page.h1}</h1>
-              <p className="mt-6 mb-0 max-w-xl text-lg md:text-xl font-light leading-relaxed" style={{ color: 'hsl(0 0% 100% / 0.85)' }}>{page.intro}</p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <ApplyButton />
-                <GhostButton href="/blog/how-to-get-to-roatan-from-the-us-and-canada" label="Travel guide" light />
-              </div>
+    <div style={{ backgroundColor: R.bg, color: R.text }}>
+      <header className="relative overflow-hidden min-h-[86vh] flex items-center">
+        <Img photo={{ ...P.room, src: page.cover, alt: page.coverAlt }} eager className="absolute inset-0 w-full h-full" />
+        <span aria-hidden="true" className="absolute inset-0" style={{ background: 'linear-gradient(90deg, rgba(40,22,14,0.8) 0%, rgba(58,33,22,0.45) 55%, rgba(58,33,22,0.15) 100%)' }} />
+        <div className={`relative w-full ${PAD} py-16 md:py-20 grid gap-12 lg:grid-cols-12 items-center text-white`}>
+          <div className="lg:col-span-6">
+            <Label color="rgba(255,255,255,0.75)">{page.eyebrow}</Label>
+            <h1 className="mt-5 mb-0 text-5xl sm:text-6xl md:text-[4.6rem] font-normal tracking-[-0.035em] leading-[1.02]">{page.h1}</h1>
+            <p className="mt-6 mb-0 max-w-xl text-lg leading-snug tracking-[-0.01em]" style={{ color: 'rgba(255,255,255,0.9)' }}>{page.intro}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Btn variant="light">Apply</Btn>
+              <Btn variant="outline" href="/blog/how-to-get-to-roatan-from-the-us-and-canada">Travel guide</Btn>
             </div>
-            <div className="lg:col-span-6 lg:pl-6" style={{ color: colors.text }}>
-              <BoardingPass code={origin.code} name={origin.name} />
-            </div>
+          </div>
+          <div className="lg:col-span-6 lg:pl-8">
+            <BoardingPass code={origin.code} name={origin.name} />
           </div>
         </div>
       </header>
 
       {/* Flights: copy on the left, the routes on a departures board. */}
       {flights ? (
-        <section className="px-8 md:px-12 py-24 md:py-32 grid gap-10 lg:grid-cols-12 items-start">
+        <section className={`${PAD} py-20 md:py-28 grid gap-10 lg:grid-cols-12 items-start`}>
           <div className="lg:col-span-5">
-            <Marker label="Getting here" />
-            <h2 className="mt-6 mb-6 text-4xl md:text-5xl font-light tracking-tight leading-[1.05]">{flights.h}</h2>
-            <Paras section={flights} />
+            <Label>Getting here</Label>
+            <h2 className={`mt-4 mb-5 ${H2}`}>{flights.h}</h2>
+            <Text section={flights} />
           </div>
           <div className="lg:col-span-7">
-            {flights.list ? <DeparturesBoard items={flights.list} /> : <Img photo={P.trip} className="w-full aspect-[4/3] rounded-2xl" />}
+            {flights.list ? <DeparturesBoard items={flights.list} /> : <Img photo={P.trip} className="w-full aspect-[4/3]" />}
           </div>
         </section>
       ) : null}
 
+      <Tiles
+        tiles={[
+          { bg: R.olive, fg: R.white, small: 'Time zone', big: 'UTC−6', title: 'All year, no daylight saving', note: 'Your working day stays in sync with home.' },
+          { bg: R.blue, small: 'Price', big: '$999', title: 'A month, everything in', note: 'Studio, coworking, pool, gym, sauna and the community.' },
+          { bg: R.brown, fg: R.white, small: 'Internet', big: '260', title: 'Mbps in the coworking', note: 'Calls, uploads and remote work without waiting.' },
+          { bg: R.sage, small: 'Company', big: '40 min', title: 'To register in Próspera', note: 'Help with Próspera E-Residency is part of the stay.' },
+        ]}
+      />
+
+      {first ? (
+        <div className="pt-20 md:pt-28">
+          <ShapedSection label="Before you go" section={first} photos={[P.beach, P.pool, P.diving]} />
+        </div>
+      ) : null}
+
       {/* The rest of the copy, with a photo after every few sections. */}
-      <div className="px-8 md:px-12 pb-16">
-        <div className="mx-auto max-w-3xl">
+      <div className={`${PAD} pb-16`} style={{ backgroundColor: R.band }}>
+        <div className="mx-auto max-w-3xl pt-8">
           {route.map((s, i) => (
             <div key={s.h}>
-              <Stop section={s} />
-              {i % 3 === 1 && ROUTE_PHOTOS[Math.floor(i / 3)] ? (
-                <figure className="m-0 relative pb-12 md:pb-16">
-                  <Img photo={ROUTE_PHOTOS[Math.floor(i / 3)]} className="w-full aspect-[16/9] rounded-2xl" />
-                  <figcaption className="absolute top-4 left-4 rounded-full bg-white px-3 py-1.5 text-[10px] tracking-[0.2em] uppercase font-semibold">
-                    {ROUTE_PHOTOS[Math.floor(i / 3)].label}
-                  </figcaption>
-                </figure>
+              <Block section={s} n={i + 1} />
+              {i % 3 === 1 && BETWEEN[Math.floor(i / 3)] ? (
+                <Img photo={BETWEEN[Math.floor(i / 3)]} className="w-full aspect-[16/9] mb-12 md:mb-14" />
               ) : null}
             </div>
           ))}
         </div>
       </div>
 
-      {/* On arrival: the numbers on a dark band. */}
-      <section className="px-4 md:px-6 py-10">
-        <div className="rounded-3xl px-8 md:px-12 py-16 md:py-20 text-white" style={{ backgroundColor: DARK_PANEL }}>
-          <Marker label="When you land" light />
-          <p className="mt-6 mb-0 max-w-3xl text-3xl md:text-5xl font-light tracking-tight leading-[1.1]">Your studio, the coworking and the pool are in one building.</p>
-          <dl className="mt-14 m-0 grid grid-cols-2 lg:grid-cols-4 gap-y-10 border-t pt-10" style={{ borderColor: LINE }}>
-            {STATS.map((s) => (
-              <div key={s.value} className="pr-6">
-                <dt className="sr-only">{s.label}</dt>
-                <dd className="m-0">
-                  <span className="block text-4xl md:text-5xl font-light tracking-tight whitespace-nowrap">{s.value}</span>
-                  <span className="mt-3 block text-sm font-light" style={{ color: WHITE_MUTED }}>{s.label}</span>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      <Pricing />
-      <Faq page={page} variant="split" />
-      <section className="px-8 md:px-12 pb-8 text-center">
-        <Link href="/coliving" className={`${PILL} border hover:bg-white`} style={{ borderColor: colors.border, color: colors.text }}>All coliving guides</Link>
-      </section>
-    </>
+      <PriceCard />
+      <RenewFaq page={page} />
+    </div>
   );
 }

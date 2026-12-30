@@ -1,148 +1,123 @@
-import Link from 'next/link';
-import { Asterisk, Building2, Clock, Wifi } from 'lucide-react';
-import { colors } from '../../blog/_components/format';
-import { DARK_PANEL, Marker, PILL, STATS } from '../landingKit';
+import { Building2, Sparkles, Waves, Wifi } from 'lucide-react';
+import { STATS } from '../landingKit';
 import type { Landing } from '@/seo/landings';
-import { ApplyButton, DotList, Faq, Img, P, Paras, Pricing, body, pad2, sectionsOf, splitSentence, type Photo } from './kit';
+import { Img, P, sectionsOf, splitSentence, type Photo } from './kit';
+import { Btn, CategoryList, StatRows, H2, Label, MONO, PAD, PhotoQuote, PriceCard, R, RenewFaq, Rows, Text, Tiles } from './renew';
+import { CardHero, ShapedSection, Statement } from './glossy';
 
 /**
- * The one template for the "coliving for …" pages:
- * a photo hero with features and the intro, the first section as a big
- * statement, a wide photo with the numbers on it, then the rest of the copy
- * beside a sticky table of contents, the pricing card and the FAQ. The copy
- * comes unchanged from seo/landings.ts.
+ * The one template for the "coliving for …" pages, in the Renew style:
+ * a colour card beside the cover photo, the intro as a big statement, numbers
+ * as ruled rows, the first section beside shaped photos, what
+ * is in the building, the rest of the copy beside a contents list, tiles,
+ * a photo with a quote, pricing and the FAQ. Copy comes from seo/landings.ts.
  */
 
-const LIGHT_CARD = 'hsl(0 0% 100% / 0.35)';
-const WHITE_MUTED = 'hsl(0 0% 100% / 0.62)';
-
-/** The wide photo under the statement, picked by slug so pages differ a little. */
-const WIDE: Photo[] = [P.pool, P.coworking, P.sunset, P.dinner, P.room, P.beach, P.talks];
-function wideFor(slug: string) {
+const WIDE: Photo[] = [P.pool, P.sunset, P.dinner, P.beach, P.talks, P.diving, P.trip];
+function pickBySlug<T>(list: T[], slug: string, offset = 0) {
   let h = 0;
   for (const c of slug) h = (h * 31 + c.charCodeAt(0)) % 997;
-  return WIDE[h % WIDE.length];
+  return list[(h + offset) % list.length];
 }
+
+const NOTES = [
+  'Your own furnished studio, coworking, pool, gym and sauna.',
+  'Most members stay one to three months of focused work.',
+  'About 250 Mbps up too, for calls, uploads and remote work.',
+  'Register a business in Próspera through its regulatory sandbox.',
+];
 
 export function ColivingTemplate({ page }: { page: Landing }) {
   const sections = sectionsOf(page);
   const [lead, ...rest] = sections;
-  const wide = wideFor(page.slug);
-  const quoteAt = Math.min(3, rest.length - 1);
-  const quote = rest[quoteAt]?.p?.[0];
-  const features = [
-    { icon: Wifi, h: '260 Mbps internet', p: 'About 250 Mbps up, for calls, uploads and remote work.' },
-    { icon: Clock, h: 'UTC−6 all year', p: 'Workdays overlap with teams across North America.' },
-    { icon: Building2, h: 'One building', p: 'Studio, coworking, pool, gym and sauna in Duna Tower.' },
-  ];
+  const quoteFrom = rest[Math.min(2, rest.length - 1)]?.p?.[0];
+  const icon = 'w-7 h-7';
   return (
-    <>
-      <header className="px-4 md:px-6 pt-4">
-        <div className="relative overflow-hidden rounded-3xl min-h-[86vh] flex flex-col justify-between gap-10 text-white">
-          <Img photo={{ ...P.room, src: page.cover, alt: page.coverAlt }} eager className="absolute inset-0 w-full h-full" />
-          <span aria-hidden="true" className="absolute inset-0" style={{ background: 'linear-gradient(to bottom, rgba(30,14,5,0.6) 0%, rgba(30,14,5,0.35) 40%, rgba(30,14,5,0.85) 100%)' }} />
-          <div className="relative px-8 md:px-12 pt-12 md:pt-16">
-            <p className="m-0 text-xs tracking-[0.25em] uppercase font-semibold" style={{ color: 'hsl(0 0% 100% / 0.75)' }}>{page.eyebrow}</p>
-            <h1 className="mt-6 mb-0 max-w-4xl text-5xl sm:text-6xl md:text-7xl font-light tracking-tight leading-[1.02]">{page.h1}</h1>
-          </div>
-          <div className="relative px-8 md:px-12 pb-12 md:pb-14 grid gap-10 lg:grid-cols-2 items-end">
-            <ul className="hidden md:block list-none p-0 m-0 space-y-5 max-w-sm">
-              {features.map(({ icon: Icon, h, p }) => (
-                <li key={h} className="flex gap-4">
-                  <Icon className="w-6 h-6 shrink-0 mt-0.5" strokeWidth={1.4} aria-hidden="true" />
-                  <span>
-                    <span className="block text-sm font-medium">{h}</span>
-                    <span className="block text-xs font-light leading-relaxed" style={{ color: 'hsl(0 0% 100% / 0.7)' }}>{p}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <div className="lg:justify-self-end max-w-lg">
-              <p className="m-0 text-xl md:text-2xl font-light leading-snug">{page.intro}</p>
-              <div className="mt-8"><ApplyButton /></div>
-            </div>
-          </div>
-        </div>
-      </header>
+    <div style={{ backgroundColor: R.bg, color: R.text }}>
+      <CardHero
+        eyebrow={page.eyebrow}
+        title={page.h1}
+        intro="Apply in a few minutes. Stays start from one month."
+        photo={{ ...P.room, src: page.cover, alt: page.coverAlt }}
+        actions={<><Btn>Apply</Btn><Btn variant="line" href="#numbers">Explore</Btn></>}
+      />
+      <Statement>{page.intro}</Statement>
 
-      <section className="px-8 md:px-12 pt-20 md:pt-28">
-        <h2 className="m-0 flex items-center gap-3 text-xs tracking-[0.25em] uppercase font-semibold">
-          <Asterisk className="w-5 h-5" style={{ color: colors.accent }} aria-hidden="true" /> {lead.h}
-        </h2>
-        <p className="mt-10 mb-0 max-w-5xl text-4xl sm:text-5xl md:text-6xl font-light tracking-tight leading-[1.08]">{splitSentence(lead.p?.[0] ?? '')[0]}</p>
-        <div className="mt-10 max-w-3xl">
-          {lead.p?.[0] && splitSentence(lead.p[0])[1] ? <p className={`${body} mt-0 mb-5`} style={{ color: colors.muted }}>{splitSentence(lead.p[0])[1]}</p> : null}
-          <Paras section={{ h: lead.h, p: lead.p?.slice(1) }} />
-          {lead.list ? <DotList items={lead.list} /> : null}
-        </div>
-      </section>
+      <div id="numbers" />
+      <StatRowsBlock />
 
-        <section aria-label="Builders Node in numbers" className="px-8 md:px-12 pt-16 md:pt-24">
-        <div className="relative">
-          <Img photo={wide} className="w-full rounded-2xl aspect-[4/3] md:aspect-[21/9]" />
-          <dl className="m-0 md:absolute md:bottom-6 md:left-6 md:right-6 mt-4 grid grid-cols-2 md:grid-cols-4 gap-2">
-            {STATS.map((s) => (
-              <div key={s.value} className="rounded-xl p-4 md:bg-white/85 md:backdrop-blur" style={{ backgroundColor: undefined }}>
-                <dt className="sr-only">{s.label}</dt>
-                <dd className="m-0">
-                  <span className="block text-2xl md:text-3xl font-light tracking-tight whitespace-nowrap">{s.value}</span>
-                  <span className="mt-1 block text-xs font-light" style={{ color: colors.muted }}>{s.label}</span>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
+      <div className="pt-20 md:pt-28" />
+      <ShapedSection label="Who it is for" section={lead} photos={[pickBySlug(WIDE, page.slug), P.coworking, pickBySlug(WIDE, page.slug, 2)]} />
 
-      {/* How it reads: a sticky list of steps beside the copy. */}
-      <section className="px-8 md:px-12 py-24 md:py-32 grid gap-12 lg:grid-cols-12" style={{ backgroundColor: LIGHT_CARD }}>
+      <CategoryList
+        label="Inside Duna Tower"
+        items={[
+          { icon: <Building2 className={icon} strokeWidth={1} />, label: 'Your own studio', href: '/pricing' },
+          { icon: <Wifi className={icon} strokeWidth={1} />, label: 'Coworking at 260 Mbps', href: '/pricing' },
+          { icon: <Waves className={icon} strokeWidth={1} />, label: 'Pool, gym and sauna', href: '/pricing' },
+          { icon: <Sparkles className={icon} strokeWidth={1} />, label: 'Help with Próspera E-Residency', href: '/glossary/e-residency' },
+        ]}
+      />
+
+      {/* The rest of the copy beside a contents list. */}
+      <section className={`${PAD} py-20 md:py-28 grid gap-12 lg:grid-cols-12`} style={{ backgroundColor: R.band }}>
         <nav aria-label="On this page" className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">
-            <Marker label="On this page" />
-            <ol className="mt-8 list-none p-0 m-0 border-t" style={{ borderColor: colors.border }}>
+            <Label>The guide</Label>
+            <p className={`mt-4 mb-0 ${H2} !text-2xl md:!text-3xl max-w-[16rem]`}>Everything to know before you come.</p>
+            <ol className="mt-10 list-none p-0 m-0">
               {rest.map((s, i) => (
-                <li key={s.h} className="border-b" style={{ borderColor: colors.border }}>
-                  <a href={`#s${i + 1}`} className="flex gap-4 py-3 text-[11px] tracking-[0.18em] uppercase hover:opacity-70" style={{ color: i === 0 ? colors.text : colors.muted }}>
-                    {i === 0 ? <span aria-hidden="true" className="mt-1 h-2 w-2 shrink-0" style={{ backgroundColor: colors.text }} /> : <span aria-hidden="true" className="w-2 shrink-0" />}
+                <li key={s.h} className="border-b" style={{ borderColor: R.line }}>
+                  <a href={`#s${i + 1}`} className={`flex items-center gap-3 py-2.5 ${MONO} hover:opacity-70`} style={{ color: i === 0 ? R.text : R.muted }}>
+                    <span aria-hidden="true" className="w-1.5 h-1.5 shrink-0" style={{ backgroundColor: i === 0 ? R.text : 'transparent' }} />
                     {s.h}
                   </a>
                 </li>
               ))}
             </ol>
-            <div className="mt-8"><ApplyButton label="Apply now" /></div>
+            <div className="mt-8"><Btn>Apply now</Btn></div>
           </div>
         </nav>
-        <div className="lg:col-span-8 space-y-20">
+        <div className="lg:col-span-7 lg:col-start-6 space-y-16">
           {rest.map((s, i) => (
-            <div key={s.h}>
-              <section id={`s${i + 1}`} className="scroll-mt-28">
-                <p className="m-0 text-xs tracking-[0.15em]" style={{ color: colors.muted }}>Part {pad2(i + 1)}</p>
-                <h2 className="mt-4 mb-6 text-3xl md:text-4xl font-light tracking-tight leading-[1.1]">{s.h}</h2>
-                <Paras section={s} />
-                {s.list ? <DotList items={s.list} /> : null}
-                {i === 1 ? <Img photo={P.talks} className="mt-10 w-full aspect-[16/9] rounded-2xl" /> : null}
-                {i === 5 ? <Img photo={P.sunset} className="mt-10 w-full aspect-[16/9] rounded-2xl" /> : null}
-              </section>
-              {i === quoteAt - 1 && quote ? (
-                <figure className="mt-20 m-0 rounded-2xl overflow-hidden grid md:grid-cols-2" style={{ backgroundColor: DARK_PANEL }}>
-                  <div className="p-8 md:p-10 text-white flex flex-col justify-between gap-8">
-                    <span aria-hidden="true" className="text-6xl leading-none" style={{ color: colors.accent }}>&rdquo;</span>
-                    <blockquote className="m-0 text-xl md:text-2xl font-light leading-snug">{splitSentence(quote)[0]}</blockquote>
-                    <figcaption className="text-xs tracking-[0.2em] uppercase" style={{ color: WHITE_MUTED }}>Builders Node</figcaption>
-                  </div>
-                  <Img photo={P.demo} className="w-full h-full min-h-[260px]" />
-                </figure>
-              ) : null}
-            </div>
+            <section key={s.h} id={`s${i + 1}`} className="scroll-mt-28">
+              <Label>{String(i + 1).padStart(2, '0')}</Label>
+              <h2 className={`mt-3 mb-5 ${H2} !text-2xl md:!text-[2rem]`}>{s.h}</h2>
+              <Text section={s} />
+              {s.list ? <Rows items={s.list} /> : null}
+              {i === 1 ? <Img photo={pickBySlug([P.coworking, P.talks, P.demo], page.slug)} className="mt-10 w-full aspect-[16/10]" /> : null}
+            </section>
           ))}
         </div>
       </section>
 
-      <Pricing />
-      <Faq page={page} variant="numbered" />
-      <section className="px-8 md:px-12 pb-8 text-center">
-        <Link href="/coliving" className={`${PILL} border hover:bg-white`} style={{ borderColor: colors.border, color: colors.text }}>All coliving guides</Link>
+      <section className={`${PAD} pt-20 md:pt-28 pb-10`}>
+        <Label>Why Builders Node</Label>
+        <p className={`mt-4 mb-0 ${H2}`}>Built for people who build.</p>
       </section>
-    </>
+      <Tiles
+        tiles={[
+          { bg: R.olive, fg: R.white, small: 'Internet', big: '260', title: 'Mbps in the coworking', note: 'Symmetric enough for calls, uploads and remote work.' },
+          { bg: R.blue, small: 'Time zone', big: 'UTC−6', title: 'In sync with North America', note: 'Central Standard Time all year, no daylight saving.' },
+          { bg: R.brown, fg: R.white, small: 'Company', big: '40 min', title: 'To register in Próspera', note: 'Help with Próspera E-Residency is part of the stay.' },
+          { bg: R.sage, small: 'Stay', big: '1 mo+', title: 'Minimum stay', note: 'Come for a month or longer and change dates with the team.' },
+        ]}
+      />
+
+      {quoteFrom ? <PhotoQuote photo={pickBySlug(WIDE, page.slug, 3)} quote={splitSentence(quoteFrom)[0]} by="Builders Node" /> : null}
+
+      <PriceCard />
+      <RenewFaq page={page} />
+    </div>
+  );
+}
+
+function StatRowsBlock() {
+  return (
+    <StatRows
+      label="Measured stats"
+      title="Coliving built around the work, not the trip."
+      stats={STATS.map((s, i) => ({ value: s.value, label: s.label, note: NOTES[i] }))}
+    />
   );
 }

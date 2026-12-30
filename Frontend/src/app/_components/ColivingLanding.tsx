@@ -1,6 +1,7 @@
 import { SiteChrome } from './SiteChrome';
 import { JsonLd } from './JsonLd';
-import { LinkGrid, crumbsFor, relatedFor } from './LandingPage';
+import { crumbsFor, relatedFor } from './LandingPage';
+import { R, RenewLinks } from './coliving/renew';
 import { ColivingTemplate } from './coliving/template';
 import { ColivingFromTemplate } from './coliving/from-template';
 import { landingPath, type Landing } from '@/seo/landings';
@@ -25,7 +26,7 @@ export function ColivingLanding({ page }: { page: Landing }) {
       />
       <main>
         {page.kind === 'country' ? <ColivingFromTemplate page={page} /> : <ColivingTemplate page={page} />}
-        <LinkGrid title="Keep exploring" links={relatedFor(page)} />
+        <div style={{ backgroundColor: R.bg }}><RenewLinks links={relatedFor(page)} /></div>
       </main>
     </SiteChrome>
   );
