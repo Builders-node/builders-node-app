@@ -5,6 +5,7 @@ import { Img, P, sectionsOf, splitSentence, type Photo } from './kit';
 import { Btn, CategoryList, H2, Label, MONO, PAD, PhotoQuote, PriceCard, R, RenewFaq, Rows, Text, Tiles } from './renew';
 import { CardHero, ShapedSection, Statement } from './glossy';
 import { ScatterStats } from './scatter-stats';
+import { Toc } from './toc';
 
 /**
  * The one template for the "coliving for …" pages, in the Renew style:
@@ -66,16 +67,7 @@ export function ColivingTemplate({ page }: { page: Landing }) {
           <div className="lg:sticky lg:top-28">
             <Label>The guide</Label>
             <p className={`mt-4 mb-0 ${H2} !text-2xl md:!text-3xl max-w-[16rem]`}>Everything to know before you come.</p>
-            <ol className="mt-10 list-none p-0 m-0">
-              {rest.map((s, i) => (
-                <li key={s.h} className="border-b" style={{ borderColor: R.line }}>
-                  <a href={`#s${i + 1}`} className={`flex items-center gap-3 py-2.5 ${MONO} hover:opacity-70`} style={{ color: i === 0 ? R.text : R.muted }}>
-                    <span aria-hidden="true" className="w-1.5 h-1.5 shrink-0" style={{ backgroundColor: i === 0 ? R.text : 'transparent' }} />
-                    {s.h}
-                  </a>
-                </li>
-              ))}
-            </ol>
+            <Toc items={rest.map((s, i) => ({ id: `s${i + 1}`, label: s.h }))} />
             <div className="mt-8"><Btn>Apply now</Btn></div>
           </div>
         </nav>
