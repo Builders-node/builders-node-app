@@ -40,19 +40,40 @@ export function isTokenExpired(token: string | null): boolean {
  * that's been superseded — a slow earlier response can no longer overwrite a
  * newer one (the directory search used to do exactly that).
  */
+/**
+ * A read that dies on the network ("Failed to fetch") is tried once more after
+ * a short pause. The admin opens with a burst of parallel reads, and one of
+ * them landing on an API instance that is still starting up used to leave a
+ * permanent error banner over a page whose data was fine. Only GET is retried:
+ * a write that failed mid-flight may already have happened.
+ */
+async function fetchWithRetry(url: string, init: RequestInit): Promise<Response> {
+  const method = (init.method ?? 'GET').toUpperCase();
+  try {
+    return await fetch(url, init);
+  } catch (caught) {
+    const aborted = init.signal?.aborted || (caught instanceof DOMException && caught.name === 'AbortError');
+    if (method !== 'GET' || aborted || !(caught instanceof TypeError)) throw caught;
+    await new Promise((resolve) => setTimeout(resolve, 600));
+    if (init.signal?.aborted) throw caught;
+    return fetch(url, init);
+  }
+}
+
 export async function apiRequest<T>(path: string, options?: RequestInit): Promise<T> {
   const token = localStorage.getItem('terminus_access_token');
   // `headers` after the spread, not before it: an options object carrying its
   // own headers used to replace this merged one wholesale, silently dropping
   // the Authorization header the line above just built.
-  const response = await fetch(`${API_BASE_URL}${path}`, {
+  const init: RequestInit = {
     ...options,
     headers: {
       'Content-Type': 'application/json',
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...(options?.headers ?? {}),
     },
-  });
+  };
+  const response = await fetchWithRetry(`${API_BASE_URL}${path}`, init);
 
   if (!response.ok) {
     const body = await response.json().catch(() => ({}));
