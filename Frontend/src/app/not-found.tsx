@@ -16,7 +16,7 @@ export default function NotFound() {
     <SiteChrome>
       <main>
         <section className="px-8 md:px-12 pt-16 md:pt-24 pb-12">
-          <p className="text-xs font-mono tracking-[0.14em] uppercase font-normal" style={{ color: colors.accentDark }}>404</p>
+          <p className="text-xs font-mono tracking-normal font-normal" style={{ color: colors.accentDark }}>404</p>
           <h1 className="mt-4 text-4xl sm:text-5xl md:text-6xl font-normal tracking-[-0.025em] leading-[1.05]">Page not found</h1>
           <p className="mt-6 text-lg md:text-xl font-light leading-relaxed max-w-2xl" style={{ color: colors.muted }}>
             The link may be old or mistyped. Try one of these instead.
@@ -24,14 +24,14 @@ export default function NotFound() {
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
               href="/"
-              className="rounded-md px-7 py-3.5 text-xs font-mono tracking-[0.14em] uppercase font-normal text-white transition-transform hover:scale-105"
+              className="rounded-md px-7 py-3.5 text-xs font-mono tracking-normal font-normal text-white transition-transform hover:scale-105"
               style={{ backgroundColor: '#EA5404' }}
             >
               Go to the homepage
             </Link>
             <Link
               href="/blog"
-              className="rounded-md px-7 py-3.5 text-xs font-mono tracking-[0.14em] uppercase font-normal border transition-colors hover:bg-white"
+              className="rounded-md px-7 py-3.5 text-xs font-mono tracking-normal font-normal border transition-colors hover:bg-white"
               style={{ borderColor: colors.border, color: colors.text }}
             >
               Read the blog

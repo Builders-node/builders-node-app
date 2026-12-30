@@ -42,7 +42,7 @@ export default async function OgImage({ params }: { params: Promise<{ slug: stri
         <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: 64, width: '100%' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
             <div style={{ width: 14, height: 14, borderRadius: 7, backgroundColor: '#EA5404' }} />
-            <div style={{ color: '#fff', fontSize: 26, letterSpacing: 4, textTransform: 'uppercase' }}>
+            <div style={{ color: '#fff', fontSize: 26, letterSpacing: 4, textTransform: '' }}>
               {`Builders Node · ${post?.category ?? 'Blog'}`}
             </div>
           </div>

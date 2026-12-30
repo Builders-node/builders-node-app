@@ -42,7 +42,7 @@ export function NotFound({ setActivePage, currentUserId }: NotFoundProps) {
 
       <main className="px-8 md:px-12 pb-28 pt-16 sm:pt-24">
         <div className="max-w-2xl mx-auto text-center">
-          <p className="text-xs font-mono tracking-[0.14em] uppercase mb-5" style={{ color: 'hsl(27 9% 40%)' }}>
+          <p className="text-xs font-mono tracking-normal mb-5" style={{ color: 'hsl(27 9% 40%)' }}>
             404
           </p>
           <h1 className="text-4xl sm:text-5xl font-normal tracking-[-0.025em] leading-[1.05]">Page not found</h1>
@@ -53,7 +53,7 @@ export function NotFound({ setActivePage, currentUserId }: NotFoundProps) {
             <a
               href={currentUserId ? '/account' : '/'}
               onClick={(e) => go(e, home)}
-              className="inline-flex items-center h-12 px-7 text-xs font-mono tracking-[0.14em] uppercase font-normal rounded-md no-underline"
+              className="inline-flex items-center h-12 px-7 text-xs font-mono tracking-normal font-normal rounded-md no-underline"
               style={{ backgroundColor: 'hsl(22 43% 10%)', color: 'hsl(46 27% 91%)' }}
             >
               {currentUserId ? 'Go to your account' : 'Go to the homepage'}

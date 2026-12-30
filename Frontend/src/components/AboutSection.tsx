@@ -37,7 +37,7 @@ const AboutSection = ({ label, statement = DEFAULT_STATEMENT, body, showLearnMor
       {/* Top large statement */}
       <div className="max-w-4xl mb-20 md:mb-32">
         {label ? (
-          <p className="text-xs font-mono tracking-[0.14em] uppercase mb-6" style={{ color: "hsl(0 0% 40%)" }}>
+          <p className="text-xs font-mono tracking-normal mb-6" style={{ color: "hsl(0 0% 40%)" }}>
             {label}
           </p>
         ) : null}
@@ -55,7 +55,7 @@ const AboutSection = ({ label, statement = DEFAULT_STATEMENT, body, showLearnMor
         {/* Left column - label + photos */}
         <div>
           <p
-            className="text-xs font-mono tracking-[0.14em] uppercase mb-8"
+            className="text-xs font-mono tracking-normal mb-8"
             style={{ color: "hsl(0 0% 40%)" }}
           >
             Our Community
@@ -127,7 +127,7 @@ const AboutSection = ({ label, statement = DEFAULT_STATEMENT, body, showLearnMor
             href="https://x.com/syrtsov_ivan/status/2085041095109419206"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm font-medium uppercase tracking-[0.15em] border-b pb-1 transition-opacity hover:opacity-70"
+            className="inline-flex items-center gap-2 text-sm font-medium tracking-normal border-b pb-1 transition-opacity hover:opacity-70"
             style={{ color: "hsl(22 43% 10%)", borderColor: "hsl(22 43% 10%)" }}
           >
             Learn more about us

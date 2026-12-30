@@ -24,7 +24,7 @@ const advantages = [
   { num: "/05", icon: Waves, title: "Las Verandas & Duna Pool", tags: "LEISURE, RESORT", image: advPool, description: "Resort-style infinity pool overlooking the Caribbean Sea, with poolside bar and lounge areas." },
   { num: "/06", icon: Trophy, title: "Tennis Court", tags: "SPORTS, LAS VERANDAS", image: advTennis, description: "You get access to a tennis court designed for performance and connection - where every match becomes an opportunity to improve your game, meet driven people, and be part of a high-level community." },
   
-  { num: "/07", icon: Utensils, title: "Nutrition Meals", tags: "COMING SOON", image: advMeals, description: "Clean, balanced meals designed for performance. A full meal plan with three daily meals, delivered consistently." },
+  { num: "/07", icon: Utensils, title: "Nutrition Meals", tags: "Coming soon", image: advMeals, description: "Clean, balanced meals designed for performance. A full meal plan with three daily meals, delivered consistently." },
   { num: "/08", icon: CircleDot, title: "Pickleball Court", tags: "SPORTS, COMMUNITY", image: advTennis, description: "Fast-growing sport perfect for networking and fun. Play pickleball in a resort setting with fellow entrepreneurs." },
   { num: "/09", icon: HeartPulse, title: "Fitness Classes", tags: "WELLNESS, GROUP", image: advFitness, description: "Group fitness sessions led by professional trainers. From HIIT to yoga, stay active and build connections." },
   { num: "/10", icon: BookOpen, title: "Workshops", tags: "EDUCATION, GROWTH", image: advWorkshops, description: "Regular workshops on business, technology, and personal development. Learn from experts and fellow community members." },
@@ -64,7 +64,7 @@ const AdvantagesSection = ({ only, rename }: AdvantagesSectionProps = {}) => {
       <div>
         {/* Header */}
         <div className="mb-16">
-          <p className="text-xs font-mono tracking-[0.14em] uppercase mb-4" style={{ color: textMuted }}>
+          <p className="text-xs font-mono tracking-normal mb-4" style={{ color: textMuted }}>
             Advantages
           </p>
           {/* Not rendered until the price is in. The animation splits this
@@ -113,7 +113,7 @@ const AdvantagesSection = ({ only, rename }: AdvantagesSectionProps = {}) => {
                     </h3>
                   </div>
                   <span
-                    className="text-[11px] font-mono tracking-[0.14em] uppercase hidden md:block"
+                    className="text-[11px] font-mono tracking-normal hidden md:block"
                     style={{ color: textMuted }}
                   >
                     {item.tags}

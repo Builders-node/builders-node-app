@@ -55,7 +55,7 @@ Rules:
   - Statement line: `text-3xl → md:text-6xl`, `leading-[1.12]`
   - Body: `text-[15px] md:text-base leading-relaxed`, in `muted` (the `TEXT` constant)
 - **Mono labels**: every eyebrow, tag, button label and small caption.
-  `font-mono text-[10px] md:text-[11px] tracking-[0.14em] uppercase` (the `MONO` constant,
+  `font-mono text-[10px] md:text-[11px] tracking-normal` (the `MONO` constant, sentence case,
   rendered by `<Label>`).
 - **Yellow hero card only**: `font-semibold tracking-[-0.045em]` for a bolder, playful H1.
 - Section headings use a mono label above a sans heading, e.g. `MEASURED STATS` /
@@ -84,7 +84,7 @@ All live in `coliving/renew.tsx` unless noted.
 | Component | What it is |
 | --- | --- |
 | `Btn` | `rounded-md` mono button. Variants: `dark` (orange primary, default), `light` (cream on photos), `outline` (white line on photos), `line` (brown line on light or yellow surfaces) |
-| `Label` | Mono uppercase eyebrow |
+| `Label` | Mono sentence-case eyebrow |
 | `Text` | Paragraphs in muted body type |
 | `Rows` | Ruled list with a small orange square marker |
 | `StatRows` | Numbers as ruled rows. Row 2 opens on `band` with a brown card, a big value and Apply |

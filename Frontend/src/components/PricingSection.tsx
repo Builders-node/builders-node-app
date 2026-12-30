@@ -47,7 +47,7 @@ const PLANS: Plan[] = [
   },
 ];
 
-// The landing's own palette and type — light headings, muted body, uppercase
+// The landing's own palette and type — light headings, muted body,
 // tracked labels and buttons — rather than the mock-up's heavier weights.
 const textDark = "hsl(22 43% 10%)";
 const textMuted = "hsl(27 9% 40%)";
@@ -82,11 +82,11 @@ const PricingSection = () => {
 
             <div className="flex flex-col flex-1 px-4 sm:px-5 pt-7 pb-4 lg:order-1 lg:py-6">
               <div className="flex items-center justify-between gap-3 mb-4">
-                <h3 className="text-xs font-mono tracking-[0.14em] uppercase font-normal" style={{ color: textMuted }}>
+                <h3 className="text-xs font-mono tracking-normal font-normal" style={{ color: textMuted }}>
                   {plan.name}
                 </h3>
                 {plan.popular ? (
-                  <span className="rounded-md px-3 py-1.5 text-[10px] font-mono tracking-[0.14em] uppercase font-normal text-white" style={{ backgroundColor: accent }}>
+                  <span className="rounded-md px-3 py-1.5 text-[10px] font-mono tracking-normal font-normal text-white" style={{ backgroundColor: accent }}>
                     Most popular
                   </span>
                 ) : null}
@@ -109,7 +109,7 @@ const PricingSection = () => {
               <button
                 type="button"
                 onClick={openApply}
-                className="w-full rounded-md py-3.5 text-xs font-mono tracking-[0.14em] uppercase font-normal text-white border-0 cursor-pointer transition-all duration-300 hover:scale-[1.02]"
+                className="w-full rounded-md py-3.5 text-xs font-mono tracking-normal font-normal text-white border-0 cursor-pointer transition-all duration-300 hover:scale-[1.02]"
                 style={{
                   backgroundColor: plan.popular ? accent : textDark,
                   
@@ -219,7 +219,7 @@ function PhotoSlider({ plan, onOpen }: { plan: Plan; onOpen: (index: number) => 
         <ArrowRight size={16} />
       </button>
       <span
-        className="absolute bottom-3 right-3 rounded-md px-3 py-1.5 text-[10px] tracking-[0.15em] uppercase font-semibold text-white pointer-events-none"
+        className="absolute bottom-3 right-3 rounded-md px-3 py-1.5 text-[10px] tracking-normal font-semibold text-white pointer-events-none"
         style={{ backgroundColor: "hsl(22 43% 10% / 0.75)" }}
         aria-hidden="true"
       >

@@ -178,7 +178,7 @@ const TweetCard = ({ tweet }: { tweet: Tweet }) => (
     )}
 
     <div
-      className="flex items-center gap-2 mt-4 pt-4 text-xs tracking-wide uppercase"
+      className="flex items-center gap-2 mt-4 pt-4 text-xs tracking-normal"
       style={{ color: "hsl(27 9% 40%)", borderTop: "1px solid hsl(22 43% 10% / 0.08)" }}
     >
       <span>{tweet.date}</span>
@@ -197,7 +197,7 @@ const TwitterSection = ({ hide = [] }: { hide?: string[] } = {}) => {
     <section className="py-24 md:py-32">
       {/* Header */}
       <div className="px-8 md:px-12 mb-16">
-        <p className="text-xs font-mono tracking-[0.14em] uppercase mb-4" style={{ color: "hsl(27 9% 40%)" }}>
+        <p className="text-xs font-mono tracking-normal mb-4" style={{ color: "hsl(27 9% 40%)" }}>
           Community
         </p>
         <h2

@@ -18,7 +18,7 @@ export function PostCard({ post, large = false }: { post: BlogPostMeta; large?: 
         />
       </Link>
       <div className={large ? '' : 'mt-5 flex flex-col flex-1'}>
-        <p className="text-[11px] font-mono tracking-[0.14em] uppercase font-normal" style={{ color: colors.accentDark }}>
+        <p className="text-[11px] font-mono tracking-normal font-normal" style={{ color: colors.accentDark }}>
           {post.category}
         </p>
         <h2
@@ -31,7 +31,7 @@ export function PostCard({ post, large = false }: { post: BlogPostMeta; large?: 
         <p className={`mt-3 font-light leading-relaxed ${large ? 'text-base md:text-lg' : 'text-[15px]'}`} style={{ color: colors.muted }}>
           {post.description}
         </p>
-        <p className={`text-xs tracking-[0.12em] uppercase ${large ? 'mt-6' : 'mt-auto pt-5'}`} style={{ color: colors.muted }}>
+        <p className={`text-xs tracking-normal ${large ? 'mt-6' : 'mt-auto pt-5'}`} style={{ color: colors.muted }}>
           <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.readingMinutes} min read
         </p>
       </div>

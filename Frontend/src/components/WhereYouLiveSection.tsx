@@ -42,7 +42,7 @@ const WhereYouLiveSection = () => {
           href="https://prospera.co"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 text-sm font-medium uppercase tracking-[0.15em] border-b pb-1 transition-opacity hover:opacity-70"
+          className="inline-flex items-center gap-2 text-sm font-medium tracking-normal border-b pb-1 transition-opacity hover:opacity-70"
           style={{ color: textDark, borderColor: textDark }}
         >
           Learn more about Próspera
@@ -63,7 +63,7 @@ const WhereYouLiveSection = () => {
         />
         {/* Over the map, not part of it: the embed can't label its marker. */}
         <div
-          className="absolute top-3 left-3 inline-flex items-center gap-2 rounded-md px-4 py-2 text-[11px] font-mono tracking-[0.14em] uppercase font-normal pointer-events-none"
+          className="absolute top-3 left-3 inline-flex items-center gap-2 rounded-md px-4 py-2 text-[11px] font-mono tracking-normal font-normal pointer-events-none"
           style={{ backgroundColor: textDark, color: "#fff" }}
         >
           <span className="inline-block w-2 h-2 rounded-full" style={{ backgroundColor: accent }} aria-hidden="true" />

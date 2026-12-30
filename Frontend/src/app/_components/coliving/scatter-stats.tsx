@@ -14,7 +14,7 @@ const C = {
   brown: '#3A2116',
   orange: '#EA5404',
 };
-const MONO = 'font-mono text-[10px] md:text-[11px] tracking-[0.14em] uppercase';
+const MONO = 'font-mono text-[10px] md:text-[11px] tracking-normal';
 
 export type ScatterStat = { value: string; label: string };
 

@@ -296,7 +296,7 @@ button {
   color: var(--muted);
   font-size: 12px;
   font-weight: 720;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .hero-status-grid strong {
@@ -494,7 +494,7 @@ button {
 .auth-divider span {
   font-size: 12px;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .auth-links {
@@ -671,7 +671,7 @@ select:disabled {
   letter-spacing: 0.08em;
   margin-bottom: 2px;
   text-align: center;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .nav-item {
@@ -908,7 +908,7 @@ select:disabled {
   color: var(--muted);
   font-size: 12px;
   font-weight: 760;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .income-total strong {
@@ -966,7 +966,7 @@ select:disabled {
   color: var(--muted);
   font-size: 12px;
   font-weight: 720;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .funnel-summary strong {
@@ -1301,7 +1301,7 @@ select:disabled {
   letter-spacing: 0.04em;
   line-height: 1;
   padding: 3px 7px;
-  text-transform: uppercase;
+  text-transform: none;
   width: auto;
 }
 
@@ -1319,7 +1319,7 @@ select:disabled {
   letter-spacing: 0.04em;
   line-height: 1;
   padding: 3px 7px;
-  text-transform: uppercase;
+  text-transform: none;
   width: auto;
 }
 
@@ -1606,7 +1606,7 @@ select:disabled {
   letter-spacing: 0.05em;
   padding: 10px 12px;
   text-align: left;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .units-table td {
@@ -2006,7 +2006,7 @@ select:disabled {
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.03em;
-  text-transform: uppercase;
+  text-transform: none;
 }
 .applicant-answers__list dd {
   margin: 0;
@@ -2194,7 +2194,7 @@ select:disabled {
   font-size: 12px;
   font-weight: 720;
   padding-top: 0;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .admin-user-detail {
@@ -2990,7 +2990,7 @@ select:disabled {
   font-size: 12px;
   font-weight: 720;
   padding-top: 0;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .apartment-grid {
@@ -3923,7 +3923,7 @@ select:disabled {
 }
 .pipeline-col { background: rgba(0, 0, 0, 0.025); border: 1px solid var(--line, #edeef1); border-radius: 12px; padding: 10px; min-width: 0; }
 :root[data-theme='dark'] .pipeline-col { background: rgba(255, 255, 255, 0.03); }
-.pipeline-col__head { display: flex; align-items: center; justify-content: space-between; padding: 2px 4px 10px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted, var(--muted)); }
+.pipeline-col__head { display: flex; align-items: center; justify-content: space-between; padding: 2px 4px 10px; font-size: 0.8rem; font-weight: 700; text-transform: none; letter-spacing: 0.04em; color: var(--text-muted, var(--muted)); }
 .pipeline-col__head strong { background: var(--surface, #fff); border: 1px solid var(--line, #e7e9ee); border-radius: 999px; padding: 0 8px; font-size: 0.78rem; }
 .pipeline-col__cards { display: flex; flex-direction: column; gap: 10px; }
 .pipeline-empty { text-align: center; color: var(--text-muted, #b3b8c0); padding: 10px 0; margin: 0; }
@@ -4108,7 +4108,7 @@ select:disabled {
   border: 1px solid var(--line, #edeef1);
   font-size: 0.86rem;
 }
-.residency-note strong { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted, var(--muted)); }
+.residency-note strong { font-size: 0.78rem; text-transform: none; letter-spacing: 0.05em; color: var(--text-muted, var(--muted)); }
 .residency-note--pending { background: rgba(224, 160, 0, 0.08); border-color: rgba(224, 160, 0, 0.3); }
 .residency-note--pending strong { color: #b57a00; }
 .residency-note--good { background: rgba(47, 174, 102, 0.08); border-color: rgba(47, 174, 102, 0.3); }
@@ -4272,7 +4272,7 @@ select:disabled {
   min-width: 48px;
   padding: 7px 8px;
 }
-.cal-day__dow { font-size: 0.68rem; letter-spacing: 0.05em; text-transform: uppercase; }
+.cal-day__dow { font-size: 0.68rem; letter-spacing: 0.05em; text-transform: none; }
 .cal-day__num { font-size: 1rem; font-weight: 750; color: var(--text); }
 .cal-day--active {
   background: color-mix(in srgb, var(--accent) 10%, transparent);
@@ -4309,7 +4309,7 @@ select:disabled {
   color: var(--danger);
 }
 .cal-slot--past { opacity: 0.4; }
-.cal-slot__tag { font-size: 0.62rem; letter-spacing: 0.05em; text-transform: uppercase; }
+.cal-slot__tag { font-size: 0.62rem; letter-spacing: 0.05em; text-transform: none; }
 .cal-slot--active {
   background: var(--accent);
   border-color: var(--accent);
@@ -4376,7 +4376,7 @@ select:disabled {
   font-size: 0.72rem;
   letter-spacing: 0.05em;
   margin-bottom: 6px;
-  text-transform: uppercase;
+  text-transform: none;
   color: var(--muted);
 }
 .car-rules ul { margin: 0; padding-left: 1.1rem; }
@@ -4440,7 +4440,7 @@ select:disabled {
   font-size: 0.62rem;
   font-weight: 700;
   letter-spacing: 0.12em;
-  text-transform: uppercase;
+  text-transform: none;
   color: rgba(234, 84, 4, 0.9);
 }
 .apartment-tile__number {
@@ -4512,7 +4512,7 @@ select:disabled {
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.14em;
-  text-transform: uppercase;
+  text-transform: none;
   color: var(--text-muted, var(--muted));
   margin: 4px 0 2px;
 }
@@ -4556,7 +4556,7 @@ select:disabled {
   font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.14em;
-  text-transform: uppercase;
+  text-transform: none;
   color: rgba(234, 84, 4, 0.9);
 }
 .stay-card__status {
@@ -4564,7 +4564,7 @@ select:disabled {
   font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.1em;
-  text-transform: uppercase;
+  text-transform: none;
   padding: 3px 8px;
   border-radius: 999px;
   background: rgba(107, 114, 128, 0.1);
@@ -4843,7 +4843,7 @@ body:has(.modal-overlay) .onboarding-toast { display: none; }
 .onboarding-toast__text small {
   font-size: 0.68rem;
   letter-spacing: 0.06em;
-  text-transform: uppercase;
+  text-transform: none;
   color: rgba(255, 255, 255, 0.6);
 }
 .onboarding-toast__text strong {
@@ -5065,7 +5065,7 @@ body:has(.modal-overlay) .onboarding-toast { display: none; }
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.06em;
-  text-transform: uppercase;
+  text-transform: none;
   padding: 4px 10px;
   border-radius: 999px;
 }
@@ -5164,7 +5164,7 @@ body:has(.modal-overlay) .onboarding-toast { display: none; }
   font-size: 0.62rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
+  text-transform: none;
   padding: 2px 6px;
   border-radius: 999px;
   background: rgba(234, 84, 4, 0.12);
@@ -5259,7 +5259,7 @@ body:has(.modal-overlay) .onboarding-toast { display: none; }
   font-size: 0.62rem;
   font-weight: 700;
   letter-spacing: 0.1em;
-  text-transform: uppercase;
+  text-transform: none;
 }
 .event-card__date strong { font-size: 1.3rem; font-weight: 800; line-height: 1; }
 .event-card__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
@@ -5456,7 +5456,7 @@ body:has(.modal-overlay) .onboarding-toast { display: none; }
 }
 .pass-card__id { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .pass-card__id strong { font-size: 1.05rem; color: #1c1e24; }
-.pass-card__id span { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+.pass-card__id span { font-size: 0.78rem; color: var(--muted); text-transform: none; letter-spacing: 0.1em; }
 .pass-card__unit {
   font-size: 1.4rem;
   font-weight: 800;
@@ -5678,7 +5678,7 @@ body:has(.modal-overlay) .onboarding-toast { display: none; }
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.05em;
-  text-transform: uppercase;
+  text-transform: none;
 }
 .assign-row__values dd {
   font-size: 0.85rem;
@@ -5711,7 +5711,7 @@ body:has(.modal-overlay) .onboarding-toast { display: none; }
   font-weight: 700;
   gap: 4px;
   letter-spacing: 0.04em;
-  text-transform: uppercase;
+  text-transform: none;
 }
 .assign-row__form select {
   /* Undoes the uppercase label styling this sits inside; everything else —
@@ -5829,7 +5829,7 @@ body:has(.modal-overlay) .onboarding-toast { display: none; }
   font-weight: 700;
   letter-spacing: 0.03em;
   padding: 3px 9px;
-  text-transform: uppercase;
+  text-transform: none;
 }
 .invoice-status--good { background: rgba(11, 143, 31, 0.12); color: var(--good); }
 .invoice-status--attention { background: rgba(208, 108, 0, 0.12); color: var(--attention); }
@@ -5920,7 +5920,7 @@ body:has(.modal-overlay) .onboarding-toast { display: none; }
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.03em;
-  text-transform: uppercase;
+  text-transform: none;
 }
 .support-message p { font-size: 0.88rem; margin: 2px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .support-message time { color: var(--muted); display: block; font-size: 0.72rem; margin-top: 3px; }
@@ -5932,7 +5932,7 @@ body:has(.modal-overlay) .onboarding-toast { display: none; }
   font-weight: 700;
   letter-spacing: 0.03em;
   padding: 3px 9px;
-  text-transform: uppercase;
+  text-transform: none;
 }
 .support-status--open { background: rgba(208, 108, 0, 0.12); color: var(--attention); }
 .support-status--in_progress { background: rgba(234, 84, 4, 0.12); color: var(--accent); }
@@ -5973,7 +5973,7 @@ body:has(.modal-overlay) .onboarding-toast { display: none; }
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.03em;
-  text-transform: uppercase;
+  text-transform: none;
 }
 .ticket-message p { font-size: 0.85rem; margin: 2px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .ticket-reply { display: flex; gap: 8px; margin-bottom: 8px; }
@@ -6008,7 +6008,7 @@ body:has(.modal-overlay) .onboarding-toast { display: none; }
   font-weight: 700;
   gap: 4px;
   letter-spacing: 0.03em;
-  text-transform: uppercase;
+  text-transform: none;
 }
 .plan-row input:not([type='checkbox']) {
   font-size: 0.9rem;
@@ -6069,7 +6069,7 @@ body:has(.modal-overlay) .onboarding-toast { display: none; }
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.05em;
-  text-transform: uppercase;
+  text-transform: none;
 }
 .plan-card__prices dd { font-size: 0.95rem; font-weight: 650; margin: 2px 0 0; }
 .plan-card__end { align-items: center; display: flex; gap: 10px; justify-content: flex-end; }
@@ -6081,7 +6081,7 @@ body:has(.modal-overlay) .onboarding-toast { display: none; }
   font-weight: 700;
   letter-spacing: 0.03em;
   padding: 3px 9px;
-  text-transform: uppercase;
+  text-transform: none;
   white-space: nowrap;
 }
 .plan-badge--live { background: rgba(11, 143, 31, 0.12); color: var(--good); }
@@ -6113,7 +6113,7 @@ body:has(.modal-overlay) .onboarding-toast { display: none; }
   font-weight: 700;
   gap: 4px;
   letter-spacing: 0.03em;
-  text-transform: uppercase;
+  text-transform: none;
 }
 .campaign-form__optional { font-weight: 500; letter-spacing: 0; text-transform: none; }
 .campaign-form__hint { color: var(--muted); font-size: 0.78rem; margin: 0; }
@@ -6171,7 +6171,7 @@ body:has(.modal-overlay) .onboarding-toast { display: none; }
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.04em;
-  text-transform: uppercase;
+  text-transform: none;
 }
 .campaign-row__stats strong { font-size: 1.1rem; }
 .campaign-row__actions { display: flex; gap: 8px; }
@@ -6228,7 +6228,7 @@ body:has(.modal-overlay) .onboarding-toast { display: none; }
   font-weight: 700;
   letter-spacing: 0.04em;
   margin-right: 5px;
-  text-transform: uppercase;
+  text-transform: none;
 }
 .affiliate-row__links { display: flex; flex-wrap: wrap; gap: 10px; }
 .affiliate-row__links a {
@@ -6319,7 +6319,7 @@ body:has(.modal-overlay) .onboarding-toast { display: none; }
 .admin-metric__label {
   font-size: 11px;
   letter-spacing: 0.2em;
-  text-transform: uppercase;
+  text-transform: none;
   color: var(--text-muted);
   font-weight: 600;
 }

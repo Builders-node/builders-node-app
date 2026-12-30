@@ -86,7 +86,7 @@ const SpeakersSection = () => {
       <div className="relative z-10">
         {/* Header */}
         <div className="px-8 md:px-12 mb-16 md:mb-20">
-          <p className="text-xs font-mono tracking-[0.14em] uppercase mb-4 text-muted-foreground">
+          <p className="text-xs font-mono tracking-normal mb-4 text-muted-foreground">
             Notable Guests
           </p>
           <h2

@@ -25,7 +25,7 @@ export const R = {
 };
 
 export const PAD = 'px-6 md:px-12 lg:px-16';
-export const MONO = 'font-mono text-[10px] md:text-[11px] tracking-[0.14em] uppercase';
+export const MONO = 'font-mono text-[10px] md:text-[11px] tracking-normal';
 export const H2 = 'text-3xl md:text-[2.6rem] font-normal tracking-[-0.025em] leading-[1.1]';
 export const TEXT = 'text-[15px] md:text-base leading-relaxed';
 

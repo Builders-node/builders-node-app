@@ -35,7 +35,7 @@ function ApplyCard() {
       <p className="mt-2 text-sm font-light opacity-90">Your own apartment, coworking, pool and gym. Stays of 1+ month.</p>
       <Link
         href="/apply"
-        className="mt-5 inline-block rounded-md px-5 py-2.5 text-[11px] font-mono tracking-[0.14em] uppercase font-normal transition-transform hover:scale-105"
+        className="mt-5 inline-block rounded-md px-5 py-2.5 text-[11px] font-mono tracking-normal font-normal transition-transform hover:scale-105"
         style={{ backgroundColor: 'hsl(22 43% 10%)', color: '#fff' }}
       >
         Apply
@@ -68,7 +68,7 @@ export default async function BlogPostPage({ params }: Props) {
       <main>
         <article>
           <header className="px-8 md:px-12 pt-10 md:pt-14">
-            <nav aria-label="Breadcrumb" className="text-xs tracking-[0.15em] uppercase" style={{ color: colors.muted }}>
+            <nav aria-label="Breadcrumb" className="text-xs tracking-normal" style={{ color: colors.muted }}>
               <ol className="flex flex-wrap items-center gap-2 list-none p-0 m-0">
                 <li><Link href="/" style={{ color: 'inherit' }}>Home</Link></li>
                 <li aria-hidden="true">/</li>
@@ -143,7 +143,7 @@ export default async function BlogPostPage({ params }: Props) {
                     <img src="/terminus-logo-small.svg" alt="" className="h-5 w-5" style={{ filter: 'brightness(0) invert(1)' }} />
                   </span>
                   <div>
-                    <p className="text-xs tracking-[0.15em] uppercase" style={{ color: colors.muted }}>Written by</p>
+                    <p className="text-xs tracking-normal" style={{ color: colors.muted }}>Written by</p>
                     <p className="font-medium">{post.author}</p>
                   </div>
                 </div>

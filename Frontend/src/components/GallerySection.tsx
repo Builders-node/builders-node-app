@@ -206,7 +206,7 @@ const GallerySection = ({ items = defaultItems }: { items?: GalleryItem[] } = {}
                 />
               </div>
               <p
-                className="mt-1.5 text-[9px] tracking-[0.15em] uppercase text-center"
+                className="mt-1.5 text-[9px] tracking-normal text-center"
                 style={{ color: textMuted }}
               >
                 {item.label}
@@ -244,7 +244,7 @@ const GallerySection = ({ items = defaultItems }: { items?: GalleryItem[] } = {}
               />
             </div>
             <p
-              className="mt-2 text-[10px] tracking-[0.15em] uppercase text-center"
+              className="mt-2 text-[10px] tracking-normal text-center"
               style={{ color: textMuted }}
             >
               {item.label}

@@ -168,7 +168,7 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
             <section className="px-4 md:px-6 pt-16 md:pt-24 pb-16">
               <div className="px-4 md:px-6 text-center">
                 <div className="mx-auto max-w-5xl">
-                  <p className="text-xs font-mono tracking-[0.14em] uppercase font-normal mb-6" style={{ color: '#26170F' }}>
+                  <p className="text-xs font-mono tracking-normal font-normal mb-6" style={{ color: '#26170F' }}>
                     Affiliate programme
                   </p>
                   {/* Not rendered until the payout is known — see titleRef. */}
@@ -201,7 +201,7 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
                     <button
                       type="button"
                       onClick={getMyLink}
-                      className="inline-flex items-center justify-center rounded-md px-8 py-4 text-xs font-mono tracking-[0.14em] uppercase font-normal transition-all duration-300 hover:scale-105 cursor-pointer"
+                      className="inline-flex items-center justify-center rounded-md px-8 py-4 text-xs font-mono tracking-normal font-normal transition-all duration-300 hover:scale-105 cursor-pointer"
                       style={{ backgroundColor: accent, color: '#fff', border: 'none' }}
                     >
                       {currentUserId ? 'Open my affiliate page' : 'Sign up & get my link'}
@@ -209,7 +209,7 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
                     <button
                       type="button"
                       onClick={scrollToTerms}
-                      className="inline-flex items-center justify-center rounded-md px-8 py-4 text-xs font-mono tracking-[0.14em] uppercase font-normal transition-all duration-300 hover:scale-105 cursor-pointer bg-transparent hover:bg-white"
+                      className="inline-flex items-center justify-center rounded-md px-8 py-4 text-xs font-mono tracking-normal font-normal transition-all duration-300 hover:scale-105 cursor-pointer bg-transparent hover:bg-white"
                       style={{ border: '1px solid hsl(22 43% 10% / 0.25)', color: textDark }}
                     >
                       How it works
@@ -244,7 +244,7 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
                         <div className="text-2xl sm:text-3xl md:text-5xl font-normal tracking-[-0.025em] whitespace-nowrap" style={{ color: textDark }}>
                           {stat.value}
                         </div>
-                        <div className="mt-2 text-[11px] font-mono tracking-[0.14em] uppercase leading-tight" style={{ color: textMuted }}>
+                        <div className="mt-2 text-[11px] font-mono tracking-normal leading-tight" style={{ color: textMuted }}>
                           {stat.label}
                         </div>
                       </div>
@@ -260,7 +260,7 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
 
             {/* How it works */}
             <section ref={termsRef} className="px-8 md:px-12 py-20 md:py-28 scroll-mt-4">
-              <p className="text-xs font-mono tracking-[0.14em] uppercase mb-4" style={{ color: textMuted }}>
+              <p className="text-xs font-mono tracking-normal mb-4" style={{ color: textMuted }}>
                 How it works
               </p>
               <h2 className="text-4xl md:text-6xl font-normal tracking-[-0.025em] mb-14" style={{ color: textDark }}>
@@ -293,7 +293,7 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
             {/* The terms, stated once and plainly */}
             <section className="px-8 md:px-12 py-20 md:py-28">
               <div className="rounded-sm p-10 md:p-16" style={{ background: '#3A2116' }}>
-                <p className="text-xs font-mono tracking-[0.14em] uppercase mb-5" style={{ color: 'hsl(0 0% 100% / 0.65)' }}>
+                <p className="text-xs font-mono tracking-normal mb-5" style={{ color: 'hsl(0 0% 100% / 0.65)' }}>
                   The terms
                 </p>
                 <h2 className="text-4xl md:text-6xl font-normal tracking-[-0.025em] max-w-2xl" style={{ color: '#fff' }}>
@@ -318,7 +318,7 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
 
             {/* Who it's for */}
             <section className="px-8 md:px-12 py-20 md:py-28">
-              <p className="text-xs font-mono tracking-[0.14em] uppercase mb-4" style={{ color: textMuted }}>
+              <p className="text-xs font-mono tracking-normal mb-4" style={{ color: textMuted }}>
                 Who it&apos;s for
               </p>
               <h2 className="text-4xl md:text-6xl font-normal tracking-[-0.025em] mb-4" style={{ color: textDark }}>
@@ -409,7 +409,7 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
                 <button
                   type="button"
                   onClick={getMyLink}
-                  className="mt-9 inline-flex items-center justify-center rounded-md px-8 py-4 text-xs font-mono tracking-[0.14em] uppercase font-normal transition-all duration-300 hover:scale-105 cursor-pointer"
+                  className="mt-9 inline-flex items-center justify-center rounded-md px-8 py-4 text-xs font-mono tracking-normal font-normal transition-all duration-300 hover:scale-105 cursor-pointer"
                   style={{ backgroundColor: accent, color: '#fff', border: 'none' }}
                 >
                   {currentUserId ? 'Open my affiliate page' : 'Sign up & get my link'}

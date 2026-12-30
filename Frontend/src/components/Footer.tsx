@@ -34,7 +34,7 @@ type FooterProps = {
 function FooterColumn({ title, links }: { title: string; links: SiteLink[] }) {
   return (
     <div>
-      <h4 className="text-[11px] font-mono tracking-[0.14em] uppercase mb-4" style={{ color: textWhiteMuted }}>
+      <h4 className="text-[11px] font-mono tracking-normal mb-4" style={{ color: textWhiteMuted }}>
         {title}
       </h4>
       <ul className="space-y-3 list-none p-0 m-0">
@@ -75,7 +75,7 @@ const Footer = ({ showEvents = true, comeBuild = true, seoLinks = true }: Footer
               <button
                 type="button"
                 onClick={openApply}
-                className="text-xs font-mono tracking-[0.14em] uppercase font-normal rounded-md px-7 py-3.5 transition-all duration-300 hover:scale-105 cursor-pointer border-none"
+                className="text-xs font-mono tracking-normal font-normal rounded-md px-7 py-3.5 transition-all duration-300 hover:scale-105 cursor-pointer border-none"
                 style={{ backgroundColor: "#EA5404", color: textWhite }}
               >
                 Apply
@@ -85,7 +85,7 @@ const Footer = ({ showEvents = true, comeBuild = true, seoLinks = true }: Footer
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs font-mono tracking-[0.14em] uppercase font-normal rounded-md px-7 py-3.5 border transition-all duration-300 hover:scale-105 hover:bg-white/10"
+                  className="text-xs font-mono tracking-normal font-normal rounded-md px-7 py-3.5 border transition-all duration-300 hover:scale-105 hover:bg-white/10"
                   style={{ color: textWhite, borderColor: "hsl(0 0% 100% / 0.7)" }}
                 >
                   Chat on WhatsApp
@@ -113,7 +113,7 @@ const Footer = ({ showEvents = true, comeBuild = true, seoLinks = true }: Footer
               Let's talk
             </h2>
             <div className="flex items-center gap-3 mb-2">
-              <span className="text-xs font-mono tracking-[0.14em] uppercase" style={{ color: textWhiteMuted }}>
+              <span className="text-xs font-mono tracking-normal" style={{ color: textWhiteMuted }}>
                 APPLY NOW
               </span>
               <div
@@ -156,7 +156,7 @@ const Footer = ({ showEvents = true, comeBuild = true, seoLinks = true }: Footer
           ) : null}
 
           <div>
-            <h4 className="text-[11px] font-mono tracking-[0.14em] uppercase mb-4" style={{ color: textWhiteMuted }}>
+            <h4 className="text-[11px] font-mono tracking-normal mb-4" style={{ color: textWhiteMuted }}>
               Builders Node
             </h4>
             <div className="space-y-3">
@@ -219,7 +219,7 @@ const Footer = ({ showEvents = true, comeBuild = true, seoLinks = true }: Footer
               </button>
             </div>
 
-            <h4 className="text-[11px] font-mono tracking-[0.14em] uppercase mt-10 mb-4" style={{ color: textWhiteMuted }}>
+            <h4 className="text-[11px] font-mono tracking-normal mt-10 mb-4" style={{ color: textWhiteMuted }}>
               Social
             </h4>
             <div className="space-y-3">

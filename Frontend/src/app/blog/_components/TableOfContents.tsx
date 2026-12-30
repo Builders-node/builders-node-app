@@ -27,7 +27,7 @@ export function TableOfContents({ headings }: { headings: Heading[] }) {
 
   return (
     <nav aria-label="On this page">
-      <p className="text-[11px] font-mono tracking-[0.14em] uppercase font-normal mb-4" style={{ color: colors.muted }}>
+      <p className="text-[11px] font-mono tracking-normal font-normal mb-4" style={{ color: colors.muted }}>
         On this page
       </p>
       <ol className="list-none p-0 m-0 space-y-1 border-l" style={{ borderColor: colors.border }}>

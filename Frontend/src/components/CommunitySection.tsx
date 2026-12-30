@@ -33,7 +33,7 @@ const CommunitySection = () => {
                   {item.startups.map((name) => (
                     <span
                       key={name}
-                      className="text-xs md:text-sm tracking-[0.15em] uppercase"
+                      className="text-xs md:text-sm tracking-normal"
                       style={{ color: textMuted }}
                     >
                       {name}
