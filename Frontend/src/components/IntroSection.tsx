@@ -12,11 +12,24 @@ const textDark = C.text;
 const textMuted = C.muted;
 const accent = C.orange;
 
-const STATEMENT =
+const DEFAULT_STATEMENT =
   "A coliving community where founders, builders and creators live in the same tower, work on their own projects, and share dinners, sport and weekends.";
 
 /** Words that land in orange once the line has filled in. */
-const ACCENTS = new Set(["founders,", "builders", "creators", "tower,", "weekends."]);
+const DEFAULT_ACCENTS = ["founders,", "builders", "creators", "tower,", "weekends."];
+
+type IntroProps = {
+  /** The bracketed label above the line. */
+  label?: string;
+  text?: string;
+  /** Words (as split on spaces, punctuation included) that finish in orange. */
+  accents?: string[];
+  /** Optional muted paragraph under the line. */
+  note?: string;
+  /** Hold the section still while the words fill in (wide screens only). */
+  pin?: boolean;
+  id?: string;
+};
 
 /**
  * The main landing's "What Builders Node is", set as a statement. On scroll
@@ -25,7 +38,15 @@ const ACCENTS = new Set(["founders,", "builders", "creators", "tower,", "weekend
  * that happens. Without JavaScript, or with reduced motion, the line is
  * simply shown in full.
  */
-const IntroSection = () => {
+const IntroSection = ({
+  label = "What Builders Node is",
+  text = DEFAULT_STATEMENT,
+  accents: accentList = DEFAULT_ACCENTS,
+  note,
+  pin: allowPin = true,
+  id = "about",
+}: IntroProps = {}) => {
+  const ACCENTS = new Set(accentList);
   const sectionRef = useRef<HTMLElement>(null);
   const lineRef = useRef<HTMLParagraphElement>(null);
 
@@ -38,7 +59,7 @@ const IntroSection = () => {
     const ctx = gsap.context(() => {
       const words = gsap.utils.toArray<HTMLElement>("[data-word]", line);
       const accents = words.filter((w) => w.dataset.accent === "1");
-      const label = section.querySelector("[data-label]");
+      const label = section.querySelectorAll("[data-label]");
 
       gsap.set(words, { opacity: 0.1, color: textMuted, filter: "blur(6px)", yPercent: 18 });
       gsap.set(label, { opacity: 0, y: 12 });
@@ -72,22 +93,22 @@ const IntroSection = () => {
         ScrollTrigger.refresh();
         return () => tl.scrollTrigger?.kill();
       };
-      mm.add("(min-width: 768px)", () => build(true));
+      mm.add("(min-width: 768px)", () => build(allowPin));
       mm.add("(max-width: 767px)", () => build(false));
     }, section);
 
     return () => ctx.revert();
-  }, []);
+  }, [allowPin]);
 
   return (
     <section
       ref={sectionRef}
-      id="about"
-      className="py-24 md:py-0 md:min-h-screen px-8 md:px-12 flex flex-col items-center justify-center text-center"
+      id={id}
+      className={`${allowPin ? "py-24 md:py-0 md:min-h-screen" : "py-24 md:py-36"} px-8 md:px-12 flex flex-col items-center justify-center text-center`}
       style={{ backgroundColor: C.bg }}
     >
       <p data-label className="text-sm md:text-base" style={{ color: textMuted }}>
-        ( What Builders Node is )
+        ( {label} )
       </p>
 
       <p
@@ -95,7 +116,7 @@ const IntroSection = () => {
         className="mt-8 md:mt-10 max-w-5xl text-3xl sm:text-4xl md:text-6xl font-normal tracking-tight leading-[1.12]"
         style={{ color: textDark }}
       >
-        {STATEMENT.split(" ").map((word, i) => (
+        {text.split(" ").map((word, i) => (
           <span key={i}>
             {i > 0 ? " " : null}
             <span data-word data-accent={ACCENTS.has(word) ? "1" : undefined} className="inline-block will-change-transform">
@@ -104,6 +125,12 @@ const IntroSection = () => {
           </span>
         ))}
       </p>
+
+      {note ? (
+        <p data-label className="mt-10 mb-0 max-w-2xl text-base md:text-lg font-light leading-relaxed" style={{ color: textMuted }}>
+          {note}
+        </p>
+      ) : null}
     </section>
   );
 };

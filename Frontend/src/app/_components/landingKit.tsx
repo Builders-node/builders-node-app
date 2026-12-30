@@ -1,3 +1,4 @@
+import IntroSection from '@/components/IntroSection';
 import type { ReactNode } from 'react';
 import { colors } from '../blog/_components/format';
 import { Button, buttonClass } from '@/design/ui';
@@ -72,13 +73,9 @@ export function PhotoHero({
 export function StatsStrip() {
   return (
     <section aria-label="Builders Node in numbers" className="px-8 md:px-12 pt-12 md:pt-16">
-      <dl className="grid grid-cols-2 lg:grid-cols-4 border-t m-0" style={{ borderColor: colors.border }}>
-        {STATS.map((s, i) => (
-          <div
-            key={s.value}
-            className={`py-8 pr-6 ${i % 2 === 1 ? 'pl-6 border-l' : ''} ${i >= 2 ? 'border-t lg:border-t-0' : ''} ${i === 2 ? 'lg:pl-6 lg:border-l' : ''}`}
-            style={{ borderColor: colors.border }}
-          >
+      <dl className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 m-0">
+        {STATS.map((s) => (
+          <div key={s.value} className="rounded-[12px] p-6 md:p-8" style={{ backgroundColor: C.white }}>
             <dt className="sr-only">{s.label}</dt>
             <dd className="m-0">
               <span className="block text-3xl md:text-5xl font-normal tracking-[-0.025em] whitespace-nowrap">{s.value}</span>
@@ -96,7 +93,12 @@ export function StatsStrip() {
  * small bracketed label and one large centred sentence, optionally with a
  * short muted line under it.
  */
-export function Statement({ label, text, note }: { label: string; text: ReactNode; note?: string }) {
+export function Statement({ label, text, note, accents }: { label: string; text: ReactNode; note?: string; accents?: string[] }) {
+  // A plain sentence gets the homepage's scroll fill-in (without the pin, so
+  // it reads in place); anything richer is shown as is.
+  if (typeof text === 'string') {
+    return <IntroSection label={label} text={text} note={note} accents={accents ?? []} pin={false} id={undefined} />;
+  }
   return (
     <section className="py-24 md:py-36 px-8 md:px-12 flex flex-col items-center text-center" aria-label={label}>
       <p className="m-0 text-sm md:text-base" style={{ color: colors.muted }}>( {label} )</p>

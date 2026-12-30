@@ -987,28 +987,26 @@ select:disabled {
 
 .funnel-bar-grid {
   display: grid;
+  gap: 12px;
   grid-template-columns: repeat(5, minmax(170px, 1fr));
   min-height: 380px;
   width: 100%;
 }
 
 .funnel-bar-stage {
-  border-left: 1px solid var(--border);
   display: grid;
   grid-template-rows: 104px 210px auto;
   min-width: 170px;
   position: relative;
 }
 
-.funnel-bar-stage:last-child {
-  border-right: 1px solid var(--border);
-}
+.funnel-bar-stage:last-child { }
 
 .funnel-bar-stage__head {
   align-content: end;
   display: grid;
   gap: 8px;
-  padding: 0 16px 16px;
+  padding: 0 4px 16px;
 }
 
 .funnel-bar-stage__head span {
@@ -1023,7 +1021,10 @@ select:disabled {
 
 .funnel-bar-wrap {
   align-items: end;
+  background: var(--surface-soft);
+  border-radius: 8px;
   display: flex;
+  overflow: hidden;
   padding: 0;
   position: relative;
 }
@@ -1042,19 +1043,14 @@ select:disabled {
   z-index: 2;
 }
 
-.funnel-bar-stage:first-child .funnel-bar {
-  border-radius: 8px 0 0 0;
-}
-
-.funnel-bar-stage:last-child .funnel-bar {
-  border-radius: 0 8px 0 0;
-}
+.funnel-bar { border-radius: 8px 8px 0 0; }
 
 .funnel-bar-stage--active .funnel-bar {
   background: linear-gradient(180deg, var(--accent) 0%, var(--accent-strong) 100%);
 }
 
 .funnel-bar-stage--active::after {
+  display: none;
   background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 13%, transparent), transparent);
   bottom: 58px;
   content: "";
@@ -1067,9 +1063,11 @@ select:disabled {
 }
 
 .funnel-bar-stage__foot {
+  align-content: start;
   display: grid;
   gap: 8px;
-  padding: 12px 16px 0;
+  justify-items: start;
+  padding: 12px 4px 0;
 }
 
 .funnel-bar-stage__foot small {

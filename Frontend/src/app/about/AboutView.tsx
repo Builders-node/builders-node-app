@@ -78,17 +78,18 @@ export function AboutView() {
         <Statement
           label="Why we exist"
           text="Most founders build alone, in cities that make it expensive to try. We put them in one tower on a Caribbean island, next to people doing the same."
+          accents={['alone,', 'expensive', 'Caribbean', 'same.']}
           note="Builders Node isn’t a program or an accelerator. You get your own apartment, a coworking space with an ocean view, and dinners, sport and weekends with founders, engineers and creators who ship. What you build is up to you."
         />
 
         {/* Principles on a dark panel. */}
         <section className="px-4 md:px-6" aria-labelledby="believe">
-          <div className="rounded-md px-8 md:px-12 py-20 md:py-28 text-white" style={{ backgroundColor: dark }}>
+          <div className="rounded-[16px] px-8 md:px-12 py-20 md:py-28 text-white" style={{ backgroundColor: dark }}>
             <Marker label="What we believe" light />
             <h2 id="believe" className={`mt-6 ${h2} max-w-3xl`}>Four ideas behind the place</h2>
-            <ol className="mt-16 grid gap-px sm:grid-cols-2 list-none p-0 rounded-[12px] overflow-hidden" style={{ backgroundColor: 'hsl(0 0% 100% / 0.1)' }}>
+            <ol className="mt-16 grid gap-3 md:gap-4 sm:grid-cols-2 list-none p-0 m-0">
               {PRINCIPLES.map((p) => (
-                <li key={p.title} className="p-8 md:p-10" style={{ backgroundColor: dark }}>
+                <li key={p.title} className="p-8 md:p-10 rounded-[12px]" style={{ backgroundColor: 'rgba(255, 255, 255, 0.06)' }}>
                   <span aria-hidden="true" className="block h-1.5 w-6 rounded-full" style={{ backgroundColor: colors.accent }} />
                   <h3 className="mt-6 text-2xl md:text-3xl font-normal tracking-[-0.025em]">{p.title}</h3>
                   <p className="mt-4 text-sm md:text-base font-light leading-relaxed" style={{ color: 'hsl(0 0% 100% / 0.7)' }}>{p.text}</p>
@@ -133,8 +134,8 @@ export function AboutView() {
         {/* Where. */}
         <section className="px-8 md:px-12 pb-24 md:pb-32 grid gap-12 lg:grid-cols-2 lg:items-center" aria-labelledby="where">
           <div className="grid grid-cols-2 gap-4">
-            <img src={dinner} alt="A community dinner at Builders Node" loading="lazy" className="w-full h-[260px] md:h-[420px] object-cover rounded-md" />
-            <img src={diving} alt="Diving on the reef off Roatán" loading="lazy" className="w-full h-[260px] md:h-[420px] object-cover rounded-md mt-10" />
+            <img src={dinner} alt="A community dinner at Builders Node" loading="lazy" className="w-full h-[260px] md:h-[420px] object-cover rounded-[12px]" />
+            <img src={diving} alt="Diving on the reef off Roatán" loading="lazy" className="w-full h-[260px] md:h-[420px] object-cover rounded-[12px] mt-10" />
           </div>
           <div>
             <Marker label="Where we are" />
