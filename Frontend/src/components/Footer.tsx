@@ -75,7 +75,7 @@ const Footer = ({ showEvents = true, comeBuild = true, seoLinks = true }: Footer
               <button
                 type="button"
                 onClick={openApply}
-                className="text-xs font-mono tracking-[0.14em] uppercase font-normal rounded-none px-7 py-3.5 transition-all duration-300 hover:scale-105 cursor-pointer border-none"
+                className="text-xs font-mono tracking-[0.14em] uppercase font-normal rounded-md px-7 py-3.5 transition-all duration-300 hover:scale-105 cursor-pointer border-none"
                 style={{ backgroundColor: "hsl(48 47% 96%)", color: "hsl(22 43% 10%)" }}
               >
                 Apply
@@ -85,7 +85,7 @@ const Footer = ({ showEvents = true, comeBuild = true, seoLinks = true }: Footer
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs font-mono tracking-[0.14em] uppercase font-normal rounded-none px-7 py-3.5 border transition-all duration-300 hover:scale-105 hover:bg-white/10"
+                  className="text-xs font-mono tracking-[0.14em] uppercase font-normal rounded-md px-7 py-3.5 border transition-all duration-300 hover:scale-105 hover:bg-white/10"
                   style={{ color: textWhite, borderColor: "hsl(0 0% 100% / 0.7)" }}
                 >
                   Chat on WhatsApp

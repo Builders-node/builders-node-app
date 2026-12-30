@@ -121,7 +121,7 @@ const SpeakersSection = () => {
                 href={speaker.xUrl || "#"}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative rounded-none overflow-hidden flex-shrink-0 w-[70vw] aspect-[3/4] flex flex-col justify-end snap-start"
+                className="group relative rounded-[12px] overflow-hidden flex-shrink-0 w-[70vw] aspect-[3/4] flex flex-col justify-end snap-start"
                 style={{ background: gradient }}
               >
                 <img loading="lazy" decoding="async"
@@ -161,7 +161,7 @@ const SpeakersSection = () => {
                 href={speaker.xUrl || "#"}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative rounded-none overflow-hidden aspect-[3/4] flex flex-col justify-end"
+                className="group relative rounded-[12px] overflow-hidden aspect-[3/4] flex flex-col justify-end"
                 style={{ background: gradient }}
               >
                 <img loading="lazy" decoding="async"

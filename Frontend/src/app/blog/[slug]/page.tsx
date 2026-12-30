@@ -30,12 +30,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 function ApplyCard() {
   return (
-    <div className="rounded-none p-6" style={{ background: '#3A2116', color: '#fff' }}>
+    <div className="rounded-[12px] p-6" style={{ background: '#3A2116', color: '#fff' }}>
       <p className="text-lg font-light leading-snug">Coliving in Próspera for $999/month</p>
       <p className="mt-2 text-sm font-light opacity-90">Your own apartment, coworking, pool and gym. Stays of 1+ month.</p>
       <Link
         href="/apply"
-        className="mt-5 inline-block rounded-none px-5 py-2.5 text-[11px] font-mono tracking-[0.14em] uppercase font-normal transition-transform hover:scale-105"
+        className="mt-5 inline-block rounded-md px-5 py-2.5 text-[11px] font-mono tracking-[0.14em] uppercase font-normal transition-transform hover:scale-105"
         style={{ backgroundColor: 'hsl(22 43% 10%)', color: '#fff' }}
       >
         Apply
@@ -104,7 +104,7 @@ export default async function BlogPostPage({ params }: Props) {
             <img
               src={post.cover}
               alt={post.coverAlt}
-              className="mt-10 md:mt-14 w-full rounded-none object-cover"
+              className="mt-10 md:mt-14 w-full rounded-md object-cover"
               style={{ aspectRatio: '21 / 9' }}
               fetchPriority="high"
             />
@@ -113,7 +113,7 @@ export default async function BlogPostPage({ params }: Props) {
           <div className="px-8 md:px-12 mt-12 md:mt-16 grid gap-12 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-20">
             <div className="min-w-0 max-w-3xl">
               {post.headings.length > 1 ? (
-                <details className="lg:hidden mb-10 rounded-none border p-5" style={{ borderColor: colors.border }}>
+                <details className="lg:hidden mb-10 rounded-md border p-5" style={{ borderColor: colors.border }}>
                   <summary className="cursor-pointer text-sm font-medium">On this page</summary>
                   <ol className="mt-4 space-y-2 text-sm list-none p-0">
                     {post.headings.map((heading) => (
@@ -130,7 +130,7 @@ export default async function BlogPostPage({ params }: Props) {
               {post.tags.length ? (
                 <ul className="mt-14 flex flex-wrap gap-2 list-none p-0" aria-label="Topics">
                   {post.tags.map((tag) => (
-                    <li key={tag} className="rounded-none px-3 py-1 text-xs" style={{ border: `1px solid ${colors.border}`, color: colors.muted }}>
+                    <li key={tag} className="rounded-md px-3 py-1 text-xs" style={{ border: `1px solid ${colors.border}`, color: colors.muted }}>
                       {tag}
                     </li>
                   ))}

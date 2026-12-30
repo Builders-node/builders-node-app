@@ -67,7 +67,7 @@ const EventCard = ({ event }: { event: EventType }) => (
     rel={event.link.startsWith("http") ? "noopener noreferrer" : undefined}
     className="group"
   >
-    <div className="relative overflow-hidden rounded-none aspect-square">
+    <div className="relative overflow-hidden rounded-[12px] aspect-square">
       <img src={event.image} alt={event.title} loading="lazy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
     </div>
     <div className="flex items-start justify-between mt-3 gap-2">
@@ -145,7 +145,7 @@ const EventsSection = () => {
           <div className="flex justify-center mt-10">
             <button
               onClick={() => setShowAll(true)}
-              className="px-8 py-3 rounded-none border text-sm tracking-[0.1em] uppercase transition-all duration-300 text-[hsl(0_0%_10%)] hover:bg-[hsl(0_0%_10%)] hover:text-white"
+              className="px-8 py-3 rounded-md border text-sm tracking-[0.1em] uppercase transition-all duration-300 text-[hsl(0_0%_10%)] hover:bg-[hsl(0_0%_10%)] hover:text-white"
               style={{ borderColor: "hsl(22 43% 10% / 0.2)" }}
             >
               Show all events

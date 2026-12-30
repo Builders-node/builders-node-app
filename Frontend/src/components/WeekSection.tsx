@@ -24,7 +24,7 @@ const textDark = "hsl(22 43% 10%)";
 /**
  * A week at Builders Node — a row of days to scroll through, in the same
  * shape as the landing's other sliders (MissionSection): light heading,
- * round arrow buttons, rounded-none cards, hidden scrollbar.
+ * round arrow buttons, rounded-md cards, hidden scrollbar.
  */
 const WeekSection = () => {
   const titleRef = useGsapTitle<HTMLHeadingElement>();
@@ -70,7 +70,7 @@ const WeekSection = () => {
             type="button"
             aria-label="Previous days"
             onClick={() => scroll(-1)}
-            className="w-10 h-10 rounded-none flex items-center justify-center transition-all duration-300 hover:bg-[#3A2116] hover:text-white"
+            className="w-10 h-10 rounded-md flex items-center justify-center transition-all duration-300 hover:bg-[#3A2116] hover:text-white"
             style={arrow(canLeft)}
           >
             <ChevronLeft className="w-4 h-4" />
@@ -79,7 +79,7 @@ const WeekSection = () => {
             type="button"
             aria-label="Next days"
             onClick={() => scroll(1)}
-            className="w-10 h-10 rounded-none flex items-center justify-center transition-all duration-300 hover:bg-[#3A2116] hover:text-white"
+            className="w-10 h-10 rounded-md flex items-center justify-center transition-all duration-300 hover:bg-[#3A2116] hover:text-white"
             style={arrow(canRight)}
           >
             <ChevronRight className="w-4 h-4" />
@@ -98,7 +98,7 @@ const WeekSection = () => {
         <div className="flex-shrink-0 w-3 md:w-7" />
         {DAYS.map((item) => (
           <article key={item.day} className="flex-shrink-0 snap-start" style={{ width: "min(300px, 70vw)" }}>
-            <div className="rounded-none overflow-hidden aspect-[3/4]">
+            <div className="rounded-[12px] overflow-hidden aspect-[3/4]">
               <img src={item.image} alt={item.moment} loading="lazy" decoding="async" className="w-full h-full object-cover" />
             </div>
             <p className="mt-5 text-[11px] font-mono tracking-[0.14em] uppercase" style={{ color: "#EA5404" }}>

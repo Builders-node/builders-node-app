@@ -14,7 +14,7 @@ export const STATS = [
 ];
 
 export const PILL =
-  'inline-flex items-center justify-center rounded-none px-8 py-4 text-xs font-mono tracking-[0.14em] uppercase font-normal transition-all duration-300 hover:scale-105';
+  'inline-flex items-center justify-center rounded-md px-8 py-4 text-xs font-mono tracking-[0.14em] uppercase font-normal transition-all duration-300 hover:scale-105';
 
 export const H2 = 'text-4xl md:text-6xl font-normal tracking-[-0.025em] leading-[1.05]';
 
@@ -45,7 +45,7 @@ export function PhotoHero({
 }) {
   return (
     <header className="px-4 md:px-6 pt-4">
-      <div className="relative overflow-hidden rounded-none min-h-[78vh] md:min-h-[82vh] flex items-center justify-center">
+      <div className="relative overflow-hidden rounded-[12px] min-h-[78vh] md:min-h-[82vh] flex items-center justify-center">
         <img src={image} alt={alt} className="absolute inset-0 w-full h-full object-cover" fetchPriority="high" />
         <span
           aria-hidden="true"

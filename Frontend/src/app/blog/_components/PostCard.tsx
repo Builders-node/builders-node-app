@@ -7,7 +7,7 @@ export function PostCard({ post, large = false }: { post: BlogPostMeta; large?: 
   const href = `/blog/${post.slug}`;
   return (
     <article className={`group h-full ${large ? 'grid md:grid-cols-[1.15fr_1fr] gap-8 md:gap-12 items-center' : 'flex flex-col'}`}>
-      <Link href={href} className="block overflow-hidden rounded-none" aria-hidden="true" tabIndex={-1}>
+      <Link href={href} className="block overflow-hidden rounded-[12px]" aria-hidden="true" tabIndex={-1}>
         <img
           src={post.cover}
           alt={post.coverAlt}

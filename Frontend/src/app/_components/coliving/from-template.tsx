@@ -30,7 +30,7 @@ function BoardingPass({ code, name }: { code: string; name: string }) {
     { k: 'Internet', v: STATS[2].value },
   ];
   return (
-    <div className="shadow-2xl" style={{ backgroundColor: R.bg, color: R.text }} aria-label={`From ${name} to Roatán`}>
+    <div className="shadow-2xl rounded-[12px] overflow-hidden" style={{ backgroundColor: R.bg, color: R.text }} aria-label={`From ${name} to Roatán`}>
       <div className="px-6 pt-5 flex items-center justify-between">
         <Label>Boarding pass</Label>
         <Label color={R.orange}>Builders Node</Label>
@@ -76,7 +76,7 @@ function BoardingPass({ code, name }: { code: string; name: string }) {
 function DeparturesBoard({ items }: { items: string[] }) {
   const line = 'rgba(255,255,255,0.12)';
   return (
-    <div style={{ backgroundColor: R.brown, color: R.white }}>
+    <div className="rounded-[12px] overflow-hidden" style={{ backgroundColor: R.brown, color: R.white }}>
       <div className="px-5 py-4 flex items-center justify-between border-b" style={{ borderColor: line }}>
         <span className={`flex items-center gap-3 ${MONO}`}>
           <PlaneLanding className="w-4 h-4" strokeWidth={1.4} aria-hidden="true" /> To Roatán (RTB)

@@ -24,7 +24,7 @@ export function BlogExplorer({ posts, children }: { posts: BlogPostMeta[]; child
               role="tab"
               aria-selected={selected}
               onClick={() => setActive(category)}
-              className="rounded-none px-4 py-2 text-sm transition-colors"
+              className="rounded-md px-4 py-2 text-sm transition-colors"
               style={{
                 border: `1px solid ${selected ? colors.text : colors.border}`,
                 backgroundColor: selected ? colors.text : 'transparent',

@@ -43,7 +43,7 @@ export function Btn({ href = '/apply', children, variant = 'dark' }: { href?: st
           ? { border: `1px solid ${R.text}`, color: R.text }
           : { border: '1px solid rgba(255,255,255,0.6)', color: R.white };
   return (
-    <Link href={href} className={`inline-flex items-center justify-center px-5 py-3.5 ${MONO} transition-opacity hover:opacity-85`} style={style}>
+    <Link href={href} className={`inline-flex items-center justify-center rounded-md px-5 py-3.5 ${MONO} transition-opacity hover:opacity-85`} style={style}>
       {children}
     </Link>
   );
@@ -98,8 +98,8 @@ export function StatRows({ label, title, stats }: { label: string; title: string
               {open ? (
                 <div className="grid gap-6 lg:grid-cols-12 px-4 pb-6 items-end">
                   <div className="lg:col-span-5">
-                    <div className="inline-flex flex-col justify-between w-[220px] h-[120px] p-4" style={{ backgroundColor: R.brown, color: R.white }}>
-                      <span className="inline-flex w-7 h-7 items-center justify-center" style={{ backgroundColor: R.orange }} aria-hidden="true">
+                    <div className="inline-flex flex-col justify-between w-[220px] h-[120px] p-4 rounded-[12px]" style={{ backgroundColor: R.brown, color: R.white }}>
+                      <span className="inline-flex w-7 h-7 items-center justify-center rounded-md" style={{ backgroundColor: R.orange }} aria-hidden="true">
                         <span className="w-3 h-3 rounded-full border border-white/80" />
                       </span>
                       <span className={MONO} style={{ color: 'rgba(255,255,255,0.7)' }}>Builders Node · Próspera</span>
@@ -171,7 +171,7 @@ export function Tiles({ tiles }: { tiles: Tile[] }) {
       <ul className="list-none p-0 m-0 grid gap-3 grid-cols-2 lg:grid-cols-4">
         {tiles.map((t) => (
           <li key={t.title}>
-            <div className="aspect-[4/3] p-4 flex flex-col justify-between" style={{ backgroundColor: t.bg, color: t.fg ?? R.text }}>
+            <div className="aspect-[4/3] p-4 flex flex-col justify-between rounded-[12px]" style={{ backgroundColor: t.bg, color: t.fg ?? R.text }}>
               <span className={`self-start px-2 py-1 ${MONO}`} style={{ backgroundColor: 'rgba(255,255,255,0.85)', color: R.text }}>{t.small}</span>
               <span className="text-4xl md:text-5xl tracking-[-0.03em]">{t.big}</span>
             </div>
@@ -207,7 +207,7 @@ export function PriceCard() {
         <Label className="lg:col-span-5">Pricing</Label>
         <h2 id="pricing" className={`lg:col-span-7 m-0 ${H2}`}>One price, everything in it.</h2>
       </div>
-      <div className="mt-12 grid lg:grid-cols-2" style={{ backgroundColor: R.bg }}>
+      <div className="mt-12 grid lg:grid-cols-2 rounded-[12px] overflow-hidden" style={{ backgroundColor: R.bg }}>
         <div className="p-6 md:p-10 flex flex-col justify-between gap-10">
           <div>
             <Label>Coliving · per month</Label>
@@ -221,7 +221,7 @@ export function PriceCard() {
             <Label>Stays of 1+ month</Label>
           </div>
         </div>
-        <Img photo={P.room} className="w-full h-full min-h-[320px]" />
+        <Img photo={P.room} className="w-full h-full min-h-[320px] rounded-none" />
       </div>
     </section>
   );

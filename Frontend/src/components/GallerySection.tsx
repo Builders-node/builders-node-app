@@ -183,7 +183,7 @@ const GallerySection = ({ items = defaultItems }: { items?: GalleryItem[] } = {}
           </p>
           <button
             onClick={openApply}
-            className="mt-6 px-6 py-2.5 text-sm font-medium tracking-wide rounded-none transition-all duration-300 hover:scale-105 pointer-events-auto"
+            className="mt-6 px-6 py-2.5 text-sm font-medium tracking-wide rounded-md transition-all duration-300 hover:scale-105 pointer-events-auto"
             style={{ backgroundColor: "#EA5404", color: "hsl(0 0% 100%)" }}
           >
             Apply
@@ -197,7 +197,7 @@ const GallerySection = ({ items = defaultItems }: { items?: GalleryItem[] } = {}
               key={item.label}
               className={`group gallery-mobile-item${i === items.length - 1 && items.length % 2 === 1 ? " col-span-2" : ""}`}
             >
-              <div className="rounded-none overflow-hidden shadow-md">
+              <div className="rounded-[12px] overflow-hidden shadow-md">
                 <img
                   src={item.src}
                   alt={item.label}
@@ -234,7 +234,7 @@ const GallerySection = ({ items = defaultItems }: { items?: GalleryItem[] } = {}
               opacity: 0,
             }}
           >
-            <div className="rounded-none overflow-hidden shadow-lg transition-transform duration-500 group-hover:scale-105 group-hover:shadow-2xl">
+            <div className="rounded-[12px] overflow-hidden shadow-lg transition-transform duration-500 group-hover:scale-105 group-hover:shadow-2xl">
               <img
                 src={item.src}
                 alt={item.label}
@@ -271,7 +271,7 @@ const GallerySection = ({ items = defaultItems }: { items?: GalleryItem[] } = {}
           </p>
           <button
             onClick={openApply}
-            className="mt-6 px-6 py-2.5 text-sm font-medium tracking-wide rounded-none transition-all duration-300 hover:scale-105 pointer-events-auto"
+            className="mt-6 px-6 py-2.5 text-sm font-medium tracking-wide rounded-md transition-all duration-300 hover:scale-105 pointer-events-auto"
             style={{ backgroundColor: "#EA5404", color: "hsl(0 0% 100%)" }}
           >
             Apply

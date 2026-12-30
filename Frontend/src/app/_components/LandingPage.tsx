@@ -90,14 +90,14 @@ export function LandingPage({ page }: { page: Landing }) {
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
                   href="/apply"
-                  className="rounded-none px-7 py-3.5 text-xs font-mono tracking-[0.14em] uppercase font-normal text-white transition-transform hover:scale-105"
+                  className="rounded-md px-7 py-3.5 text-xs font-mono tracking-[0.14em] uppercase font-normal text-white transition-transform hover:scale-105"
                   style={{ backgroundColor: '#3A2116' }}
                 >
                   Apply
                 </Link>
                 <Link
                   href={hub.href}
-                  className="rounded-none px-7 py-3.5 text-xs font-mono tracking-[0.14em] uppercase font-normal border transition-colors hover:bg-white"
+                  className="rounded-md px-7 py-3.5 text-xs font-mono tracking-[0.14em] uppercase font-normal border transition-colors hover:bg-white"
                   style={{ borderColor: colors.border, color: colors.text }}
                 >
                   {hub.label}
@@ -107,7 +107,7 @@ export function LandingPage({ page }: { page: Landing }) {
             <img
               src={page.cover}
               alt={page.coverAlt}
-              className="mt-10 md:mt-14 w-full rounded-none object-cover"
+              className="mt-10 md:mt-14 w-full rounded-md object-cover"
               style={{ aspectRatio: '21 / 9' }}
               fetchPriority="high"
             />
@@ -116,7 +116,7 @@ export function LandingPage({ page }: { page: Landing }) {
           <div className="px-8 md:px-12 mt-12 md:mt-16 grid gap-12 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-20">
             <div className="min-w-0 max-w-3xl">
               {page.table ? (
-                <div tabIndex={0} role="region" aria-label="Comparison table" className="mb-14 overflow-x-auto rounded-none border" style={{ borderColor: colors.border }}>
+                <div tabIndex={0} role="region" aria-label="Comparison table" className="mb-14 overflow-x-auto rounded-md border" style={{ borderColor: colors.border }}>
                   <table className="w-full min-w-[600px] text-left text-sm">
                     <thead style={{ backgroundColor: colors.card }}>
                       <tr>
@@ -175,12 +175,12 @@ export function LandingPage({ page }: { page: Landing }) {
 
             <aside className="hidden lg:block">
               <div className="sticky space-y-8" style={{ top: 100 }}>
-                <div className="rounded-none p-6" style={{ background: gradient, color: '#fff' }}>
+                <div className="rounded-[12px] p-6" style={{ background: gradient, color: '#fff' }}>
                   <p className="text-lg font-light leading-snug">Coliving in Próspera for $999/month</p>
                   <p className="mt-2 text-sm font-light opacity-90">Your own apartment, coworking, pool and gym. Stays of 1+ month.</p>
                   <Link
                     href="/apply"
-                    className="mt-5 inline-block rounded-none px-5 py-2.5 text-[11px] font-mono tracking-[0.14em] uppercase font-normal transition-transform hover:scale-105"
+                    className="mt-5 inline-block rounded-md px-5 py-2.5 text-[11px] font-mono tracking-[0.14em] uppercase font-normal transition-transform hover:scale-105"
                     style={{ backgroundColor: 'hsl(22 43% 10%)', color: '#fff' }}
                   >
                     Apply

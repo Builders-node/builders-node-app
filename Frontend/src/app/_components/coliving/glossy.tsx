@@ -28,7 +28,7 @@ function SoftShape() {
 export function CardHero({ eyebrow, title, intro, photo, actions }: { eyebrow: string; title: string; intro: string; photo: Photo; actions: ReactNode }) {
   return (
     <header className={`${PAD} pt-6 pb-4 grid gap-4 lg:grid-cols-12`}>
-      <div className="lg:col-span-5 rounded-[28px] p-8 md:p-10 flex flex-col justify-between min-h-[420px] lg:min-h-[78vh]" style={{ backgroundColor: SUN, color: R.text }}>
+      <div className="lg:col-span-5 rounded-[16px] p-8 md:p-10 flex flex-col justify-between min-h-[420px] lg:min-h-[78vh]" style={{ backgroundColor: SUN, color: R.text }}>
         <div>
           <Label color={R.text}>{eyebrow}</Label>
           <h1 className="mt-6 mb-0 text-5xl sm:text-6xl md:text-[4.4rem] font-semibold tracking-[-0.045em] leading-[0.98]">{title}</h1>
@@ -38,7 +38,7 @@ export function CardHero({ eyebrow, title, intro, photo, actions }: { eyebrow: s
           <div className="mt-6 flex flex-wrap gap-3">{actions}</div>
         </div>
       </div>
-      <div className="lg:col-span-7 relative rounded-[28px] overflow-hidden min-h-[360px] lg:min-h-[78vh]" style={{ backgroundColor: '#E58A2E' }}>
+      <div className="lg:col-span-7 relative rounded-[16px] overflow-hidden min-h-[360px] lg:min-h-[78vh]" style={{ backgroundColor: '#E58A2E' }}>
         <Img photo={photo} eager className="absolute inset-0 w-full h-full" />
         <span aria-hidden="true" className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(229,138,46,0.10), rgba(229,138,46,0.35))' }} />
         <SoftShape />

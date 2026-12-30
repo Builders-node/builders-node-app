@@ -30,7 +30,7 @@ export default function Page() {
               <a
                 href={channel.href}
                 {...(channel.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                className="block rounded-none border p-6 transition-colors hover:bg-white"
+                className="block rounded-[12px] border p-6 transition-colors hover:bg-white"
                 style={{ borderColor: colors.border, color: colors.text }}
               >
                 <p className="text-xs font-mono tracking-[0.14em] uppercase font-normal" style={{ color: colors.muted }}>{channel.label}</p>

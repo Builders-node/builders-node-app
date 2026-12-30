@@ -125,7 +125,7 @@ export function Img({ photo, className = '', eager = false }: { photo: Photo; cl
     <img
       src={photo.src}
       alt={photo.alt}
-      className={`object-cover ${className}`}
+      className={`object-cover ${/\babsolute\b|\brounded-/.test(className) ? '' : 'rounded-[12px]'} ${className}`}
       {...(eager ? { fetchPriority: 'high' as const } : { loading: 'lazy' as const, decoding: 'async' as const })}
     />
   );
@@ -195,7 +195,7 @@ export function Faq({ page, variant = 'split' }: FaqProps) {
   if (dark) {
     return (
       <section className="px-4 md:px-6 py-16" aria-labelledby="faq">
-        <div className="rounded-none px-8 md:px-12 py-16 md:py-24 grid gap-10 lg:grid-cols-12 text-white" style={{ backgroundColor: 'hsl(24 14% 9%)' }}>
+        <div className="rounded-[12px] px-8 md:px-12 py-16 md:py-24 grid gap-10 lg:grid-cols-12 text-white" style={{ backgroundColor: 'hsl(24 14% 9%)' }}>
           <div className="lg:col-span-5">
             <Marker label="FAQ" light />
             <h2 id="faq" className={`mt-6 ${H2}`}>Questions</h2>
@@ -223,7 +223,7 @@ export function CtaBand({ text }: { text: string }) {
   return (
     <section className="px-4 md:px-6 py-10">
       <div
-        className="rounded-none px-8 md:px-12 py-12 md:py-16 flex flex-col md:flex-row md:items-center md:justify-between gap-8 text-white"
+        className="rounded-[12px] px-8 md:px-12 py-12 md:py-16 flex flex-col md:flex-row md:items-center md:justify-between gap-8 text-white"
         style={{ background: '#3A2116' }}
       >
         <p className="m-0 max-w-2xl text-3xl md:text-5xl font-normal tracking-[-0.025em] leading-[1.1]">{text}</p>

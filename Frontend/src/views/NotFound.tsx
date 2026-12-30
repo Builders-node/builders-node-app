@@ -53,7 +53,7 @@ export function NotFound({ setActivePage, currentUserId }: NotFoundProps) {
             <a
               href={currentUserId ? '/account' : '/'}
               onClick={(e) => go(e, home)}
-              className="inline-flex items-center h-12 px-7 text-xs font-mono tracking-[0.14em] uppercase font-normal rounded-none no-underline"
+              className="inline-flex items-center h-12 px-7 text-xs font-mono tracking-[0.14em] uppercase font-normal rounded-md no-underline"
               style={{ backgroundColor: 'hsl(22 43% 10%)', color: 'hsl(46 27% 91%)' }}
             >
               {currentUserId ? 'Go to your account' : 'Go to the homepage'}

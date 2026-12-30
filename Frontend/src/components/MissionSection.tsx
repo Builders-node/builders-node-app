@@ -132,7 +132,7 @@ const MissionSection = ({
             </p>
           </div>
 
-          <div className="w-full h-[50vh] rounded-none overflow-hidden">
+          <div className="w-full h-[50vh] rounded-[12px] overflow-hidden">
             <img loading="lazy" decoding="async"
               src={communityImg1}
               alt="Community collaboration"
@@ -169,7 +169,7 @@ const MissionSection = ({
               <button
                 aria-label="Scroll left"
                 onClick={() => scroll("left")}
-                className="w-10 h-10 rounded-none flex items-center justify-center transition-all duration-300 hover:bg-[#3A2116] hover:text-white"
+                className="w-10 h-10 rounded-md flex items-center justify-center transition-all duration-300 hover:bg-[#3A2116] hover:text-white"
                 style={{
                   backgroundColor: "hsl(46 27% 91%)",
                   color: canScrollLeft ? textDark : "hsl(0 0% 80%)",
@@ -181,7 +181,7 @@ const MissionSection = ({
               <button
                 aria-label="Scroll right"
                 onClick={() => scroll("right")}
-                className="w-10 h-10 rounded-none flex items-center justify-center transition-all duration-300 hover:bg-[#3A2116] hover:text-white"
+                className="w-10 h-10 rounded-md flex items-center justify-center transition-all duration-300 hover:bg-[#3A2116] hover:text-white"
                 style={{
                   backgroundColor: "hsl(46 27% 91%)",
                   color: canScrollRight ? textDark : "hsl(0 0% 80%)",
@@ -210,7 +210,7 @@ const MissionSection = ({
             return (
               <div
                 key={item.title}
-                className="group relative rounded-none overflow-hidden cursor-default flex flex-col justify-between flex-shrink-0"
+                className="group relative rounded-[12px] overflow-hidden cursor-default flex flex-col justify-between flex-shrink-0"
                 style={{
                   background: i % 2 === 0
                     ? "#3A2116"
@@ -265,7 +265,7 @@ const MissionSection = ({
               <button
                 aria-label="Scroll left"
                 onClick={() => scroll2("left")}
-                className="w-10 h-10 rounded-none flex items-center justify-center transition-all duration-300 hover:bg-[#3A2116] hover:text-white"
+                className="w-10 h-10 rounded-md flex items-center justify-center transition-all duration-300 hover:bg-[#3A2116] hover:text-white"
                 style={{
                   backgroundColor: "hsl(46 27% 91%)",
                   color: canScroll2Left ? textDark : "hsl(0 0% 80%)",
@@ -277,7 +277,7 @@ const MissionSection = ({
               <button
                 aria-label="Scroll right"
                 onClick={() => scroll2("right")}
-                className="w-10 h-10 rounded-none flex items-center justify-center transition-all duration-300 hover:bg-[#3A2116] hover:text-white"
+                className="w-10 h-10 rounded-md flex items-center justify-center transition-all duration-300 hover:bg-[#3A2116] hover:text-white"
                 style={{
                   backgroundColor: "hsl(46 27% 91%)",
                   color: canScroll2Right ? textDark : "hsl(0 0% 80%)",
@@ -308,7 +308,7 @@ const MissionSection = ({
               <Wrapper
                 key={item.name}
                 {...linkProps}
-                className={`group relative rounded-none overflow-hidden flex flex-col justify-between flex-shrink-0 ${item.url ? 'cursor-pointer' : 'cursor-default'}`}
+                className={`group relative rounded-[12px] overflow-hidden flex flex-col justify-between flex-shrink-0 ${item.url ? 'cursor-pointer' : 'cursor-default'}`}
                 style={{
                   background: i % 2 === 0
                     ? "#3A2116"

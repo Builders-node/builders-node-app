@@ -1,0 +1,133 @@
+# Builders Node design system
+
+The look of buildersnode.com: warm, calm and editorial, with a little bit of
+play. It is based on two references. The first is a quiet Renew-style
+system: cream, brown, monospace labels, ruled lists, colour tiles. The second
+is a brighter one: a yellow card beside a photo, a big statement line, and
+photos cut into shapes. Orange is the brand accent and appears in small
+amounts.
+
+This file describes what is in the code. When the code and this file
+disagree, fix one of them.
+
+- Coliving pages: `src/app/_components/coliving/` (`renew.tsx` is the kit,
+  `glossy.tsx` holds the second reference's pieces, `template.tsx` and
+  `from-template.tsx` are the page templates)
+- Homepage sections: `src/components/*Section.tsx`
+- Shared content-page pieces: `src/app/_components/` (`LandingPage.tsx`,
+  `CompanyPage.tsx`, `HubPage.tsx`, `landingKit.tsx`)
+- The CA site (`src/sites/ca`) has its own older look and is not covered here.
+
+---
+
+## 1. Colour
+
+| Token | Hex | HSL used in code | Use |
+| --- | --- | --- | --- |
+| `bg` (cream) | `#FAF8F1` | `hsl(48 47% 96%)` | Page background everywhere |
+| `band` | `#EFECE2` | `hsl(46 27% 91%)` | Alternate section bands, cards, the open stat row, tweet cards, arrow buttons |
+| `text` | `#26170F` | `hsl(22 43% 10%)` | Headings and body text |
+| `muted` | `#6F655D` | `hsl(27 9% 40%)` | Paragraphs, captions, labels |
+| `line` | `rgba(38,23,15,0.12)` | `hsl(22 43% 10% / 0.12)` | Hairline rules between rows |
+| `brown` | `#3A2116` | | Primary buttons, footer, dark panels, departures board, guide panel |
+| `orange` | `#EA5404` | | Brand accent: the logo, accent words, tiles, list markers, the guide button, the scroll progress bar |
+| `yellow` (`SUN`) | `#E9D83E` | | Only the hero card on the coliving "for" pages |
+| `blue` | `#CDD6F6` | | Tile colour |
+| `sage` | `#DCDACB` | | Tile colour |
+| `white` | `#FFFFFF` | | Text on brown or orange, the boarding pass |
+
+Rules:
+- Cream is the page. Brown is the weight. Orange is the spark.
+- Orange covers small areas: one tile in four, a few words, a marker or one button.
+  Never use it for a whole section background.
+- Yellow appears only in the hero card. Don't use it anywhere else.
+- No gradients on surfaces. The one exception is the dark overlay on hero photos,
+  which keeps white text readable.
+- Olive is retired. Use orange wherever older notes mention olive.
+
+## 2. Type
+
+- **Sans**: the site font (Inter-like). Headings use `font-normal` (400), never light or bold,
+  with tight tracking.
+  - H1: `text-5xl → md:text-[4.6rem–5.2rem]`, `tracking-[-0.035em]`, `leading-[1.02]`
+  - H2: `text-3xl md:text-[2.6rem]`, `tracking-[-0.025em]`, `leading-[1.1]` (the `H2` constant)
+  - Statement line: `text-3xl → md:text-6xl`, `leading-[1.12]`
+  - Body: `text-[15px] md:text-base leading-relaxed`, in `muted` (the `TEXT` constant)
+- **Mono labels**: every eyebrow, tag, button label and small caption.
+  `font-mono text-[10px] md:text-[11px] tracking-[0.14em] uppercase` (the `MONO` constant,
+  rendered by `<Label>`).
+- **Yellow hero card only**: `font-semibold tracking-[-0.045em]` for a bolder, playful H1.
+- Section headings use a mono label above a sans heading, e.g. `MEASURED STATS` /
+  "Coliving built around the work, not the trip."
+
+## 3. Shape and spacing
+
+- **Corners are slightly rounded.** Nothing is pill-shaped and nothing is fully square.
+  - Buttons, inputs, arrows, small chips: `rounded-md` (6px)
+  - Cards, photos, panels, tiles, the price card, the boarding pass, the board: `rounded-[12px]`
+  - The yellow hero card and its photo: `rounded-[16px]`
+  - Round shapes are kept only for avatars, dots and the photos cut into a circle.
+- **No borders on cards or buttons.** Separate things with a `band` background
+  or hairline rules between rows. Ruled lists (`Rows`, the stat rows, FAQ and link lists)
+  are the only place to use lines.
+- **No shadows** on buttons. The only shadows are on the boarding pass and the tilted
+  gallery photos.
+- Page padding: `px-6 md:px-12 lg:px-16` (`PAD`).
+- Section rhythm: `py-20 md:py-28`. The hero sits close to the navbar (`pt-6`).
+- Grid: 12 columns on desktop. A common split is a label in columns 1–5 and content in 6–12.
+
+## 4. Components
+
+All live in `coliving/renew.tsx` unless noted.
+
+| Component | What it is |
+| --- | --- |
+| `Btn` | `rounded-md` mono button. Variants: `dark` (brown, default), `light` (cream on photos), `outline` (white line on photos), `line` (brown line on light or yellow surfaces) |
+| `Label` | Mono uppercase eyebrow |
+| `Text` | Paragraphs in muted body type |
+| `Rows` | Ruled list with a small orange square marker |
+| `StatRows` | Numbers as ruled rows. Row 2 opens on `band` with a brown card, a big value and Apply |
+| `CategoryList` | Icon, label and arrow rows. The second row is tinted |
+| `Tiles` | Four colour tiles (orange, blue, brown, sage), each with a small mono tag, a big value, a title and a note |
+| `PriceCard` | `band` section with a cream card: `$999/mo`, the included `Rows`, Apply, and the room photo |
+| `RenewFaq` | Ruled FAQ. The first item is open, and `+` rotates when an item opens |
+| `RenewLinks` | The "Keep exploring" ruled link grid. `LinkGrid` uses it on every content page |
+| `CardHero` (`glossy.tsx`) | Yellow card with the H1 and buttons, beside a photo with a soft see-through triangle |
+| `Statement` (`glossy.tsx`) | One big sentence across the page |
+| `ShapedPhotos` / `ShapedSection` (`glossy.tsx`) | Three photos cut into a hexagon, a circle and a star, beside a heading and text |
+| `BoardingPass`, `DeparturesBoard` (`from-template.tsx`) | The from pages' ticket on the hero photo and the brown routes board |
+
+## 5. Page templates
+
+- **Coliving for …** (`template.tsx`): yellow `CardHero` → `Statement` (intro) → `StatRows`
+  → `ShapedSection` (first section) → `CategoryList` → band with a sticky table of contents and
+  the rest of the copy → `Tiles` → photo quote → `PriceCard` → `RenewFaq` → `RenewLinks`.
+- **Coliving from …** (`from-template.tsx`): full-bleed cover photo with the `BoardingPass`
+  → flights copy with the `DeparturesBoard` → `Tiles` → `ShapedSection` → band with numbered
+  sections and photos in between → `PriceCard` → `RenewFaq` → `RenewLinks`.
+- Copy always comes unchanged from `src/seo/landings.ts` (and `seo/extra`). Templates
+  only arrange it.
+
+## 6. Motion
+
+- **GSAP + ScrollTrigger** for scroll-driven moments (`gsap` is a dependency).
+- **Intro word reveal** (`IntroSection.tsx`): words start at 10% opacity, blurred and a little low.
+  On scroll they fill in one by one to brown, then the key words turn orange.
+  The section is pinned for `+=140%` on desktop and plays without pinning on mobile (`scrub: 0.6`).
+- Respect `prefers-reduced-motion`: skip the animation and show the final state.
+  Without JavaScript, the text renders in full.
+- Hover: a small opacity change (`hover:opacity-85`) or a subtle `scale-105`. No glows.
+
+## 7. Do and don't
+
+Do:
+- Start a section with a mono label.
+- Use rules and bands to group content.
+- Keep one orange moment per screen.
+- Use real photos of the place.
+
+Don't:
+- Use pill buttons, outlines around cards, or coloured glow shadows.
+- Use light (300) headings.
+- Use yellow outside the hero card, or olive at all.
+- Change the page copy to fit a layout.

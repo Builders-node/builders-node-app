@@ -66,7 +66,7 @@ const PricingSection = () => {
             key={plan.name}
             // Plan on the left, photos on the right on a wide screen; on a
             // phone the photos come first, above the plan.
-            className="flex flex-col lg:grid lg:grid-cols-2 lg:gap-6 rounded-none p-3"
+            className="flex flex-col lg:grid lg:grid-cols-2 lg:gap-6 rounded-[12px] p-3"
             style={{
               backgroundColor: "hsl(0 0% 100% / 0.35)",
             }}
@@ -86,7 +86,7 @@ const PricingSection = () => {
                   {plan.name}
                 </h3>
                 {plan.popular ? (
-                  <span className="rounded-none px-3 py-1.5 text-[10px] font-mono tracking-[0.14em] uppercase font-normal text-white" style={{ backgroundColor: accent }}>
+                  <span className="rounded-md px-3 py-1.5 text-[10px] font-mono tracking-[0.14em] uppercase font-normal text-white" style={{ backgroundColor: accent }}>
                     Most popular
                   </span>
                 ) : null}
@@ -109,7 +109,7 @@ const PricingSection = () => {
               <button
                 type="button"
                 onClick={openApply}
-                className="w-full rounded-none py-3.5 text-xs font-mono tracking-[0.14em] uppercase font-normal text-white border-0 cursor-pointer transition-all duration-300 hover:scale-[1.02]"
+                className="w-full rounded-md py-3.5 text-xs font-mono tracking-[0.14em] uppercase font-normal text-white border-0 cursor-pointer transition-all duration-300 hover:scale-[1.02]"
                 style={{
                   backgroundColor: plan.popular ? accent : textDark,
                   
@@ -173,7 +173,7 @@ function PhotoSlider({ plan, onOpen }: { plan: Plan; onOpen: (index: number) => 
   };
 
   const arrow =
-    "absolute top-1/2 -translate-y-1/2 w-9 h-9 rounded-none flex items-center justify-center border-0 cursor-pointer text-white transition-opacity disabled:opacity-0";
+    "absolute top-1/2 -translate-y-1/2 w-9 h-9 rounded-md flex items-center justify-center border-0 cursor-pointer text-white transition-opacity disabled:opacity-0";
 
   return (
     <div className="relative h-56 sm:h-72 lg:h-full">
@@ -182,7 +182,7 @@ function PhotoSlider({ plan, onOpen }: { plan: Plan; onOpen: (index: number) => 
         tabIndex={0}
           role="region"
           aria-label="Apartment photos"
-          className="flex gap-2 h-full overflow-x-auto snap-x snap-mandatory rounded-none"
+          className="flex gap-2 h-full overflow-x-auto snap-x snap-mandatory rounded-md"
         style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
       >
         {plan.photos.map((photo, i) => (
@@ -190,7 +190,7 @@ function PhotoSlider({ plan, onOpen }: { plan: Plan; onOpen: (index: number) => 
             key={photo.src}
             type="button"
             onClick={() => onOpen(i)}
-            className="relative flex-[0_0_88%] h-full overflow-hidden rounded-none p-0 border-0 cursor-pointer snap-start"
+            className="relative flex-[0_0_88%] h-full overflow-hidden rounded-[12px] p-0 border-0 cursor-pointer snap-start"
             aria-label={`${plan.name} photo ${i + 1} of ${count} — open full size`}
           >
             <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" className="w-full h-full object-cover" />
@@ -219,7 +219,7 @@ function PhotoSlider({ plan, onOpen }: { plan: Plan; onOpen: (index: number) => 
         <ArrowRight size={16} />
       </button>
       <span
-        className="absolute bottom-3 right-3 rounded-none px-3 py-1.5 text-[10px] tracking-[0.15em] uppercase font-semibold text-white pointer-events-none"
+        className="absolute bottom-3 right-3 rounded-md px-3 py-1.5 text-[10px] tracking-[0.15em] uppercase font-semibold text-white pointer-events-none"
         style={{ backgroundColor: "hsl(22 43% 10% / 0.75)" }}
         aria-hidden="true"
       >
@@ -251,7 +251,7 @@ function PhotoViewer({ photos, title, start, onClose }: { photos: Photo[]; title
   }, []);
 
   const photo = photos[index];
-  const arrow = "absolute top-1/2 -translate-y-1/2 rounded-none p-3 border-0 cursor-pointer text-white";
+  const arrow = "absolute top-1/2 -translate-y-1/2 rounded-md p-3 border-0 cursor-pointer text-white";
 
   return (
     <div
@@ -266,10 +266,10 @@ function PhotoViewer({ photos, title, start, onClose }: { photos: Photo[]; title
       <img
         src={photo.src}
         alt={photo.alt}
-        className="max-w-full max-h-full object-contain rounded-none"
+        className="max-w-full max-h-full object-contain rounded-md"
         onClick={(event) => event.stopPropagation()}
       />
-      <button type="button" aria-label="Close" onClick={onClose} className="absolute top-4 right-4 rounded-none p-2 border-0 cursor-pointer text-white" style={{ backgroundColor: "hsl(0 0% 100% / 0.15)" }}>
+      <button type="button" aria-label="Close" onClick={onClose} className="absolute top-4 right-4 rounded-md p-2 border-0 cursor-pointer text-white" style={{ backgroundColor: "hsl(0 0% 100% / 0.15)" }}>
         <X size={22} />
       </button>
       {photos.length > 1 ? (

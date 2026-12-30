@@ -201,7 +201,7 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
                     <button
                       type="button"
                       onClick={getMyLink}
-                      className="inline-flex items-center justify-center rounded-none px-8 py-4 text-xs font-mono tracking-[0.14em] uppercase font-normal transition-all duration-300 hover:scale-105 cursor-pointer"
+                      className="inline-flex items-center justify-center rounded-md px-8 py-4 text-xs font-mono tracking-[0.14em] uppercase font-normal transition-all duration-300 hover:scale-105 cursor-pointer"
                       style={{ backgroundColor: accent, color: '#fff', border: 'none' }}
                     >
                       {currentUserId ? 'Open my affiliate page' : 'Sign up & get my link'}
@@ -209,7 +209,7 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
                     <button
                       type="button"
                       onClick={scrollToTerms}
-                      className="inline-flex items-center justify-center rounded-none px-8 py-4 text-xs font-mono tracking-[0.14em] uppercase font-normal transition-all duration-300 hover:scale-105 cursor-pointer bg-transparent hover:bg-white"
+                      className="inline-flex items-center justify-center rounded-md px-8 py-4 text-xs font-mono tracking-[0.14em] uppercase font-normal transition-all duration-300 hover:scale-105 cursor-pointer bg-transparent hover:bg-white"
                       style={{ border: '1px solid hsl(22 43% 10% / 0.25)', color: textDark }}
                     >
                       How it works
@@ -253,7 +253,7 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
                 </div>
 
               </div>
-              <div className="relative mt-16 md:mt-20 h-[320px] sm:h-[480px] lg:h-[680px] rounded-none overflow-hidden">
+              <div className="relative mt-16 md:mt-20 h-[320px] sm:h-[480px] lg:h-[680px] rounded-[12px] overflow-hidden">
                 <img src={heroImage} alt="Builders Node community in Próspera" className="w-full h-full object-cover" />
               </div>
             </section>
@@ -409,7 +409,7 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
                 <button
                   type="button"
                   onClick={getMyLink}
-                  className="mt-9 inline-flex items-center justify-center rounded-none px-8 py-4 text-xs font-mono tracking-[0.14em] uppercase font-normal transition-all duration-300 hover:scale-105 cursor-pointer"
+                  className="mt-9 inline-flex items-center justify-center rounded-md px-8 py-4 text-xs font-mono tracking-[0.14em] uppercase font-normal transition-all duration-300 hover:scale-105 cursor-pointer"
                   style={{ backgroundColor: accent, color: '#fff', border: 'none' }}
                 >
                   {currentUserId ? 'Open my affiliate page' : 'Sign up & get my link'}

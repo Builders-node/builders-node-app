@@ -92,7 +92,7 @@ export function Apply({ currentUserId, setActivePage, setCurrentUserId, setCurre
             <div className="apply-marquee mt-8 -mx-8 md:-mx-12">
               <div className="apply-marquee-track">
                 {[...features, ...features].map((feature, index) => (
-                  <div key={`${feature.label}-${index}`} className="relative flex-shrink-0 w-60 sm:w-64 h-56 sm:h-64 rounded-none overflow-hidden">
+                  <div key={`${feature.label}-${index}`} className="relative flex-shrink-0 w-60 sm:w-64 h-56 sm:h-64 rounded-[12px] overflow-hidden">
                     <img src={feature.img} alt={feature.label} className="absolute inset-0 w-full h-full object-cover" />
                     <div className="absolute inset-0" style={{ background: 'linear-gradient(to bottom, rgba(0,0,0,0.5), rgba(0,0,0,0.05) 45%)' }} />
                     <span className="absolute top-5 left-0 right-0 text-center text-white text-lg sm:text-xl font-medium px-3">{feature.label}</span>

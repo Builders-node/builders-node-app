@@ -41,7 +41,7 @@ export function GuideCta({ site = GUIDE_SOURCE, heading = CA_HEADING, descriptio
   // The main site wears the square, brown-and-olive look of its other pages.
   const main = site === 'main';
   const accentC = accent;
-  const round = main ? 'rounded-none' : 'rounded-full';
+  const round = main ? 'rounded-md' : 'rounded-full';
   const { toast } = useToast();
   const [email, setEmail] = useState('');
   const [isSending, setIsSending] = useState(false);
@@ -98,7 +98,7 @@ export function GuideCta({ site = GUIDE_SOURCE, heading = CA_HEADING, descriptio
   return (
     <section data-guide-cta className="px-6 sm:px-8 md:px-12 py-10 md:py-14 scroll-mt-24">
       <div
-        className={`${main ? 'rounded-none' : 'rounded-3xl'} px-7 py-12 sm:px-12 sm:py-14 md:px-16 md:py-16`}
+        className={`${main ? 'rounded-[12px]' : 'rounded-3xl'} px-7 py-12 sm:px-12 sm:py-14 md:px-16 md:py-16`}
         style={{ backgroundColor: main ? '#3A2116' : panel }}
       >
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">

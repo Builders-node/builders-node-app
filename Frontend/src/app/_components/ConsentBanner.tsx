@@ -51,7 +51,7 @@ export function ConsentBanner() {
       role="dialog"
       aria-live="polite"
       aria-label="Cookie preferences"
-      className="fixed inset-x-3 bottom-3 z-[1000] mx-auto max-w-md rounded-none p-6 md:inset-x-auto md:right-6 md:bottom-6 md:p-7"
+      className="fixed inset-x-3 bottom-3 z-[1000] mx-auto max-w-md rounded-[12px] p-6 md:inset-x-auto md:right-6 md:bottom-6 md:p-7"
       style={{
         backgroundColor: 'hsl(46 27% 91%)',
         border: '1px solid hsl(22 43% 10% / 0.12)',
@@ -74,7 +74,7 @@ export function ConsentBanner() {
         <button
           type="button"
           onClick={() => choose(true)}
-          className="cursor-pointer rounded-none px-7 py-3 text-xs font-mono tracking-[0.14em] uppercase font-normal text-white transition-all duration-300 hover:scale-105"
+          className="cursor-pointer rounded-md px-7 py-3 text-xs font-mono tracking-[0.14em] uppercase font-normal text-white transition-all duration-300 hover:scale-105"
           style={{ backgroundColor: '#3A2116', border: 'none' }}
         >
           Accept
@@ -82,7 +82,7 @@ export function ConsentBanner() {
         <button
           type="button"
           onClick={() => choose(false)}
-          className="cursor-pointer rounded-none px-7 py-3 text-xs font-mono tracking-[0.14em] uppercase font-normal transition-all duration-300 hover:scale-105 bg-transparent hover:bg-white"
+          className="cursor-pointer rounded-md px-7 py-3 text-xs font-mono tracking-[0.14em] uppercase font-normal transition-all duration-300 hover:scale-105 bg-transparent hover:bg-white"
           style={{ border: '1px solid hsl(22 43% 10% / 0.12)', color: 'hsl(22 43% 10%)' }}
         >
           Decline

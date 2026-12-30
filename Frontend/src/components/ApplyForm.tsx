@@ -423,7 +423,7 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
             <Button
               type="submit"
               disabled={isCreatingAccount}
-              className="w-full h-12 text-xs font-mono tracking-[0.14em] uppercase font-normal rounded-none transition-all duration-300 hover:scale-[1.02]"
+              className="w-full h-12 text-xs font-mono tracking-[0.14em] uppercase font-normal rounded-md transition-all duration-300 hover:scale-[1.02]"
               style={{ backgroundColor: "hsl(22 43% 10%)", color: "hsl(48 47% 96%)" }}
             >
               {isCreatingAccount ? (
@@ -477,7 +477,7 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
             <Button
               type="submit"
               disabled={isVerifying || code.length !== 6}
-              className="w-full h-12 text-xs font-mono tracking-[0.14em] uppercase font-normal rounded-none transition-all duration-300 hover:scale-[1.02]"
+              className="w-full h-12 text-xs font-mono tracking-[0.14em] uppercase font-normal rounded-md transition-all duration-300 hover:scale-[1.02]"
               style={{ backgroundColor: "hsl(22 43% 10%)", color: "hsl(48 47% 96%)" }}
             >
               {isVerifying ? (
@@ -658,7 +658,7 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
                 <label
                   key={option.id}
                   htmlFor={`plan-${option.id}`}
-                  className={`rounded-none p-4 bg-white cursor-pointer border transition-colors ${selectedPlan?.id === option.id ? "border-black" : "border-transparent"}`}
+                  className={`rounded-md p-4 bg-white cursor-pointer border transition-colors ${selectedPlan?.id === option.id ? "border-black" : "border-transparent"}`}
                 >
                   <div className="flex items-start gap-3">
                     <RadioGroupItem value={option.id} id={`plan-${option.id}`} className="mt-1" />
@@ -775,7 +775,7 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="w-full h-12 text-xs font-mono tracking-[0.14em] uppercase font-normal rounded-none transition-all duration-300 hover:scale-[1.02]"
+            className="w-full h-12 text-xs font-mono tracking-[0.14em] uppercase font-normal rounded-md transition-all duration-300 hover:scale-[1.02]"
             style={{ backgroundColor: "hsl(22 43% 10%)", color: "hsl(48 47% 96%)" }}
           >
             {isSubmitting ? (

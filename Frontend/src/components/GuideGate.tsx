@@ -161,7 +161,7 @@ export function GuideGate({ site, homeHref, applyHref }: GuideGateProps) {
           </a>
           <a
             href={applyHref}
-            className="rounded-none px-5 py-2 text-xs tracking-[0.15em] uppercase font-semibold transition-transform hover:scale-105"
+            className="rounded-md px-5 py-2 text-xs tracking-[0.15em] uppercase font-semibold transition-transform hover:scale-105"
             style={{ backgroundColor: accent, color: '#fff' }}
           >
             Apply now
@@ -217,7 +217,7 @@ export function GuideGate({ site, homeHref, applyHref }: GuideGateProps) {
               <Button
                 type="submit"
                 disabled={isChecking || !key.trim()}
-                className="h-12 text-xs font-mono tracking-[0.14em] uppercase font-normal rounded-none"
+                className="h-12 text-xs font-mono tracking-[0.14em] uppercase font-normal rounded-md"
                 style={{ backgroundColor: textDark, color: 'hsl(46 27% 91%)' }}
               >
                 {isChecking ? (
@@ -279,7 +279,7 @@ export function GuideGate({ site, homeHref, applyHref }: GuideGateProps) {
                 <Button
                   type="submit"
                   disabled={isSending}
-                  className="h-12 text-xs font-mono tracking-[0.14em] uppercase font-normal rounded-none border"
+                  className="h-12 text-xs font-mono tracking-[0.14em] uppercase font-normal rounded-md border"
                   style={{ backgroundColor: 'transparent', borderColor: 'hsl(22 43% 10% / 0.25)', color: textDark }}
                 >
                   {isSending ? (

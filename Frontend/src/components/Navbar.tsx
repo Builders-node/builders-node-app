@@ -129,7 +129,7 @@ const Navbar = ({ standalone = false }: NavbarProps = {}) => {
             <a
               href="/apply"
               onClick={inAppClick(openApply)}
-              className="inline-block px-5 py-2 text-sm font-semibold tracking-wide rounded-none transition-all duration-300 hover:scale-105"
+              className="inline-block px-5 py-2 text-sm font-semibold tracking-wide rounded-md transition-all duration-300 hover:scale-105"
               style={{
                 backgroundColor: "#3A2116",
                 color: "hsl(0 0% 100%)",
@@ -140,7 +140,7 @@ const Navbar = ({ standalone = false }: NavbarProps = {}) => {
             </a>
             <button
               onClick={currentUserId ? openAccount : openLogin}
-              className="px-5 py-2 text-sm font-medium tracking-wide rounded-none transition-all duration-300 hover:scale-105 border"
+              className="px-5 py-2 text-sm font-medium tracking-wide rounded-md transition-all duration-300 hover:scale-105 border"
               style={{
                 borderColor: scrolled ? "hsl(22 43% 10% / 0.25)" : "hsl(0 0% 100% / 0.55)",
                 color: textColor,
@@ -220,14 +220,14 @@ const Navbar = ({ standalone = false }: NavbarProps = {}) => {
               <a
                 href="/apply"
                 onClick={inAppClick(() => { openApply(); setMobileOpen(false); })}
-                className="block w-full px-5 py-4 text-sm font-semibold tracking-wide rounded-none text-center"
+                className="block w-full px-5 py-4 text-sm font-semibold tracking-wide rounded-md text-center"
                 style={{ backgroundColor: "#3A2116", color: "hsl(0 0% 100%)" }}
               >
                 Apply
               </a>
               <button
                 onClick={() => { (currentUserId ? openAccount : openLogin)(); setMobileOpen(false); }}
-                className="w-full px-5 py-4 text-sm font-medium tracking-wide rounded-none border"
+                className="w-full px-5 py-4 text-sm font-medium tracking-wide rounded-md border"
                 style={{ borderColor: "hsl(22 43% 10% / 0.2)", color: "hsl(22 43% 10%)", backgroundColor: "transparent" }}
               >
                 {currentUserId ? "My account" : "Log in"}

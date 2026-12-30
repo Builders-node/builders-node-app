@@ -94,7 +94,7 @@ export function ApplyThanks({ setActivePage, currentUserId }: ApplyThanksProps) 
             <button
               type="button"
               onClick={() => setActivePage(currentUserId ? 'profile' : 'landing')}
-              className="h-12 px-7 text-xs font-mono tracking-[0.14em] uppercase font-normal rounded-none"
+              className="h-12 px-7 text-xs font-mono tracking-[0.14em] uppercase font-normal rounded-md"
               style={{ backgroundColor: 'hsl(22 43% 10%)', color: 'hsl(46 27% 91%)' }}
             >
               {currentUserId ? 'Go to your account' : 'Back to site'}
@@ -103,7 +103,7 @@ export function ApplyThanks({ setActivePage, currentUserId }: ApplyThanksProps) 
               <button
                 type="button"
                 onClick={() => setActivePage('apply')}
-                className="h-12 px-7 text-xs font-mono tracking-[0.14em] uppercase font-normal rounded-none border"
+                className="h-12 px-7 text-xs font-mono tracking-[0.14em] uppercase font-normal rounded-md border"
                 style={{ borderColor: 'hsl(22 43% 10% / 0.25)', color: 'hsl(22 43% 10%)' }}
               >
                 Apply now

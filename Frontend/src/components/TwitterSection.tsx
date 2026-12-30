@@ -136,7 +136,7 @@ const TweetCard = ({ tweet }: { tweet: Tweet }) => (
     href={tweet.tweetUrl}
     target="_blank"
     rel="noopener noreferrer"
-    className="block rounded-none p-6 transition-all duration-300 hover:-translate-y-1"
+    className="block rounded-[12px] p-6 transition-all duration-300 hover:-translate-y-1"
     style={{
       backgroundColor: "hsl(46 27% 91%)",
     }}

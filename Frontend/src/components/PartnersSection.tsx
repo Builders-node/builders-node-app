@@ -30,7 +30,7 @@ const PartnersSection = () => {
               href={p.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center justify-center w-full h-24 rounded-none transition-all duration-300 hover:scale-105"
+              className="group flex items-center justify-center w-full h-24 rounded-md transition-all duration-300 hover:scale-105"
               style={{ border: `1px solid ${borderLight}` }}
             >
               {p.isImage ? (

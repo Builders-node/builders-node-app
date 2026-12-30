@@ -83,10 +83,10 @@ export function AboutView() {
 
         {/* Principles on a dark panel. */}
         <section className="px-4 md:px-6" aria-labelledby="believe">
-          <div className="rounded-none px-8 md:px-12 py-20 md:py-28 text-white" style={{ backgroundColor: dark }}>
+          <div className="rounded-md px-8 md:px-12 py-20 md:py-28 text-white" style={{ backgroundColor: dark }}>
             <Marker label="What we believe" light />
             <h2 id="believe" className={`mt-6 ${h2} max-w-3xl`}>Four ideas behind the place</h2>
-            <ol className="mt-16 grid gap-px sm:grid-cols-2 list-none p-0 rounded-none overflow-hidden" style={{ backgroundColor: 'hsl(0 0% 100% / 0.1)' }}>
+            <ol className="mt-16 grid gap-px sm:grid-cols-2 list-none p-0 rounded-[12px] overflow-hidden" style={{ backgroundColor: 'hsl(0 0% 100% / 0.1)' }}>
               {PRINCIPLES.map((p) => (
                 <li key={p.title} className="p-8 md:p-10" style={{ backgroundColor: dark }}>
                   <span aria-hidden="true" className="block h-1.5 w-6 rounded-full" style={{ backgroundColor: colors.accent }} />
@@ -117,7 +117,7 @@ export function AboutView() {
           >
             {PEOPLE.map((p) => (
               <li key={p.href} className="shrink-0 w-[240px] md:w-[280px] snap-start">
-                <Link href={p.href} className="group block relative overflow-hidden rounded-none" style={{ aspectRatio: '3 / 4' }}>
+                <Link href={p.href} className="group block relative overflow-hidden rounded-[12px]" style={{ aspectRatio: '3 / 4' }}>
                   <img src={p.img} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
                   <span className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.65), rgba(0,0,0,0) 55%)' }} />
                   <span className="absolute left-5 right-5 bottom-5 flex items-center justify-between text-white">
@@ -133,8 +133,8 @@ export function AboutView() {
         {/* Where. */}
         <section className="px-8 md:px-12 pb-24 md:pb-32 grid gap-12 lg:grid-cols-2 lg:items-center" aria-labelledby="where">
           <div className="grid grid-cols-2 gap-4">
-            <img src={dinner} alt="A community dinner at Builders Node" loading="lazy" className="w-full h-[260px] md:h-[420px] object-cover rounded-none" />
-            <img src={diving} alt="Diving on the reef off Roatán" loading="lazy" className="w-full h-[260px] md:h-[420px] object-cover rounded-none mt-10" />
+            <img src={dinner} alt="A community dinner at Builders Node" loading="lazy" className="w-full h-[260px] md:h-[420px] object-cover rounded-md" />
+            <img src={diving} alt="Diving on the reef off Roatán" loading="lazy" className="w-full h-[260px] md:h-[420px] object-cover rounded-md mt-10" />
           </div>
           <div>
             <Marker label="Where we are" />

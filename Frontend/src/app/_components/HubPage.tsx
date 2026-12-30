@@ -50,7 +50,7 @@ export function HubPage({
             <div className="mt-8 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
               {group.pages.map((page) => (
                 <Link key={page.slug} href={landingPath(page)} className="group block" style={{ color: colors.text }}>
-                  <div className="overflow-hidden rounded-none">
+                  <div className="overflow-hidden rounded-[12px]">
                     <img
                       src={page.cover}
                       alt={page.coverAlt}

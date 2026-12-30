@@ -30,7 +30,7 @@ const HeroSection = () => {
         <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
           <button
             onClick={openApply}
-            className="text-white text-xs font-mono tracking-[0.14em] uppercase font-normal rounded-none px-6 py-3 transition-all duration-300 hover:scale-105 cursor-pointer border-none"
+            className="text-white text-xs font-mono tracking-[0.14em] uppercase font-normal rounded-md px-6 py-3 transition-all duration-300 hover:scale-105 cursor-pointer border-none"
             style={{ backgroundColor: "hsl(48 47% 96%)", color: "hsl(22 43% 10%)" }}
           >
             APPLY NOW
@@ -40,7 +40,7 @@ const HeroSection = () => {
             onClick={() =>
               document.querySelector<HTMLElement>("[data-guide-cta]")?.scrollIntoView({ behavior: "smooth", block: "start" })
             }
-            className="text-xs font-mono tracking-[0.14em] uppercase font-normal rounded-none px-6 py-3 border border-white/40 bg-white/5 backdrop-blur-sm transition-all duration-300 hover:scale-105 hover:bg-white/10 cursor-pointer"
+            className="text-xs font-mono tracking-[0.14em] uppercase font-normal rounded-md px-6 py-3 border border-white/40 bg-white/5 backdrop-blur-sm transition-all duration-300 hover:scale-105 hover:bg-white/10 cursor-pointer"
             style={{ color: "#fff" }}
           >
             Get guide
