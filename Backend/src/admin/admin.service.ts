@@ -294,9 +294,9 @@ export class AdminService {
   }
 
   /**
-   * The full picture of one member. No longer exposed as its own route — the
-   * admin UI that fetched it was unreachable — but still what updateUser hands
-   * back after a save, so the drawer refreshes with everything on it.
+   * The full picture of one member: GET /admin/users/:userId (the Members
+   * drawer), and what updateUser hands back after a save so the drawer
+   * refreshes with everything on it.
    */
   async userDetail(userId: string) {
     const [user, referredApplications] = await Promise.all([

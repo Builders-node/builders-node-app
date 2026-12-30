@@ -8,11 +8,22 @@ import express, { json, urlencoded, type Express, type Request, type Response } 
 import { AppModule } from '../src/app.module';
 import { applyGlobalConfig, BODY_LIMIT } from '../src/app-setup';
 
-let cached: Express | null = null;
+// The promise is cached, not the finished app. With Fluid compute one warm
+// instance takes several requests at once, and the admin opens with a burst of
+// them; caching only the finished app let every request that arrived during a
+// cold start build its own Nest app and Prisma client at the same time.
+let booting: Promise<Express> | null = null;
 
-async function bootstrap(): Promise<Express> {
-  if (cached) return cached;
+function bootstrap(): Promise<Express> {
+  booting ??= build().catch((error) => {
+    // A failed boot must not poison the instance: the next request retries.
+    booting = null;
+    throw error;
+  });
+  return booting;
+}
 
+async function build(): Promise<Express> {
   const expressApp = express();
   // Larger bodies for base64 proof uploads (default is 100 kb).
   expressApp.use(json({ limit: BODY_LIMIT }));
@@ -23,11 +34,19 @@ async function bootstrap(): Promise<Express> {
   applyGlobalConfig(app, config);
 
   await app.init();
-  cached = expressApp;
   return expressApp;
 }
 
+/**
+ * Resolves when the response has been sent, not when Express was handed the
+ * request — so the platform never treats a request as finished (and freezes or
+ * recycles the instance) while a handler is still awaiting the database.
+ */
 export default async function handler(req: Request, res: Response) {
   const server = await bootstrap();
-  server(req, res);
+  await new Promise<void>((resolve) => {
+    res.on('finish', resolve);
+    res.on('close', resolve);
+    server(req, res);
+  });
 }

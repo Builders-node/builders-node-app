@@ -281,6 +281,16 @@ export class AdminController {
     return this.admin.updateUserRole(userId, body.role, request.adminAccess);
   }
 
+  /**
+   * One member's full record — what the Members drawer opens with. The route
+   * had been dropped while the drawer was unreachable; the drawer is back, so
+   * clicking a member answered "Cannot GET /admin/users/:id".
+   */
+  @Get('users/:userId')
+  userDetail(@Param('userId') userId: string) {
+    return this.admin.userDetail(userId);
+  }
+
   @Patch('users/:userId')
   updateUser(
     @Param('userId') userId: string,
