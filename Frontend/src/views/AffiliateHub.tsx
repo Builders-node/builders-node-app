@@ -47,7 +47,7 @@ export function AffiliateHub({ currentUserId }: AffiliateHubProps) {
   useEffect(() => {
     if (!currentUserId) return;
     let cancelled = false;
-    apiRequest<Referrals>(`/users/${currentUserId}/referrals`)
+    apiRequest<Referrals>(`/users/${currentUserId}/invites`)
       .then((result) => {
         if (!cancelled) setData(result);
       })

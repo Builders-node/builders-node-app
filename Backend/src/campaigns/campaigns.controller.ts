@@ -12,7 +12,7 @@ import { CampaignsService, type CampaignInput } from './campaigns.service';
  * from a loop, and it answers the same way whatever happens, so the endpoint
  * can't be used to find out which codes exist.
  */
-@Controller('public/campaigns')
+@Controller(['public/campaigns', 'public/links'])
 export class PublicCampaignsController {
   constructor(private readonly campaigns: CampaignsService) {}
 
@@ -24,7 +24,7 @@ export class PublicCampaignsController {
   }
 }
 
-@Controller('admin/campaigns')
+@Controller(['admin/campaigns', 'admin/links'])
 @UseGuards(AdminGuard)
 export class AdminCampaignsController {
   constructor(private readonly campaigns: CampaignsService) {}

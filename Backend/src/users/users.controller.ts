@@ -13,7 +13,7 @@ export class UsersController {
     return this.users.findProfile(userId);
   }
 
-  @Get(':userId/referrals')
+  @Get([':userId/referrals', ':userId/invites'])
   getReferrals(@Param('userId') userId: string) {
     return this.users.findReferrals(userId);
   }

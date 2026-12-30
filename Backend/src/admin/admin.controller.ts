@@ -21,7 +21,14 @@ export class AdminController {
   }
 
   /** Who brought whom, with per-referrer counts. See AdminService.referrals(). */
-  @Get('referrals')
+  /**
+   * Also served as /admin/invites: ad and privacy blockers drop browser
+   * requests whose URL says "referral", "affiliate" or "campaign" — the
+   * preflight reaches us, the real request never leaves the browser, and the
+   * admin shows "Failed to fetch". The client uses the neutral names; the old
+   * ones stay for anything already pointing at them.
+   */
+  @Get(['referrals', 'invites'])
   referrals() {
     return this.admin.referrals();
   }
@@ -251,7 +258,7 @@ export class AdminController {
 
   /** What an affiliate earns per person who joins through them. */
   @SuperAdminOnly()
-  @Put('settings/global/affiliate-reward')
+  @Put(['settings/global/affiliate-reward', 'settings/global/partner-reward'])
   setAffiliateReward(@Body() body: { rewardCents?: number; currency?: string }) {
     return this.admin.setAffiliateReward(body);
   }
