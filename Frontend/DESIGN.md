@@ -95,11 +95,12 @@ All live in `coliving/renew.tsx` unless noted.
 | `CardHero` (`glossy.tsx`) | Yellow card with the H1 and buttons, beside a photo with a soft see-through triangle |
 | `Statement` (`glossy.tsx`) | One big sentence across the page |
 | `ShapedPhotos` / `ShapedSection` (`glossy.tsx`) | Three photos cut into a hexagon, a circle and a star, beside a heading and text |
+| `ScatterStats` (`scatter-stats.tsx`) | A statement with underlined words, then big numbers on a diagonal, each on a hairline with a small label, around a glossy orange-and-brown CSS shape. The numbers count up and the shape turns as you scroll |
 | `BoardingPass`, `DeparturesBoard` (`from-template.tsx`) | The from pages' ticket on the hero photo and the brown routes board |
 
 ## 5. Page templates
 
-- **Coliving for …** (`template.tsx`): yellow `CardHero` → `Statement` (intro) → `StatRows`
+- **Coliving for …** (`template.tsx`): yellow `CardHero` → `Statement` (intro) → `ScatterStats`
   → `ShapedSection` (first section) → `CategoryList` → band with a sticky table of contents and
   the rest of the copy → `Tiles` → photo quote → `PriceCard` → `RenewFaq` → `RenewLinks`.
 - **Coliving from …** (`from-template.tsx`): full-bleed cover photo with the `BoardingPass`
