@@ -16,8 +16,8 @@ import gallery10 from "@/assets/gallery-10.webp";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const textDark = "hsl(0 0% 10%)";
-const textMuted = "hsl(0 0% 36%)";
+const textDark = "hsl(22 43% 10%)";
+const textMuted = "hsl(27 9% 40%)";
 
 export interface GalleryItem {
   src: string;
@@ -160,13 +160,13 @@ const GallerySection = ({ items = defaultItems }: { items?: GalleryItem[] } = {}
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative overflow-hidden" style={{ backgroundColor: "hsl(30 30% 93%)" }}>
+    <section ref={sectionRef} className="relative overflow-hidden" style={{ backgroundColor: "hsl(48 47% 96%)" }}>
       {/* Mobile: grid layout */}
       <div className="md:hidden py-12 px-4">
         <div className="text-center mb-8">
           <h2
             ref={titleRef}
-            className="text-3xl font-light tracking-tight leading-tight"
+            className="text-3xl font-normal tracking-[-0.025em] leading-tight"
             style={{ color: textDark }}
           >
             Life at
@@ -183,8 +183,8 @@ const GallerySection = ({ items = defaultItems }: { items?: GalleryItem[] } = {}
           </p>
           <button
             onClick={openApply}
-            className="mt-6 px-6 py-2.5 text-sm font-medium tracking-wide rounded-full transition-all duration-300 hover:scale-105 pointer-events-auto"
-            style={{ backgroundColor: "hsl(20 100% 55%)", color: "hsl(0 0% 100%)" }}
+            className="mt-6 px-6 py-2.5 text-sm font-medium tracking-wide rounded-none transition-all duration-300 hover:scale-105 pointer-events-auto"
+            style={{ backgroundColor: "hsl(55 47% 43%)", color: "hsl(0 0% 100%)" }}
           >
             Apply
           </button>
@@ -197,7 +197,7 @@ const GallerySection = ({ items = defaultItems }: { items?: GalleryItem[] } = {}
               key={item.label}
               className={`group gallery-mobile-item${i === items.length - 1 && items.length % 2 === 1 ? " col-span-2" : ""}`}
             >
-              <div className="rounded-xl overflow-hidden shadow-md">
+              <div className="rounded-none overflow-hidden shadow-md">
                 <img
                   src={item.src}
                   alt={item.label}
@@ -234,7 +234,7 @@ const GallerySection = ({ items = defaultItems }: { items?: GalleryItem[] } = {}
               opacity: 0,
             }}
           >
-            <div className="rounded-2xl overflow-hidden shadow-lg transition-transform duration-500 group-hover:scale-105 group-hover:shadow-2xl">
+            <div className="rounded-none overflow-hidden shadow-lg transition-transform duration-500 group-hover:scale-105 group-hover:shadow-2xl">
               <img
                 src={item.src}
                 alt={item.label}
@@ -254,7 +254,7 @@ const GallerySection = ({ items = defaultItems }: { items?: GalleryItem[] } = {}
 
         <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none z-10 gallery-center" style={{ opacity: 0 }}>
           <h2
-            className="text-5xl lg:text-6xl font-light tracking-tight text-center max-w-lg leading-tight"
+            className="text-5xl lg:text-6xl font-normal tracking-[-0.025em] text-center max-w-lg leading-tight"
             style={{ color: textDark }}
           >
             Life at
@@ -271,8 +271,8 @@ const GallerySection = ({ items = defaultItems }: { items?: GalleryItem[] } = {}
           </p>
           <button
             onClick={openApply}
-            className="mt-6 px-6 py-2.5 text-sm font-medium tracking-wide rounded-full transition-all duration-300 hover:scale-105 pointer-events-auto"
-            style={{ backgroundColor: "hsl(20 100% 55%)", color: "hsl(0 0% 100%)" }}
+            className="mt-6 px-6 py-2.5 text-sm font-medium tracking-wide rounded-none transition-all duration-300 hover:scale-105 pointer-events-auto"
+            style={{ backgroundColor: "hsl(55 47% 43%)", color: "hsl(0 0% 100%)" }}
           >
             Apply
           </button>

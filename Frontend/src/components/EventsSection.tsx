@@ -67,17 +67,17 @@ const EventCard = ({ event }: { event: EventType }) => (
     rel={event.link.startsWith("http") ? "noopener noreferrer" : undefined}
     className="group"
   >
-    <div className="relative overflow-hidden rounded-lg aspect-square">
+    <div className="relative overflow-hidden rounded-none aspect-square">
       <img src={event.image} alt={event.title} loading="lazy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
     </div>
     <div className="flex items-start justify-between mt-3 gap-2">
       <div>
-        <h3 className="text-lg md:text-xl font-light leading-tight" style={{ color: "hsl(0 0% 10%)" }}>{event.title}</h3>
-        <span className="text-xs tracking-[0.2em] uppercase mt-1 block" style={{ color: "hsl(0 0% 40%)" }}>{event.category}</span>
-        <span className="text-[11px] tracking-wide mt-1 block" style={{ color: "hsl(0 0% 36%)" }}>{event.date}{event.location ? ` · ${event.location}` : ""}</span>
-        <p className="text-xs font-light mt-2 line-clamp-3" style={{ color: "hsl(0 0% 36%)" }}>{event.description}</p>
+        <h3 className="text-lg md:text-xl font-light leading-tight" style={{ color: "hsl(22 43% 10%)" }}>{event.title}</h3>
+        <span className="text-xs font-mono tracking-[0.14em] uppercase mt-1 block" style={{ color: "hsl(0 0% 40%)" }}>{event.category}</span>
+        <span className="text-[11px] tracking-wide mt-1 block" style={{ color: "hsl(27 9% 40%)" }}>{event.date}{event.location ? ` · ${event.location}` : ""}</span>
+        <p className="text-xs font-light mt-2 line-clamp-3" style={{ color: "hsl(27 9% 40%)" }}>{event.description}</p>
       </div>
-      <ArrowUpRight className="w-4 h-4 flex-shrink-0 mt-1" style={{ color: "hsl(0 0% 10%)" }} />
+      <ArrowUpRight className="w-4 h-4 flex-shrink-0 mt-1" style={{ color: "hsl(22 43% 10%)" }} />
     </div>
   </a>
 );
@@ -99,10 +99,10 @@ const EventsSection = () => {
   };
 
   return (
-    <section id="events" className="py-24 md:py-32 px-8 md:px-12" style={{ backgroundColor: "hsl(30 30% 93%)" }}>
+    <section id="events" className="py-24 md:py-32 px-8 md:px-12" style={{ backgroundColor: "hsl(48 47% 96%)" }}>
       <div>
         <div className="flex items-end justify-between border-b border-foreground/20 pb-6 mb-8">
-          <h2 ref={titleRef} className="text-5xl md:text-7xl font-light tracking-tight" style={{ color: "hsl(0 0% 10%)" }}>
+          <h2 ref={titleRef} className="text-5xl md:text-7xl font-normal tracking-[-0.025em]" style={{ color: "hsl(22 43% 10%)" }}>
             Events
           </h2>
         </div>
@@ -112,10 +112,10 @@ const EventsSection = () => {
             <button
               key={tab}
               onClick={() => handleTabChange(tab)}
-              className="text-xs tracking-[0.2em] uppercase pb-1 transition-all border-b-2"
+              className="text-xs font-mono tracking-[0.14em] uppercase pb-1 transition-all border-b-2"
               style={{
-                color: activeTab === tab ? "hsl(0 0% 10%)" : "hsl(0 0% 36%)",
-                borderColor: activeTab === tab ? "hsl(0 0% 10%)" : "transparent",
+                color: activeTab === tab ? "hsl(22 43% 10%)" : "hsl(27 9% 40%)",
+                borderColor: activeTab === tab ? "hsl(22 43% 10%)" : "transparent",
               }}
             >
               {tab}
@@ -145,8 +145,8 @@ const EventsSection = () => {
           <div className="flex justify-center mt-10">
             <button
               onClick={() => setShowAll(true)}
-              className="px-8 py-3 rounded-full border text-sm tracking-[0.1em] uppercase transition-all duration-300 text-[hsl(0_0%_10%)] hover:bg-[hsl(0_0%_10%)] hover:text-white"
-              style={{ borderColor: "hsl(0 0% 10% / 0.2)" }}
+              className="px-8 py-3 rounded-none border text-sm tracking-[0.1em] uppercase transition-all duration-300 text-[hsl(0_0%_10%)] hover:bg-[hsl(0_0%_10%)] hover:text-white"
+              style={{ borderColor: "hsl(22 43% 10% / 0.2)" }}
             >
               Show all events
             </button>

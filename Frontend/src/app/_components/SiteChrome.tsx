@@ -27,7 +27,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
           openAffiliate: () => router.push('/affiliate'),
         }}
       >
-        <div className="landing-root min-h-screen" style={{ backgroundColor: 'hsl(30 30% 93%)', color: 'hsl(0 0% 10%)' }}>
+        <div className="landing-root min-h-screen" style={{ backgroundColor: 'hsl(48 47% 96%)', color: 'hsl(22 43% 10%)' }}>
           <Navbar standalone />
           {/* Room for the fixed navbar. */}
           <div style={{ paddingTop: 76 }}>{children}</div>

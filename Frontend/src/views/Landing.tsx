@@ -45,7 +45,7 @@ export function Landing({ setActivePage, currentUserId }: LandingProps) {
           openAffiliate: () => setActivePage('affiliate'),
         }}
       >
-      <div className="landing-root min-h-screen" style={{ backgroundColor: 'hsl(30 30% 93%)', color: 'hsl(0 0% 10%)' }}>
+      <div className="landing-root min-h-screen" style={{ backgroundColor: 'hsl(48 47% 96%)', color: 'hsl(22 43% 10%)' }}>
         <Navbar />
         <HeroSection />
         <GuideCta

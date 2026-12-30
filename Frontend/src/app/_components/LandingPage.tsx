@@ -3,12 +3,13 @@ import Link from 'next/link';
 import { SiteChrome } from './SiteChrome';
 import { ColivingLanding } from './ColivingLanding';
 import { JsonLd } from './JsonLd';
+import { RenewLinks } from './coliving/renew';
 import { colors } from '../blog/_components/format';
 import { KIND_META, landingPath, type Landing } from '@/seo/landings';
 import { GUIDE_LINKS, HUBS, type SiteLink } from '@/seo/links';
 import { contentPageData, contentPageMetadata } from '@/seo/site';
 
-const gradient = 'linear-gradient(135deg, hsl(16 90% 38%), hsl(25 100% 50%))';
+const gradient = '#3A2116';
 
 export function landingMetadata(page: Landing): Metadata {
   return contentPageMetadata({ path: landingPath(page), title: page.title, description: page.description, image: page.cover });
@@ -56,25 +57,7 @@ export function Breadcrumbs({ trail }: { trail: { name: string; path: string }[]
 }
 
 export function LinkGrid({ title, links }: { title: string; links: SiteLink[] }) {
-  return (
-    <section className="px-8 md:px-12 py-14 border-t" style={{ borderColor: colors.border }} aria-label={title}>
-      <h2 className="text-3xl md:text-4xl font-light tracking-tight">{title}</h2>
-      <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 list-none p-0">
-        {links.map((link) => (
-          <li key={link.href}>
-            <Link
-              href={link.href}
-              className="flex items-center justify-between gap-4 rounded-xl border px-5 py-4 text-sm font-medium transition-colors hover:bg-white"
-              style={{ borderColor: colors.border, color: colors.text }}
-            >
-              {link.label}
-              <span aria-hidden="true" style={{ color: colors.accent }}>→</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
+  return <RenewLinks title={title} links={links} />;
 }
 
 export function LandingPage({ page }: { page: Landing }) {
@@ -101,20 +84,20 @@ export function LandingPage({ page }: { page: Landing }) {
           <header className="px-8 md:px-12 pt-10 md:pt-14">
             <Breadcrumbs trail={crumbs} />
             <div className="max-w-4xl">
-              <p className="mt-8 text-xs tracking-[0.25em] uppercase font-semibold" style={{ color: colors.accentDark }}>{page.eyebrow}</p>
-              <h1 className="mt-4 text-4xl sm:text-5xl md:text-6xl font-light tracking-tight leading-[1.05]">{page.h1}</h1>
+              <p className="mt-8 text-xs font-mono tracking-[0.14em] uppercase font-normal" style={{ color: colors.accentDark }}>{page.eyebrow}</p>
+              <h1 className="mt-4 text-4xl sm:text-5xl md:text-6xl font-normal tracking-[-0.025em] leading-[1.05]">{page.h1}</h1>
               <p className="mt-6 text-lg md:text-xl font-light leading-relaxed max-w-3xl" style={{ color: colors.muted }}>{page.intro}</p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
                   href="/apply"
-                  className="rounded-full px-7 py-3.5 text-xs tracking-[0.25em] uppercase font-semibold text-white transition-transform hover:scale-105"
-                  style={{ backgroundColor: '#EA5404', boxShadow: '0 10px 28px rgba(234, 84, 4, 0.35)' }}
+                  className="rounded-none px-7 py-3.5 text-xs font-mono tracking-[0.14em] uppercase font-normal text-white transition-transform hover:scale-105"
+                  style={{ backgroundColor: '#3A2116' }}
                 >
                   Apply
                 </Link>
                 <Link
                   href={hub.href}
-                  className="rounded-full px-7 py-3.5 text-xs tracking-[0.25em] uppercase font-semibold border transition-colors hover:bg-white"
+                  className="rounded-none px-7 py-3.5 text-xs font-mono tracking-[0.14em] uppercase font-normal border transition-colors hover:bg-white"
                   style={{ borderColor: colors.border, color: colors.text }}
                 >
                   {hub.label}
@@ -124,7 +107,7 @@ export function LandingPage({ page }: { page: Landing }) {
             <img
               src={page.cover}
               alt={page.coverAlt}
-              className="mt-10 md:mt-14 w-full rounded-2xl object-cover"
+              className="mt-10 md:mt-14 w-full rounded-none object-cover"
               style={{ aspectRatio: '21 / 9' }}
               fetchPriority="high"
             />
@@ -133,7 +116,7 @@ export function LandingPage({ page }: { page: Landing }) {
           <div className="px-8 md:px-12 mt-12 md:mt-16 grid gap-12 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-20">
             <div className="min-w-0 max-w-3xl">
               {page.table ? (
-                <div tabIndex={0} role="region" aria-label="Comparison table" className="mb-14 overflow-x-auto rounded-2xl border" style={{ borderColor: colors.border }}>
+                <div tabIndex={0} role="region" aria-label="Comparison table" className="mb-14 overflow-x-auto rounded-none border" style={{ borderColor: colors.border }}>
                   <table className="w-full min-w-[600px] text-left text-sm">
                     <thead style={{ backgroundColor: colors.card }}>
                       <tr>
@@ -157,7 +140,7 @@ export function LandingPage({ page }: { page: Landing }) {
 
               {page.sections.map((section) => (
                 <section key={section.h} className="mb-12">
-                  <h2 className="text-3xl md:text-4xl font-light tracking-tight">{section.h}</h2>
+                  <h2 className="text-3xl md:text-4xl font-normal tracking-[-0.025em]">{section.h}</h2>
                   {section.p?.map((para) => (
                     <p key={para.slice(0, 40)} className="mt-4 text-lg font-light leading-relaxed" style={{ color: 'hsl(0 0% 22%)' }}>{para}</p>
                   ))}
@@ -175,7 +158,7 @@ export function LandingPage({ page }: { page: Landing }) {
               ))}
 
               <section className="mt-16" aria-labelledby="faq">
-                <h2 id="faq" className="text-3xl md:text-4xl font-light tracking-tight">Questions</h2>
+                <h2 id="faq" className="text-3xl md:text-4xl font-normal tracking-[-0.025em]">Questions</h2>
                 <div className="mt-6 divide-y border-y" style={{ borderColor: colors.border }}>
                   {page.faq.map((item) => (
                     <details key={item.q} className="group py-5" style={{ borderColor: colors.border }}>
@@ -192,19 +175,19 @@ export function LandingPage({ page }: { page: Landing }) {
 
             <aside className="hidden lg:block">
               <div className="sticky space-y-8" style={{ top: 100 }}>
-                <div className="rounded-2xl p-6" style={{ background: gradient, color: '#fff' }}>
+                <div className="rounded-none p-6" style={{ background: gradient, color: '#fff' }}>
                   <p className="text-lg font-light leading-snug">Coliving in Próspera for $999/month</p>
                   <p className="mt-2 text-sm font-light opacity-90">Your own apartment, coworking, pool and gym. Stays of 1+ month.</p>
                   <Link
                     href="/apply"
-                    className="mt-5 inline-block rounded-full px-5 py-2.5 text-[11px] tracking-[0.25em] uppercase font-semibold transition-transform hover:scale-105"
-                    style={{ backgroundColor: 'hsl(0 0% 10%)', color: '#fff' }}
+                    className="mt-5 inline-block rounded-none px-5 py-2.5 text-[11px] font-mono tracking-[0.14em] uppercase font-normal transition-transform hover:scale-105"
+                    style={{ backgroundColor: 'hsl(22 43% 10%)', color: '#fff' }}
                   >
                     Apply
                   </Link>
                 </div>
                 <nav aria-label="Related pages">
-                  <p className="text-xs tracking-[0.25em] uppercase font-semibold" style={{ color: colors.muted }}>Related</p>
+                  <p className="text-xs font-mono tracking-[0.14em] uppercase font-normal" style={{ color: colors.muted }}>Related</p>
                   <ul className="mt-4 space-y-3 list-none p-0 text-sm">
                     {related.slice(0, 6).map((link) => (
                       <li key={link.href}>

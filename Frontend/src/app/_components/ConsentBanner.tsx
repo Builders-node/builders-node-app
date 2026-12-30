@@ -51,22 +51,22 @@ export function ConsentBanner() {
       role="dialog"
       aria-live="polite"
       aria-label="Cookie preferences"
-      className="fixed inset-x-3 bottom-3 z-[1000] mx-auto max-w-md rounded-2xl p-6 md:inset-x-auto md:right-6 md:bottom-6 md:p-7"
+      className="fixed inset-x-3 bottom-3 z-[1000] mx-auto max-w-md rounded-none p-6 md:inset-x-auto md:right-6 md:bottom-6 md:p-7"
       style={{
-        backgroundColor: 'hsl(30 30% 96%)',
-        border: '1px solid hsl(0 0% 10% / 0.12)',
-        color: 'hsl(0 0% 10%)',
+        backgroundColor: 'hsl(46 27% 91%)',
+        border: '1px solid hsl(22 43% 10% / 0.12)',
+        color: 'hsl(22 43% 10%)',
         boxShadow: '0 24px 60px rgba(0, 0, 0, 0.18)',
       }}
     >
-      <p className="m-0 text-xs tracking-[0.25em] uppercase font-semibold" style={{ color: '#EA5404' }}>
+      <p className="m-0 text-xs font-mono tracking-[0.14em] uppercase font-normal" style={{ color: '#3A2116' }}>
         Cookies
       </p>
-      <p className="mt-3 mb-0 text-sm font-light leading-relaxed" style={{ color: 'hsl(0 0% 36%)' }}>
+      <p className="mt-3 mb-0 text-sm font-light leading-relaxed" style={{ color: 'hsl(27 9% 40%)' }}>
         {optIn
           ? 'We use cookies for analytics and advertising to understand how the site is used. Nothing is tracked unless you accept.'
           : 'We use cookies for analytics and advertising to understand how the site is used. You can turn them off at any time.'}{' '}
-        <a href="/privacy.html" className="underline underline-offset-4 font-medium" style={{ color: '#B13B0A' }}>
+        <a href="/privacy.html" className="underline underline-offset-4 font-medium" style={{ color: '#26170F' }}>
           Privacy policy
         </a>
       </p>
@@ -74,16 +74,16 @@ export function ConsentBanner() {
         <button
           type="button"
           onClick={() => choose(true)}
-          className="cursor-pointer rounded-full px-7 py-3 text-xs tracking-[0.25em] uppercase font-semibold text-white transition-all duration-300 hover:scale-105"
-          style={{ backgroundColor: '#EA5404', border: 'none', boxShadow: '0 10px 28px rgba(234, 84, 4, 0.35)' }}
+          className="cursor-pointer rounded-none px-7 py-3 text-xs font-mono tracking-[0.14em] uppercase font-normal text-white transition-all duration-300 hover:scale-105"
+          style={{ backgroundColor: '#3A2116', border: 'none' }}
         >
           Accept
         </button>
         <button
           type="button"
           onClick={() => choose(false)}
-          className="cursor-pointer rounded-full px-7 py-3 text-xs tracking-[0.25em] uppercase font-semibold transition-all duration-300 hover:scale-105 bg-transparent hover:bg-white"
-          style={{ border: '1px solid hsl(0 0% 10% / 0.12)', color: 'hsl(0 0% 10%)' }}
+          className="cursor-pointer rounded-none px-7 py-3 text-xs font-mono tracking-[0.14em] uppercase font-normal transition-all duration-300 hover:scale-105 bg-transparent hover:bg-white"
+          style={{ border: '1px solid hsl(22 43% 10% / 0.12)', color: 'hsl(22 43% 10%)' }}
         >
           Decline
         </button>

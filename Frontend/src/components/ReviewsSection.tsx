@@ -168,14 +168,14 @@ const ReviewsSection = () => {
                   <button
                     onClick={prev}
                     disabled={isAnimating.current}
-                    className="w-10 h-10 rounded-full border border-white/30 flex items-center justify-center transition-all duration-300 hover:bg-white/20 hover:border-white/60 text-white disabled:opacity-50 bg-black/20"
+                    className="w-10 h-10 rounded-none border border-white/30 flex items-center justify-center transition-all duration-300 hover:bg-white/20 hover:border-white/60 text-white disabled:opacity-50 bg-black/20"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
                   <button
                     onClick={next}
                     disabled={isAnimating.current}
-                    className="w-10 h-10 rounded-full border border-white/30 flex items-center justify-center transition-all duration-300 hover:bg-white/20 hover:border-white/60 text-white disabled:opacity-50 bg-black/20"
+                    className="w-10 h-10 rounded-none border border-white/30 flex items-center justify-center transition-all duration-300 hover:bg-white/20 hover:border-white/60 text-white disabled:opacity-50 bg-black/20"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>

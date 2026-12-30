@@ -18,10 +18,10 @@ type AffiliateProps = {
   currentUserId?: string | null;
 };
 
-const textDark = 'hsl(0 0% 10%)';
-const textMuted = 'hsl(0 0% 36%)';
-const borderLight = 'hsl(0 0% 10% / 0.12)';
-const accent = '#EA5404';
+const textDark = 'hsl(22 43% 10%)';
+const textMuted = 'hsl(27 9% 40%)';
+const borderLight = 'hsl(22 43% 10% / 0.12)';
+const accent = '#3A2116';
 
 /**
  * Stamped on any account created from this page.
@@ -157,7 +157,7 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
             openAffiliate: scrollToForm,
           }}
         >
-          <div className="landing-root min-h-screen" style={{ backgroundColor: 'hsl(30 30% 93%)', color: textDark }}>
+          <div className="landing-root min-h-screen" style={{ backgroundColor: 'hsl(48 47% 96%)', color: textDark }}>
             {/* The site navbar, as on every other page. */}
             <Navbar standalone />
             <div style={{ height: 76 }} aria-hidden="true" />
@@ -168,14 +168,14 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
             <section className="px-4 md:px-6 pt-16 md:pt-24 pb-16">
               <div className="px-4 md:px-6 text-center">
                 <div className="mx-auto max-w-5xl">
-                  <p className="text-xs tracking-[0.25em] uppercase font-semibold mb-6" style={{ color: '#B13B0A' }}>
+                  <p className="text-xs font-mono tracking-[0.14em] uppercase font-normal mb-6" style={{ color: '#26170F' }}>
                     Affiliate programme
                   </p>
                   {/* Not rendered until the payout is known — see titleRef. */}
                   {reward.isSettled ? (
                     <h1
                       ref={titleRef}
-                      className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-light tracking-tight leading-[1.02] [text-wrap:balance]"
+                      className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-normal tracking-[-0.025em] leading-[1.02] [text-wrap:balance]"
                       style={{ color: textDark }}
                     >
                       Earn {reward.amount} for everyone you send
@@ -201,16 +201,16 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
                     <button
                       type="button"
                       onClick={getMyLink}
-                      className="inline-flex items-center justify-center rounded-full px-8 py-4 text-xs tracking-[0.25em] uppercase font-semibold transition-all duration-300 hover:scale-105 cursor-pointer"
-                      style={{ backgroundColor: accent, color: '#fff', border: 'none', boxShadow: '0 10px 28px rgba(234, 84, 4, 0.45)' }}
+                      className="inline-flex items-center justify-center rounded-none px-8 py-4 text-xs font-mono tracking-[0.14em] uppercase font-normal transition-all duration-300 hover:scale-105 cursor-pointer"
+                      style={{ backgroundColor: accent, color: '#fff', border: 'none' }}
                     >
                       {currentUserId ? 'Open my affiliate page' : 'Sign up & get my link'}
                     </button>
                     <button
                       type="button"
                       onClick={scrollToTerms}
-                      className="inline-flex items-center justify-center rounded-full px-8 py-4 text-xs tracking-[0.25em] uppercase font-semibold transition-all duration-300 hover:scale-105 cursor-pointer bg-transparent hover:bg-white"
-                      style={{ border: '1px solid hsl(0 0% 10% / 0.25)', color: textDark }}
+                      className="inline-flex items-center justify-center rounded-none px-8 py-4 text-xs font-mono tracking-[0.14em] uppercase font-normal transition-all duration-300 hover:scale-105 cursor-pointer bg-transparent hover:bg-white"
+                      style={{ border: '1px solid hsl(22 43% 10% / 0.25)', color: textDark }}
                     >
                       How it works
                     </button>
@@ -241,10 +241,10 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
                       { value: '30 days', label: 'Your link stays credited' },
                     ].map((stat) => (
                       <div key={stat.label} className="pt-6 px-2 border-l first:border-l-0" style={{ borderColor: borderLight }}>
-                        <div className="text-2xl sm:text-3xl md:text-5xl font-light tracking-tight whitespace-nowrap" style={{ color: textDark }}>
+                        <div className="text-2xl sm:text-3xl md:text-5xl font-normal tracking-[-0.025em] whitespace-nowrap" style={{ color: textDark }}>
                           {stat.value}
                         </div>
-                        <div className="mt-2 text-[11px] tracking-[0.2em] uppercase leading-tight" style={{ color: textMuted }}>
+                        <div className="mt-2 text-[11px] font-mono tracking-[0.14em] uppercase leading-tight" style={{ color: textMuted }}>
                           {stat.label}
                         </div>
                       </div>
@@ -253,17 +253,17 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
                 </div>
 
               </div>
-              <div className="relative mt-16 md:mt-20 h-[320px] sm:h-[480px] lg:h-[680px] rounded-3xl overflow-hidden">
+              <div className="relative mt-16 md:mt-20 h-[320px] sm:h-[480px] lg:h-[680px] rounded-none overflow-hidden">
                 <img src={heroImage} alt="Builders Node community in Próspera" className="w-full h-full object-cover" />
               </div>
             </section>
 
             {/* How it works */}
             <section ref={termsRef} className="px-8 md:px-12 py-20 md:py-28 scroll-mt-4">
-              <p className="text-xs tracking-[0.25em] uppercase mb-4" style={{ color: textMuted }}>
+              <p className="text-xs font-mono tracking-[0.14em] uppercase mb-4" style={{ color: textMuted }}>
                 How it works
               </p>
-              <h2 className="text-4xl md:text-6xl font-light tracking-tight mb-14" style={{ color: textDark }}>
+              <h2 className="text-4xl md:text-6xl font-normal tracking-[-0.025em] mb-14" style={{ color: textDark }}>
                 Three steps, and only one of them is work
               </h2>
 
@@ -271,7 +271,7 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
                 {steps.map((step) => {
                   const Icon = step.icon;
                   return (
-                    <div key={step.title} className="p-7 md:p-8" style={{ backgroundColor: 'hsl(30 30% 93%)' }}>
+                    <div key={step.title} className="p-7 md:p-8" style={{ backgroundColor: 'hsl(48 47% 96%)' }}>
                       <div className="flex items-center gap-3 mb-5">
                         <span className="text-xs tracking-[0.15em]" style={{ color: textMuted }}>
                           {step.num}
@@ -292,11 +292,11 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
 
             {/* The terms, stated once and plainly */}
             <section className="px-8 md:px-12 py-20 md:py-28">
-              <div className="rounded-sm p-10 md:p-16" style={{ background: 'linear-gradient(135deg, hsl(16 90% 38%), hsl(25 100% 50%))' }}>
-                <p className="text-xs tracking-[0.25em] uppercase mb-5" style={{ color: 'hsl(0 0% 100% / 0.65)' }}>
+              <div className="rounded-sm p-10 md:p-16" style={{ background: '#3A2116' }}>
+                <p className="text-xs font-mono tracking-[0.14em] uppercase mb-5" style={{ color: 'hsl(0 0% 100% / 0.65)' }}>
                   The terms
                 </p>
-                <h2 className="text-4xl md:text-6xl font-light tracking-tight max-w-2xl" style={{ color: '#fff' }}>
+                <h2 className="text-4xl md:text-6xl font-normal tracking-[-0.025em] max-w-2xl" style={{ color: '#fff' }}>
                   {reward.isSettled ? reward.amount : '—'}, once, for each person who joins through you
                 </h2>
                 <div className="mt-10 grid md:grid-cols-3 gap-8 max-w-4xl">
@@ -318,10 +318,10 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
 
             {/* Who it's for */}
             <section className="px-8 md:px-12 py-20 md:py-28">
-              <p className="text-xs tracking-[0.25em] uppercase mb-4" style={{ color: textMuted }}>
+              <p className="text-xs font-mono tracking-[0.14em] uppercase mb-4" style={{ color: textMuted }}>
                 Who it&apos;s for
               </p>
-              <h2 className="text-4xl md:text-6xl font-light tracking-tight mb-4" style={{ color: textDark }}>
+              <h2 className="text-4xl md:text-6xl font-normal tracking-[-0.025em] mb-4" style={{ color: textDark }}>
                 Reach beats reach count
               </h2>
               <p className="text-base md:text-lg font-light max-w-xl mb-12" style={{ color: textMuted }}>
@@ -350,7 +350,7 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
 
             {/* FAQ */}
             <section className="px-8 md:px-12 py-20 md:py-28">
-              <h2 className="text-4xl md:text-6xl font-light tracking-tight mb-10" style={{ color: textDark }}>
+              <h2 className="text-4xl md:text-6xl font-normal tracking-[-0.025em] mb-10" style={{ color: textDark }}>
                 Questions
               </h2>
               <div>
@@ -370,7 +370,7 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
                           </span>
                           <h3
                             className="text-lg md:text-xl font-light transition-colors duration-300"
-                            style={{ color: isOpen ? 'hsl(16 90% 38%)' : textDark }}
+                            style={{ color: isOpen ? 'hsl(55 47% 43%)' : textDark }}
                           >
                             {faq.q}
                           </h3>
@@ -399,7 +399,7 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
                 a decision the visitor doesn't have to make. */}
             <section ref={formRef} id="affiliate-join" className="px-8 md:px-12 py-20 md:py-28 scroll-mt-4">
               <div className="max-w-3xl mx-auto text-center">
-                <h2 className="text-4xl md:text-6xl font-light tracking-tight" style={{ color: textDark }}>
+                <h2 className="text-4xl md:text-6xl font-normal tracking-[-0.025em]" style={{ color: textDark }}>
                   Your link is one signup away
                 </h2>
                 <p className="mt-5 text-base md:text-lg font-light leading-relaxed max-w-xl mx-auto" style={{ color: textMuted }}>
@@ -409,8 +409,8 @@ export function Affiliate({ setActivePage, currentUserId }: AffiliateProps) {
                 <button
                   type="button"
                   onClick={getMyLink}
-                  className="mt-9 inline-flex items-center justify-center rounded-full px-8 py-4 text-xs tracking-[0.25em] uppercase font-semibold transition-all duration-300 hover:scale-105 cursor-pointer"
-                  style={{ backgroundColor: accent, color: '#fff', border: 'none', boxShadow: '0 10px 28px rgba(234, 84, 4, 0.45)' }}
+                  className="mt-9 inline-flex items-center justify-center rounded-none px-8 py-4 text-xs font-mono tracking-[0.14em] uppercase font-normal transition-all duration-300 hover:scale-105 cursor-pointer"
+                  style={{ backgroundColor: accent, color: '#fff', border: 'none' }}
                 >
                   {currentUserId ? 'Open my affiliate page' : 'Sign up & get my link'}
                 </button>

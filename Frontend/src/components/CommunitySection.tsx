@@ -1,6 +1,6 @@
-const textDark = "hsl(0 0% 10%)";
-const textMuted = "hsl(0 0% 36%)";
-const borderLight = "hsl(0 0% 10% / 0.12)";
+const textDark = "hsl(22 43% 10%)";
+const textMuted = "hsl(27 9% 40%)";
+const borderLight = "hsl(22 43% 10% / 0.12)";
 
 const items = [
   { num: "/01", title: "We build a community" },
@@ -10,7 +10,7 @@ const items = [
 
 const CommunitySection = () => {
   return (
-    <section className="py-24 md:py-32 px-8 md:px-12" style={{ backgroundColor: "hsl(30 30% 93%)" }}>
+    <section className="py-24 md:py-32 px-8 md:px-12" style={{ backgroundColor: "hsl(48 47% 96%)" }}>
       <div className="space-y-0">
         {items.map((item, i) => (
           <div
@@ -23,7 +23,7 @@ const CommunitySection = () => {
                 {item.num}
               </span>
               <h2
-                className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-light tracking-tight"
+                className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-normal tracking-[-0.025em]"
                 style={{ color: textDark }}
               >
                 {item.title}

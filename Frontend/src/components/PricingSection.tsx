@@ -49,16 +49,16 @@ const PLANS: Plan[] = [
 
 // The landing's own palette and type — light headings, muted body, uppercase
 // tracked labels and buttons — rather than the mock-up's heavier weights.
-const textDark = "hsl(0 0% 10%)";
-const textMuted = "hsl(0 0% 36%)";
-const accent = "#EA5404";
+const textDark = "hsl(22 43% 10%)";
+const textMuted = "hsl(27 9% 40%)";
+const accent = "#3A2116";
 
 const PricingSection = () => {
   const openApply = useApplyNav();
   const [gallery, setGallery] = useState<{ plan: Plan; index: number } | null>(null);
 
   return (
-    <section id="pricing" className="py-24 md:py-32 px-8 md:px-12" style={{ backgroundColor: "hsl(30 30% 93%)" }}>
+    <section id="pricing" className="py-24 md:py-32 px-8 md:px-12" style={{ backgroundColor: "hsl(48 47% 96%)" }}>
       {/* One plan, across the full width. */}
       <div className="grid grid-cols-1 gap-6">
         {PLANS.map((plan) => (
@@ -66,7 +66,7 @@ const PricingSection = () => {
             key={plan.name}
             // Plan on the left, photos on the right on a wide screen; on a
             // phone the photos come first, above the plan.
-            className="flex flex-col lg:grid lg:grid-cols-2 lg:gap-6 rounded-2xl p-3"
+            className="flex flex-col lg:grid lg:grid-cols-2 lg:gap-6 rounded-none p-3"
             style={{
               backgroundColor: "hsl(0 0% 100% / 0.35)",
             }}
@@ -82,18 +82,18 @@ const PricingSection = () => {
 
             <div className="flex flex-col flex-1 px-4 sm:px-5 pt-7 pb-4 lg:order-1 lg:py-6">
               <div className="flex items-center justify-between gap-3 mb-4">
-                <h3 className="text-xs tracking-[0.25em] uppercase font-normal" style={{ color: textMuted }}>
+                <h3 className="text-xs font-mono tracking-[0.14em] uppercase font-normal" style={{ color: textMuted }}>
                   {plan.name}
                 </h3>
                 {plan.popular ? (
-                  <span className="rounded-full px-3 py-1.5 text-[10px] tracking-[0.2em] uppercase font-semibold text-white" style={{ backgroundColor: accent }}>
+                  <span className="rounded-none px-3 py-1.5 text-[10px] font-mono tracking-[0.14em] uppercase font-normal text-white" style={{ backgroundColor: accent }}>
                     Most popular
                   </span>
                 ) : null}
               </div>
 
               <p className="flex items-baseline gap-1 mb-6" style={{ color: textDark }}>
-                <span className="text-5xl md:text-6xl font-light tracking-tight">{plan.price}</span>
+                <span className="text-5xl md:text-6xl font-normal tracking-[-0.025em]">{plan.price}</span>
                 <span className="text-base font-light" style={{ color: textMuted }}>/month</span>
               </p>
 
@@ -109,10 +109,10 @@ const PricingSection = () => {
               <button
                 type="button"
                 onClick={openApply}
-                className="w-full rounded-full py-3.5 text-xs tracking-[0.25em] uppercase font-semibold text-white border-0 cursor-pointer transition-all duration-300 hover:scale-[1.02]"
+                className="w-full rounded-none py-3.5 text-xs font-mono tracking-[0.14em] uppercase font-normal text-white border-0 cursor-pointer transition-all duration-300 hover:scale-[1.02]"
                 style={{
                   backgroundColor: plan.popular ? accent : textDark,
-                  boxShadow: plan.popular ? "0 10px 28px rgba(234, 84, 4, 0.35)" : undefined,
+                  
                 }}
               >
                 Apply
@@ -173,7 +173,7 @@ function PhotoSlider({ plan, onOpen }: { plan: Plan; onOpen: (index: number) => 
   };
 
   const arrow =
-    "absolute top-1/2 -translate-y-1/2 w-9 h-9 rounded-full flex items-center justify-center border-0 cursor-pointer text-white transition-opacity disabled:opacity-0";
+    "absolute top-1/2 -translate-y-1/2 w-9 h-9 rounded-none flex items-center justify-center border-0 cursor-pointer text-white transition-opacity disabled:opacity-0";
 
   return (
     <div className="relative h-56 sm:h-72 lg:h-full">
@@ -182,7 +182,7 @@ function PhotoSlider({ plan, onOpen }: { plan: Plan; onOpen: (index: number) => 
         tabIndex={0}
           role="region"
           aria-label="Apartment photos"
-          className="flex gap-2 h-full overflow-x-auto snap-x snap-mandatory rounded-xl"
+          className="flex gap-2 h-full overflow-x-auto snap-x snap-mandatory rounded-none"
         style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
       >
         {plan.photos.map((photo, i) => (
@@ -190,7 +190,7 @@ function PhotoSlider({ plan, onOpen }: { plan: Plan; onOpen: (index: number) => 
             key={photo.src}
             type="button"
             onClick={() => onOpen(i)}
-            className="relative flex-[0_0_88%] h-full overflow-hidden rounded-xl p-0 border-0 cursor-pointer snap-start"
+            className="relative flex-[0_0_88%] h-full overflow-hidden rounded-none p-0 border-0 cursor-pointer snap-start"
             aria-label={`${plan.name} photo ${i + 1} of ${count} — open full size`}
           >
             <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" className="w-full h-full object-cover" />
@@ -204,7 +204,7 @@ function PhotoSlider({ plan, onOpen }: { plan: Plan; onOpen: (index: number) => 
         onClick={() => goTo(Math.max(0, index - 1))}
         disabled={index === 0}
         className={`${arrow} left-2`}
-        style={{ backgroundColor: "hsl(0 0% 10% / 0.6)" }}
+        style={{ backgroundColor: "hsl(22 43% 10% / 0.6)" }}
       >
         <ArrowLeft size={16} />
       </button>
@@ -214,13 +214,13 @@ function PhotoSlider({ plan, onOpen }: { plan: Plan; onOpen: (index: number) => 
         onClick={() => goTo(Math.min(count - 1, index + 1))}
         disabled={index === count - 1}
         className={`${arrow} right-2`}
-        style={{ backgroundColor: "hsl(0 0% 10% / 0.6)" }}
+        style={{ backgroundColor: "hsl(22 43% 10% / 0.6)" }}
       >
         <ArrowRight size={16} />
       </button>
       <span
-        className="absolute bottom-3 right-3 rounded-full px-3 py-1.5 text-[10px] tracking-[0.15em] uppercase font-semibold text-white pointer-events-none"
-        style={{ backgroundColor: "hsl(0 0% 10% / 0.75)" }}
+        className="absolute bottom-3 right-3 rounded-none px-3 py-1.5 text-[10px] tracking-[0.15em] uppercase font-semibold text-white pointer-events-none"
+        style={{ backgroundColor: "hsl(22 43% 10% / 0.75)" }}
         aria-hidden="true"
       >
         {index + 1} / {count}
@@ -251,7 +251,7 @@ function PhotoViewer({ photos, title, start, onClose }: { photos: Photo[]; title
   }, []);
 
   const photo = photos[index];
-  const arrow = "absolute top-1/2 -translate-y-1/2 rounded-full p-3 border-0 cursor-pointer text-white";
+  const arrow = "absolute top-1/2 -translate-y-1/2 rounded-none p-3 border-0 cursor-pointer text-white";
 
   return (
     <div
@@ -266,10 +266,10 @@ function PhotoViewer({ photos, title, start, onClose }: { photos: Photo[]; title
       <img
         src={photo.src}
         alt={photo.alt}
-        className="max-w-full max-h-full object-contain rounded-xl"
+        className="max-w-full max-h-full object-contain rounded-none"
         onClick={(event) => event.stopPropagation()}
       />
-      <button type="button" aria-label="Close" onClick={onClose} className="absolute top-4 right-4 rounded-full p-2 border-0 cursor-pointer text-white" style={{ backgroundColor: "hsl(0 0% 100% / 0.15)" }}>
+      <button type="button" aria-label="Close" onClick={onClose} className="absolute top-4 right-4 rounded-none p-2 border-0 cursor-pointer text-white" style={{ backgroundColor: "hsl(0 0% 100% / 0.15)" }}>
         <X size={22} />
       </button>
       {photos.length > 1 ? (

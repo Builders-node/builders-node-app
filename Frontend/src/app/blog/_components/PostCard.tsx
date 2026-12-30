@@ -7,7 +7,7 @@ export function PostCard({ post, large = false }: { post: BlogPostMeta; large?: 
   const href = `/blog/${post.slug}`;
   return (
     <article className={`group h-full ${large ? 'grid md:grid-cols-[1.15fr_1fr] gap-8 md:gap-12 items-center' : 'flex flex-col'}`}>
-      <Link href={href} className="block overflow-hidden rounded-2xl" aria-hidden="true" tabIndex={-1}>
+      <Link href={href} className="block overflow-hidden rounded-none" aria-hidden="true" tabIndex={-1}>
         <img
           src={post.cover}
           alt={post.coverAlt}
@@ -18,11 +18,11 @@ export function PostCard({ post, large = false }: { post: BlogPostMeta; large?: 
         />
       </Link>
       <div className={large ? '' : 'mt-5 flex flex-col flex-1'}>
-        <p className="text-[11px] tracking-[0.25em] uppercase font-semibold" style={{ color: colors.accentDark }}>
+        <p className="text-[11px] font-mono tracking-[0.14em] uppercase font-normal" style={{ color: colors.accentDark }}>
           {post.category}
         </p>
         <h2
-          className={`mt-3 font-light tracking-tight leading-[1.12] ${large ? 'text-3xl md:text-5xl' : 'text-xl md:text-2xl'}`}
+          className={`mt-3 font-normal tracking-[-0.025em] leading-[1.12] ${large ? 'text-3xl md:text-5xl' : 'text-xl md:text-2xl'}`}
         >
           <Link href={href} className="transition-opacity group-hover:opacity-75" style={{ color: 'inherit' }}>
             {post.title}

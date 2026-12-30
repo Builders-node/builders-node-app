@@ -32,19 +32,19 @@ const AboutSection = ({ label, statement = DEFAULT_STATEMENT, body, showLearnMor
     <section
       id="about"
       className="py-20 md:py-32 px-8 md:px-12"
-      style={{ backgroundColor: "hsl(30 30% 93%)" }}
+      style={{ backgroundColor: "hsl(48 47% 96%)" }}
     >
       {/* Top large statement */}
       <div className="max-w-4xl mb-20 md:mb-32">
         {label ? (
-          <p className="text-xs tracking-[0.2em] uppercase mb-6" style={{ color: "hsl(0 0% 40%)" }}>
+          <p className="text-xs font-mono tracking-[0.14em] uppercase mb-6" style={{ color: "hsl(0 0% 40%)" }}>
             {label}
           </p>
         ) : null}
         <h2
           ref={titleRef}
-          className="text-3xl md:text-5xl lg:text-6xl font-light tracking-tight leading-[1.15]"
-          style={{ color: "hsl(0 0% 10%)" }}
+          className="text-3xl md:text-5xl lg:text-6xl font-normal tracking-[-0.025em] leading-[1.15]"
+          style={{ color: "hsl(22 43% 10%)" }}
         >
           {statement}
         </h2>
@@ -55,7 +55,7 @@ const AboutSection = ({ label, statement = DEFAULT_STATEMENT, body, showLearnMor
         {/* Left column - label + photos */}
         <div>
           <p
-            className="text-xs tracking-[0.2em] uppercase mb-8"
+            className="text-xs font-mono tracking-[0.14em] uppercase mb-8"
             style={{ color: "hsl(0 0% 40%)" }}
           >
             Our Community
@@ -91,7 +91,7 @@ const AboutSection = ({ label, statement = DEFAULT_STATEMENT, body, showLearnMor
           {body ? (
             <p
               className="text-xl md:text-2xl font-light leading-relaxed mb-10"
-              style={{ color: "hsl(0 0% 10%)" }}
+              style={{ color: "hsl(22 43% 10%)" }}
             >
               {body}
             </p>
@@ -99,7 +99,7 @@ const AboutSection = ({ label, statement = DEFAULT_STATEMENT, body, showLearnMor
           <>
           <h3
             className="text-xl md:text-2xl font-medium mb-6"
-            style={{ color: "hsl(0 0% 10%)" }}
+            style={{ color: "hsl(22 43% 10%)" }}
           >
             Where ambition meets community.
           </h3>
@@ -128,7 +128,7 @@ const AboutSection = ({ label, statement = DEFAULT_STATEMENT, body, showLearnMor
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 text-sm font-medium uppercase tracking-[0.15em] border-b pb-1 transition-opacity hover:opacity-70"
-            style={{ color: "hsl(0 0% 10%)", borderColor: "hsl(0 0% 10%)" }}
+            style={{ color: "hsl(22 43% 10%)", borderColor: "hsl(22 43% 10%)" }}
           >
             Learn more about us
             <span className="text-lg">→</span>

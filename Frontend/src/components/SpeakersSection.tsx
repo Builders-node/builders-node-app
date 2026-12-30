@@ -72,7 +72,7 @@ const SpeakersSection = () => {
   return (
     <section
       className="py-24 md:py-32 relative overflow-hidden"
-      style={{ backgroundColor: "hsl(30 30% 93%)", color: "hsl(0 0% 10%)" }}
+      style={{ backgroundColor: "hsl(48 47% 96%)", color: "hsl(22 43% 10%)" }}
     >
       {/* Subtle network pattern overlay */}
       <div
@@ -86,12 +86,12 @@ const SpeakersSection = () => {
       <div className="relative z-10">
         {/* Header */}
         <div className="px-8 md:px-12 mb-16 md:mb-20">
-          <p className="text-xs tracking-[0.25em] uppercase mb-4 text-muted-foreground">
+          <p className="text-xs font-mono tracking-[0.14em] uppercase mb-4 text-muted-foreground">
             Notable Guests
           </p>
           <h2
             ref={titleRef}
-            className="text-4xl md:text-6xl lg:text-7xl font-light tracking-tight mb-5"
+            className="text-4xl md:text-6xl lg:text-7xl font-normal tracking-[-0.025em] mb-5"
           >
             People Who Came to Us
           </h2>
@@ -121,7 +121,7 @@ const SpeakersSection = () => {
                 href={speaker.xUrl || "#"}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative rounded-2xl overflow-hidden flex-shrink-0 w-[70vw] aspect-[3/4] flex flex-col justify-end snap-start"
+                className="group relative rounded-none overflow-hidden flex-shrink-0 w-[70vw] aspect-[3/4] flex flex-col justify-end snap-start"
                 style={{ background: gradient }}
               >
                 <img loading="lazy" decoding="async"
@@ -161,7 +161,7 @@ const SpeakersSection = () => {
                 href={speaker.xUrl || "#"}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative rounded-2xl overflow-hidden aspect-[3/4] flex flex-col justify-end"
+                className="group relative rounded-none overflow-hidden aspect-[3/4] flex flex-col justify-end"
                 style={{ background: gradient }}
               >
                 <img loading="lazy" decoding="async"

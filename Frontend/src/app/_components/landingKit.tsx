@@ -4,7 +4,7 @@ import { colors } from '../blog/_components/format';
 
 /** Shared pieces for the landing-style pages (About, coliving pages). */
 
-export const DARK_PANEL = 'hsl(24 14% 9%)';
+export const DARK_PANEL = '#3A2116';
 
 export const STATS = [
   { value: '$999', label: 'a month, private apartment included' },
@@ -14,14 +14,14 @@ export const STATS = [
 ];
 
 export const PILL =
-  'inline-flex items-center justify-center rounded-full px-8 py-4 text-xs tracking-[0.25em] uppercase font-semibold transition-all duration-300 hover:scale-105';
+  'inline-flex items-center justify-center rounded-none px-8 py-4 text-xs font-mono tracking-[0.14em] uppercase font-normal transition-all duration-300 hover:scale-105';
 
-export const H2 = 'text-4xl md:text-6xl font-light tracking-tight leading-[1.05]';
+export const H2 = 'text-4xl md:text-6xl font-normal tracking-[-0.025em] leading-[1.05]';
 
 /** Section eyebrow: a short label in the accent colour, no numbering. */
 export function Marker({ label, light = false }: { n?: string; label: string; light?: boolean }) {
   return (
-    <p className="text-xs tracking-[0.25em] uppercase font-semibold m-0" style={{ color: light ? colors.accent : colors.accentDark }}>
+    <p className="text-xs font-mono tracking-[0.14em] uppercase font-normal m-0" style={{ color: light ? colors.accent : colors.accentDark }}>
       {label}
     </p>
   );
@@ -45,7 +45,7 @@ export function PhotoHero({
 }) {
   return (
     <header className="px-4 md:px-6 pt-4">
-      <div className="relative overflow-hidden rounded-3xl min-h-[78vh] md:min-h-[82vh] flex items-center justify-center">
+      <div className="relative overflow-hidden rounded-none min-h-[78vh] md:min-h-[82vh] flex items-center justify-center">
         <img src={image} alt={alt} className="absolute inset-0 w-full h-full object-cover" fetchPriority="high" />
         <span
           aria-hidden="true"
@@ -53,8 +53,8 @@ export function PhotoHero({
           style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.5) 50%, rgba(0,0,0,0.4) 100%)' }}
         />
         <div className="relative px-8 md:px-12 py-16 max-w-4xl text-white text-center flex flex-col items-center">
-          <p className="text-xs tracking-[0.25em] uppercase font-semibold" style={{ color: 'hsl(0 0% 100% / 0.75)' }}>{eyebrow}</p>
-          <h1 className="mt-6 text-5xl sm:text-6xl md:text-7xl font-light tracking-tight leading-[1.02]">{title}</h1>
+          <p className="text-xs font-mono tracking-[0.14em] uppercase font-normal" style={{ color: 'hsl(0 0% 100% / 0.75)' }}>{eyebrow}</p>
+          <h1 className="mt-6 text-5xl sm:text-6xl md:text-7xl font-normal tracking-[-0.025em] leading-[1.02]">{title}</h1>
           <p className="mt-6 text-lg md:text-xl font-light leading-relaxed max-w-2xl mx-auto" style={{ color: 'hsl(0 0% 100% / 0.85)' }}>
             {intro}
           </p>
@@ -62,7 +62,7 @@ export function PhotoHero({
             <Link
               href="/apply"
               className={`${PILL} text-white`}
-              style={{ backgroundColor: colors.accent, boxShadow: '0 10px 28px rgba(234, 84, 4, 0.5)' }}
+              style={{ backgroundColor: colors.accent }}
             >
               Apply
             </Link>
@@ -88,7 +88,7 @@ export function StatsStrip() {
           >
             <dt className="sr-only">{s.label}</dt>
             <dd className="m-0">
-              <span className="block text-3xl md:text-5xl font-light tracking-tight whitespace-nowrap">{s.value}</span>
+              <span className="block text-3xl md:text-5xl font-normal tracking-[-0.025em] whitespace-nowrap">{s.value}</span>
               <span className="mt-3 block text-sm font-light leading-snug" style={{ color: colors.muted }}>{s.label}</span>
             </dd>
           </div>

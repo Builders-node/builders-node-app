@@ -34,7 +34,7 @@ type FooterProps = {
 function FooterColumn({ title, links }: { title: string; links: SiteLink[] }) {
   return (
     <div>
-      <h4 className="text-[11px] tracking-[0.25em] uppercase mb-4" style={{ color: textWhiteMuted }}>
+      <h4 className="text-[11px] font-mono tracking-[0.14em] uppercase mb-4" style={{ color: textWhiteMuted }}>
         {title}
       </h4>
       <ul className="space-y-3 list-none p-0 m-0">
@@ -59,14 +59,14 @@ const Footer = ({ showEvents = true, comeBuild = true, seoLinks = true }: Footer
     <footer
       id="contact"
       className="px-8 md:px-12 pt-20 pb-12"
-      style={{ background: "linear-gradient(135deg, hsl(16 90% 38%), hsl(25 100% 50%))" }}
+      style={{ background: "#3A2116" }}
     >
       <div>
         {/* Big CTA */}
         {comeBuild ? (
           <div className="mb-20">
             <h2
-              className="text-5xl md:text-7xl lg:text-8xl font-light tracking-tight leading-[1.05] max-w-5xl [text-wrap:balance]"
+              className="text-5xl md:text-7xl lg:text-8xl font-normal tracking-[-0.025em] leading-[1.05] max-w-5xl [text-wrap:balance]"
               style={{ color: textWhite }}
             >
               Come build with us.
@@ -75,8 +75,8 @@ const Footer = ({ showEvents = true, comeBuild = true, seoLinks = true }: Footer
               <button
                 type="button"
                 onClick={openApply}
-                className="text-xs tracking-[0.25em] uppercase font-semibold rounded-full px-7 py-3.5 transition-all duration-300 hover:scale-105 cursor-pointer border-none"
-                style={{ backgroundColor: "hsl(0 0% 10%)", color: textWhite }}
+                className="text-xs font-mono tracking-[0.14em] uppercase font-normal rounded-none px-7 py-3.5 transition-all duration-300 hover:scale-105 cursor-pointer border-none"
+                style={{ backgroundColor: "hsl(48 47% 96%)", color: "hsl(22 43% 10%)" }}
               >
                 Apply
               </button>
@@ -85,7 +85,7 @@ const Footer = ({ showEvents = true, comeBuild = true, seoLinks = true }: Footer
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs tracking-[0.25em] uppercase font-semibold rounded-full px-7 py-3.5 border transition-all duration-300 hover:scale-105 hover:bg-white/10"
+                  className="text-xs font-mono tracking-[0.14em] uppercase font-normal rounded-none px-7 py-3.5 border transition-all duration-300 hover:scale-105 hover:bg-white/10"
                   style={{ color: textWhite, borderColor: "hsl(0 0% 100% / 0.7)" }}
                 >
                   Chat on WhatsApp
@@ -107,13 +107,13 @@ const Footer = ({ showEvents = true, comeBuild = true, seoLinks = true }: Footer
             className="group flex items-end justify-between w-full text-left"
           >
             <h2
-              className="text-5xl md:text-7xl lg:text-8xl font-light tracking-tight leading-[1] group-hover:opacity-70 transition-opacity"
+              className="text-5xl md:text-7xl lg:text-8xl font-normal tracking-[-0.025em] leading-[1] group-hover:opacity-70 transition-opacity"
               style={{ color: textWhite }}
             >
               Let's talk
             </h2>
             <div className="flex items-center gap-3 mb-2">
-              <span className="text-xs tracking-[0.25em] uppercase" style={{ color: textWhiteMuted }}>
+              <span className="text-xs font-mono tracking-[0.14em] uppercase" style={{ color: textWhiteMuted }}>
                 APPLY NOW
               </span>
               <div
@@ -156,7 +156,7 @@ const Footer = ({ showEvents = true, comeBuild = true, seoLinks = true }: Footer
           ) : null}
 
           <div>
-            <h4 className="text-[11px] tracking-[0.25em] uppercase mb-4" style={{ color: textWhiteMuted }}>
+            <h4 className="text-[11px] font-mono tracking-[0.14em] uppercase mb-4" style={{ color: textWhiteMuted }}>
               Builders Node
             </h4>
             <div className="space-y-3">
@@ -219,7 +219,7 @@ const Footer = ({ showEvents = true, comeBuild = true, seoLinks = true }: Footer
               </button>
             </div>
 
-            <h4 className="text-[11px] tracking-[0.25em] uppercase mt-10 mb-4" style={{ color: textWhiteMuted }}>
+            <h4 className="text-[11px] font-mono tracking-[0.14em] uppercase mt-10 mb-4" style={{ color: textWhiteMuted }}>
               Social
             </h4>
             <div className="space-y-3">

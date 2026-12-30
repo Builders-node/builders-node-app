@@ -30,7 +30,7 @@ export function NotFound({ setActivePage, currentUserId }: NotFoundProps) {
   return (
     <div
       className="landing-root"
-      style={{ minHeight: '100vh', backgroundColor: 'hsl(30 30% 96%)', color: 'hsl(0 0% 10%)' }}
+      style={{ minHeight: '100vh', backgroundColor: 'hsl(46 27% 91%)', color: 'hsl(22 43% 10%)' }}
     >
       <header className="border-b" style={{ borderColor: 'hsl(0 0% 88%)' }}>
         <div className="flex items-center px-8 md:px-12" style={{ height: 68 }}>
@@ -42,19 +42,19 @@ export function NotFound({ setActivePage, currentUserId }: NotFoundProps) {
 
       <main className="px-8 md:px-12 pb-28 pt-16 sm:pt-24">
         <div className="max-w-2xl mx-auto text-center">
-          <p className="text-xs tracking-[0.25em] uppercase mb-5" style={{ color: 'hsl(0 0% 36%)' }}>
+          <p className="text-xs font-mono tracking-[0.14em] uppercase mb-5" style={{ color: 'hsl(27 9% 40%)' }}>
             404
           </p>
-          <h1 className="text-4xl sm:text-5xl font-light tracking-tight leading-[1.05]">Page not found</h1>
-          <p className="mt-6 text-base md:text-lg leading-relaxed" style={{ color: 'hsl(0 0% 36%)' }}>
+          <h1 className="text-4xl sm:text-5xl font-normal tracking-[-0.025em] leading-[1.05]">Page not found</h1>
+          <p className="mt-6 text-base md:text-lg leading-relaxed" style={{ color: 'hsl(27 9% 40%)' }}>
             The link may be mistyped, or the page has moved.
           </p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
             <a
               href={currentUserId ? '/account' : '/'}
               onClick={(e) => go(e, home)}
-              className="inline-flex items-center h-12 px-7 text-xs tracking-[0.25em] uppercase font-semibold rounded-full no-underline"
-              style={{ backgroundColor: 'hsl(0 0% 10%)', color: 'hsl(30 30% 96%)' }}
+              className="inline-flex items-center h-12 px-7 text-xs font-mono tracking-[0.14em] uppercase font-normal rounded-none no-underline"
+              style={{ backgroundColor: 'hsl(22 43% 10%)', color: 'hsl(46 27% 91%)' }}
             >
               {currentUserId ? 'Go to your account' : 'Go to the homepage'}
             </a>

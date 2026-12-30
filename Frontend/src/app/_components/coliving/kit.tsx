@@ -71,7 +71,7 @@ export function ApplyButton({ label = 'Apply', className = '' }: { label?: strin
     <Link
       href="/apply"
       className={`${PILL} text-white ${className}`}
-      style={{ backgroundColor: colors.accent, boxShadow: '0 10px 28px rgba(234, 84, 4, 0.35)' }}
+      style={{ backgroundColor: colors.accent }}
     >
       {label}
     </Link>
@@ -195,7 +195,7 @@ export function Faq({ page, variant = 'split' }: FaqProps) {
   if (dark) {
     return (
       <section className="px-4 md:px-6 py-16" aria-labelledby="faq">
-        <div className="rounded-3xl px-8 md:px-12 py-16 md:py-24 grid gap-10 lg:grid-cols-12 text-white" style={{ backgroundColor: 'hsl(24 14% 9%)' }}>
+        <div className="rounded-none px-8 md:px-12 py-16 md:py-24 grid gap-10 lg:grid-cols-12 text-white" style={{ backgroundColor: 'hsl(24 14% 9%)' }}>
           <div className="lg:col-span-5">
             <Marker label="FAQ" light />
             <h2 id="faq" className={`mt-6 ${H2}`}>Questions</h2>
@@ -223,10 +223,10 @@ export function CtaBand({ text }: { text: string }) {
   return (
     <section className="px-4 md:px-6 py-10">
       <div
-        className="rounded-3xl px-8 md:px-12 py-12 md:py-16 flex flex-col md:flex-row md:items-center md:justify-between gap-8 text-white"
-        style={{ background: 'linear-gradient(135deg, hsl(16 90% 38%), hsl(25 100% 50%))' }}
+        className="rounded-none px-8 md:px-12 py-12 md:py-16 flex flex-col md:flex-row md:items-center md:justify-between gap-8 text-white"
+        style={{ background: '#3A2116' }}
       >
-        <p className="m-0 max-w-2xl text-3xl md:text-5xl font-light tracking-tight leading-[1.1]">{text}</p>
+        <p className="m-0 max-w-2xl text-3xl md:text-5xl font-normal tracking-[-0.025em] leading-[1.1]">{text}</p>
         <Link
           href="/apply"
           className={`${PILL} shrink-0 text-white`}

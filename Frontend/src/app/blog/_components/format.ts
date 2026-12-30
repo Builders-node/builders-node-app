@@ -8,10 +8,10 @@ export function formatDate(iso: string) {
 }
 
 export const colors = {
-  text: 'hsl(0 0% 10%)',
-  muted: 'hsl(0 0% 36%)',
-  border: 'hsl(0 0% 10% / 0.12)',
-  card: 'hsl(30 30% 96%)',
-  accent: '#EA5404',
-  accentDark: '#B13B0A',
+  text: 'hsl(22 43% 10%)',
+  muted: 'hsl(27 9% 40%)',
+  border: 'hsl(22 43% 10% / 0.12)',
+  card: 'hsl(46 27% 91%)',
+  accent: '#3A2116',
+  accentDark: '#26170F',
 };

@@ -8,9 +8,9 @@ const partners = [
   { name: "Próspera", logo: "PRÓSPERA", url: "https://prospera.co" },
 ];
 
-const textDark = "hsl(0 0% 10%)";
-const textMuted = "hsl(0 0% 36%)";
-const borderLight = "hsl(0 0% 10% / 0.12)";
+const textDark = "hsl(22 43% 10%)";
+const textMuted = "hsl(27 9% 40%)";
+const borderLight = "hsl(22 43% 10% / 0.12)";
 
 const PartnersSection = () => {
   const titleRef = useGsapTitle<HTMLHeadingElement>();
@@ -18,7 +18,7 @@ const PartnersSection = () => {
     <section className="py-20 md:py-28 px-8 md:px-12">
       <div>
         <div className="mb-16">
-          <h2 ref={titleRef} className="text-5xl md:text-7xl font-light tracking-tight" style={{ color: textDark }}>
+          <h2 ref={titleRef} className="text-5xl md:text-7xl font-normal tracking-[-0.025em]" style={{ color: textDark }}>
             Community built by
           </h2>
         </div>
@@ -30,7 +30,7 @@ const PartnersSection = () => {
               href={p.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center justify-center w-full h-24 rounded-lg transition-all duration-300 hover:scale-105"
+              className="group flex items-center justify-center w-full h-24 rounded-none transition-all duration-300 hover:scale-105"
               style={{ border: `1px solid ${borderLight}` }}
             >
               {p.isImage ? (

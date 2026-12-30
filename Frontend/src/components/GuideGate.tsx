@@ -7,9 +7,9 @@ import { apiRequest } from '@/lib/api';
 import { storedCampaignCode } from '@/lib/campaign';
 import logo from '@/assets/logo.svg';
 
-const textDark = 'hsl(0 0% 10%)';
-const textMuted = 'hsl(0 0% 36%)';
-const accent = '#EA5404';
+const textDark = 'hsl(22 43% 10%)';
+const textMuted = 'hsl(27 9% 40%)';
+const accent = '#3A2116';
 
 /**
  * Remembered so a reader who comes back doesn't have to find the email again.
@@ -152,7 +152,7 @@ export function GuideGate({ site, homeHref, applyHref }: GuideGateProps) {
   return (
     <div
       className="landing-root"
-      style={{ minHeight: '100vh', backgroundColor: 'hsl(30 30% 96%)', color: textDark }}
+      style={{ minHeight: '100vh', backgroundColor: 'hsl(46 27% 91%)', color: textDark }}
     >
       <header className="border-b" style={{ borderColor: 'hsl(0 0% 88%)' }}>
         <div className="flex items-center justify-between px-8 md:px-12" style={{ height: 68 }}>
@@ -161,7 +161,7 @@ export function GuideGate({ site, homeHref, applyHref }: GuideGateProps) {
           </a>
           <a
             href={applyHref}
-            className="rounded-full px-5 py-2 text-xs tracking-[0.15em] uppercase font-semibold transition-transform hover:scale-105"
+            className="rounded-none px-5 py-2 text-xs tracking-[0.15em] uppercase font-semibold transition-transform hover:scale-105"
             style={{ backgroundColor: accent, color: '#fff' }}
           >
             Apply now
@@ -181,11 +181,11 @@ export function GuideGate({ site, homeHref, applyHref }: GuideGateProps) {
           <div className="max-w-md mx-auto text-center">
             <div
               className="mx-auto mb-7 flex items-center justify-center rounded-full"
-              style={{ width: 64, height: 64, background: '#FBE3D3', color: accent }}
+              style={{ width: 64, height: 64, background: '#DCDACB', color: accent }}
             >
               <Lock className="w-7 h-7" />
             </div>
-            <h1 className="text-3xl sm:text-4xl font-light tracking-tight">The private guide</h1>
+            <h1 className="text-3xl sm:text-4xl font-normal tracking-[-0.025em]">The private guide</h1>
             <p className="mt-4 text-base leading-relaxed" style={{ color: textMuted }}>
               Enter your key to read it. Don&apos;t have one? Leave your email and we&apos;ll send it over.
             </p>
@@ -217,8 +217,8 @@ export function GuideGate({ site, homeHref, applyHref }: GuideGateProps) {
               <Button
                 type="submit"
                 disabled={isChecking || !key.trim()}
-                className="h-12 text-xs tracking-[0.25em] uppercase font-semibold rounded-full"
-                style={{ backgroundColor: textDark, color: 'hsl(30 30% 96%)' }}
+                className="h-12 text-xs font-mono tracking-[0.14em] uppercase font-normal rounded-none"
+                style={{ backgroundColor: textDark, color: 'hsl(46 27% 91%)' }}
               >
                 {isChecking ? (
                   <>
@@ -237,11 +237,11 @@ export function GuideGate({ site, homeHref, applyHref }: GuideGateProps) {
             </form>
 
             <div className="my-10 flex items-center gap-4">
-              <span className="h-px flex-1" style={{ backgroundColor: 'hsl(0 0% 10% / 0.12)' }} />
-              <span className="text-xs tracking-[0.25em] uppercase" style={{ color: textMuted }}>
+              <span className="h-px flex-1" style={{ backgroundColor: 'hsl(22 43% 10% / 0.12)' }} />
+              <span className="text-xs font-mono tracking-[0.14em] uppercase" style={{ color: textMuted }}>
                 No key?
               </span>
-              <span className="h-px flex-1" style={{ backgroundColor: 'hsl(0 0% 10% / 0.12)' }} />
+              <span className="h-px flex-1" style={{ backgroundColor: 'hsl(22 43% 10% / 0.12)' }} />
             </div>
 
             {sentTo ? (
@@ -279,8 +279,8 @@ export function GuideGate({ site, homeHref, applyHref }: GuideGateProps) {
                 <Button
                   type="submit"
                   disabled={isSending}
-                  className="h-12 text-xs tracking-[0.25em] uppercase font-semibold rounded-full border"
-                  style={{ backgroundColor: 'transparent', borderColor: 'hsl(0 0% 10% / 0.25)', color: textDark }}
+                  className="h-12 text-xs font-mono tracking-[0.14em] uppercase font-normal rounded-none border"
+                  style={{ backgroundColor: 'transparent', borderColor: 'hsl(22 43% 10% / 0.25)', color: textDark }}
                 >
                   {isSending ? (
                     <>

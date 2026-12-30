@@ -16,18 +16,18 @@ const MAP_SRC = `https://maps.google.com/maps?q=${DUNA_TOWER.lat},${DUNA_TOWER.l
 
 // The landing's own palette and type: light headings, muted body, the
 // same accent as everywhere else.
-const textDark = "hsl(0 0% 10%)";
-const textMuted = "hsl(0 0% 36%)";
-const borderLight = "hsl(0 0% 10% / 0.12)";
-const accent = "#EA5404";
+const textDark = "hsl(22 43% 10%)";
+const textMuted = "hsl(27 9% 40%)";
+const borderLight = "hsl(22 43% 10% / 0.12)";
+const accent = "#3A2116";
 
 const WhereYouLiveSection = () => {
   const titleRef = useGsapTitle<HTMLHeadingElement>();
   return (
-  <section id="location" className="py-24 md:py-32 px-8 md:px-12" style={{ backgroundColor: "hsl(30 30% 93%)" }}>
+  <section id="location" className="py-24 md:py-32 px-8 md:px-12" style={{ backgroundColor: "hsl(48 47% 96%)" }}>
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
       <div>
-        <h2 ref={titleRef} className="text-4xl md:text-6xl font-light tracking-tight mb-8" style={{ color: textDark }}>
+        <h2 ref={titleRef} className="text-4xl md:text-6xl font-normal tracking-[-0.025em] mb-8" style={{ color: textDark }}>
           Where you&apos;ll live
         </h2>
         <p className="text-base md:text-lg font-light leading-relaxed mb-6" style={{ color: textMuted }}>
@@ -51,7 +51,7 @@ const WhereYouLiveSection = () => {
       </div>
 
       <div
-        className="relative w-full overflow-hidden rounded-2xl border"
+        className="relative w-full overflow-hidden rounded-none border"
         style={{ height: "clamp(320px, 42vw, 460px)", borderColor: borderLight }}
       >
         <iframe
@@ -63,7 +63,7 @@ const WhereYouLiveSection = () => {
         />
         {/* Over the map, not part of it: the embed can't label its marker. */}
         <div
-          className="absolute top-3 left-3 inline-flex items-center gap-2 rounded-full px-4 py-2 text-[11px] tracking-[0.2em] uppercase font-semibold pointer-events-none"
+          className="absolute top-3 left-3 inline-flex items-center gap-2 rounded-none px-4 py-2 text-[11px] font-mono tracking-[0.14em] uppercase font-normal pointer-events-none"
           style={{ backgroundColor: textDark, color: "#fff" }}
         >
           <span className="inline-block w-2 h-2 rounded-full" style={{ backgroundColor: accent }} aria-hidden="true" />

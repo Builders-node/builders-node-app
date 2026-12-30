@@ -138,8 +138,8 @@ const TweetCard = ({ tweet }: { tweet: Tweet }) => (
     rel="noopener noreferrer"
     className="block rounded-sm border p-6 transition-all duration-300 hover:-translate-y-1"
     style={{
-      borderColor: "hsl(0 0% 10% / 0.12)",
-      backgroundColor: "hsl(30 30% 96%)",
+      borderColor: "hsl(22 43% 10% / 0.12)",
+      backgroundColor: "hsl(46 27% 91%)",
     }}
   >
     <div className="flex items-start gap-3 mb-4">
@@ -152,19 +152,19 @@ const TweetCard = ({ tweet }: { tweet: Tweet }) => (
         }}
       />
       <div className="min-w-0 flex-1">
-        <p className="font-semibold text-sm leading-tight truncate" style={{ color: "hsl(0 0% 10%)" }}>
+        <p className="font-semibold text-sm leading-tight truncate" style={{ color: "hsl(22 43% 10%)" }}>
           {tweet.name}
         </p>
-        <p className="text-xs mt-0.5" style={{ color: "hsl(0 0% 36%)" }}>
+        <p className="text-xs mt-0.5" style={{ color: "hsl(27 9% 40%)" }}>
           {tweet.handle}
         </p>
       </div>
-      <ExternalLink className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color: "hsl(0 0% 10% / 0.25)" }} />
+      <ExternalLink className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color: "hsl(22 43% 10% / 0.25)" }} />
     </div>
 
     <p
       className="text-[15px] leading-relaxed whitespace-pre-line"
-      style={{ color: "hsl(0 0% 10% / 0.8)" }}
+      style={{ color: "hsl(22 43% 10% / 0.8)" }}
     >
       {tweet.text}
     </p>
@@ -180,10 +180,10 @@ const TweetCard = ({ tweet }: { tweet: Tweet }) => (
 
     <div
       className="flex items-center gap-2 mt-4 pt-4 text-xs tracking-wide uppercase"
-      style={{ color: "hsl(0 0% 36%)", borderTop: "1px solid hsl(0 0% 10% / 0.08)" }}
+      style={{ color: "hsl(27 9% 40%)", borderTop: "1px solid hsl(22 43% 10% / 0.08)" }}
     >
       <span>{tweet.date}</span>
-      <span style={{ color: "hsl(0 0% 10% / 0.2)" }}>·</span>
+      <span style={{ color: "hsl(22 43% 10% / 0.2)" }}>·</span>
       <span>{tweet.views} views</span>
     </div>
   </a>
@@ -198,19 +198,19 @@ const TwitterSection = ({ hide = [] }: { hide?: string[] } = {}) => {
     <section className="py-24 md:py-32">
       {/* Header */}
       <div className="px-8 md:px-12 mb-16">
-        <p className="text-xs tracking-[0.25em] uppercase mb-4" style={{ color: "hsl(0 0% 36%)" }}>
+        <p className="text-xs font-mono tracking-[0.14em] uppercase mb-4" style={{ color: "hsl(27 9% 40%)" }}>
           Community
         </p>
         <h2
           ref={titleRef}
-          className="text-4xl md:text-6xl font-light tracking-tight mb-5"
-          style={{ color: "hsl(0 0% 10%)" }}
+          className="text-4xl md:text-6xl font-normal tracking-[-0.025em] mb-5"
+          style={{ color: "hsl(22 43% 10%)" }}
         >
           What People Are Saying
         </h2>
         <p
           className="text-base md:text-lg font-light max-w-lg"
-          style={{ color: "hsl(0 0% 36%)" }}
+          style={{ color: "hsl(27 9% 40%)" }}
         >
           Voices from founders, investors, and builders who've experienced Próspera and the Builders Node community.
         </p>

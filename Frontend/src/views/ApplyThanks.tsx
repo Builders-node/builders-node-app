@@ -35,7 +35,7 @@ export function ApplyThanks({ setActivePage, currentUserId }: ApplyThanksProps) 
   return (
     <div
       className="landing-root"
-      style={{ minHeight: '100vh', backgroundColor: 'hsl(30 30% 96%)', color: 'hsl(0 0% 10%)' }}
+      style={{ minHeight: '100vh', backgroundColor: 'hsl(46 27% 91%)', color: 'hsl(22 43% 10%)' }}
     >
       <header className="border-b" style={{ borderColor: 'hsl(0 0% 88%)' }}>
         <div className="flex items-center justify-between px-8 md:px-12" style={{ height: 68 }}>
@@ -54,12 +54,12 @@ export function ApplyThanks({ setActivePage, currentUserId }: ApplyThanksProps) 
         <div className="max-w-2xl mx-auto text-center">
           <div
             className="mx-auto mb-8 flex items-center justify-center rounded-full"
-            style={{ width: 72, height: 72, background: '#FBE3D3', color: '#EA5404' }}
+            style={{ width: 72, height: 72, background: '#DCDACB', color: '#3A2116' }}
           >
             <CheckCircle2 className="w-9 h-9" />
           </div>
 
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight leading-[1.05]">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-normal tracking-[-0.025em] leading-[1.05]">
             {justApplied && firstNameOf(applicant.fullName)
               ? `Thanks, ${firstNameOf(applicant.fullName)}`
               : 'Application received'}
@@ -67,14 +67,14 @@ export function ApplyThanks({ setActivePage, currentUserId }: ApplyThanksProps) 
 
           {justApplied ? (
             <>
-              <p className="mt-6 text-base md:text-lg leading-relaxed" style={{ color: 'hsl(0 0% 36%)' }}>
+              <p className="mt-6 text-base md:text-lg leading-relaxed" style={{ color: 'hsl(27 9% 40%)' }}>
                 Your application is in. Someone here reads every one of them by hand, so give us a few days — you&apos;ll
                 hear back either way.
               </p>
               {applicant.email ? (
                 <p
                   className="mt-4 inline-flex items-center gap-2 text-sm"
-                  style={{ color: 'hsl(0 0% 36%)' }}
+                  style={{ color: 'hsl(27 9% 40%)' }}
                 >
                   <Mail size={15} aria-hidden="true" />
                   We&apos;ve emailed a confirmation to <strong style={{ color: 'hsl(0 0% 20%)' }}>{applicant.email}</strong>
@@ -84,7 +84,7 @@ export function ApplyThanks({ setActivePage, currentUserId }: ApplyThanksProps) 
           ) : (
             // No handoff: a refresh, a shared link, or somebody who never
             // applied. Saying "your application is in" here would be a lie.
-            <p className="mt-6 text-base md:text-lg leading-relaxed" style={{ color: 'hsl(0 0% 36%)' }}>
+            <p className="mt-6 text-base md:text-lg leading-relaxed" style={{ color: 'hsl(27 9% 40%)' }}>
               Applications are reviewed by hand, and everyone hears back by email. If you haven&apos;t applied yet, the
               form is still open.
             </p>
@@ -94,8 +94,8 @@ export function ApplyThanks({ setActivePage, currentUserId }: ApplyThanksProps) 
             <button
               type="button"
               onClick={() => setActivePage(currentUserId ? 'profile' : 'landing')}
-              className="h-12 px-7 text-xs tracking-[0.25em] uppercase font-semibold rounded-full"
-              style={{ backgroundColor: 'hsl(0 0% 10%)', color: 'hsl(30 30% 96%)' }}
+              className="h-12 px-7 text-xs font-mono tracking-[0.14em] uppercase font-normal rounded-none"
+              style={{ backgroundColor: 'hsl(22 43% 10%)', color: 'hsl(46 27% 91%)' }}
             >
               {currentUserId ? 'Go to your account' : 'Back to site'}
             </button>
@@ -103,15 +103,15 @@ export function ApplyThanks({ setActivePage, currentUserId }: ApplyThanksProps) 
               <button
                 type="button"
                 onClick={() => setActivePage('apply')}
-                className="h-12 px-7 text-xs tracking-[0.25em] uppercase font-semibold rounded-full border"
-                style={{ borderColor: 'hsl(0 0% 10% / 0.25)', color: 'hsl(0 0% 10%)' }}
+                className="h-12 px-7 text-xs font-mono tracking-[0.14em] uppercase font-normal rounded-none border"
+                style={{ borderColor: 'hsl(22 43% 10% / 0.25)', color: 'hsl(22 43% 10%)' }}
               >
                 Apply now
               </button>
             ) : null}
           </div>
 
-          <p className="mt-10 text-sm" style={{ color: 'hsl(0 0% 36%)' }}>
+          <p className="mt-10 text-sm" style={{ color: 'hsl(27 9% 40%)' }}>
             While you wait —{' '}
             <a
               href={TELEGRAM_COMMUNITY_URL}

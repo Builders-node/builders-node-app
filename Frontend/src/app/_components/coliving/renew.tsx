@@ -250,10 +250,10 @@ export function RenewFaq({ page }: { page: Landing }) {
   );
 }
 
-export function RenewLinks({ links }: { links: SiteLink[] }) {
+export function RenewLinks({ links, title = 'Keep exploring' }: { links: SiteLink[]; title?: string }) {
   return (
-    <section className={`${PAD} py-16 border-t`} style={{ borderColor: R.line }} aria-label="Keep exploring">
-      <Label>Keep exploring</Label>
+    <section className={`${PAD} py-16 border-t`} style={{ borderColor: R.line }} aria-label={title}>
+      <Label>{title}</Label>
       <ul className="mt-6 list-none p-0 m-0 grid sm:grid-cols-2 lg:grid-cols-3 border-t" style={{ borderColor: R.line }}>
         {links.map((l) => (
           <li key={l.href} className="border-b" style={{ borderColor: R.line }}>

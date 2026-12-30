@@ -1,5 +1,5 @@
-const textDark = "hsl(0 0% 10%)";
-const textMuted = "hsl(0 0% 36%)";
+const textDark = "hsl(22 43% 10%)";
+const textMuted = "hsl(27 9% 40%)";
 
 /**
  * The main landing's "What Builders Node is", set as a statement: the name
@@ -11,7 +11,7 @@ const IntroSection = () => {
     <section
       id="about"
       className="py-24 md:py-36 px-8 md:px-12 flex flex-col items-center text-center"
-      style={{ backgroundColor: "hsl(30 30% 93%)" }}
+      style={{ backgroundColor: "hsl(48 47% 96%)" }}
     >
       <p className="text-sm md:text-base" style={{ color: textMuted }}>
         ( What Builders Node is )

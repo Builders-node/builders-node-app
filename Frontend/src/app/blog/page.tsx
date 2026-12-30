@@ -19,10 +19,10 @@ export default function BlogIndex() {
       <JsonLd data={blogIndexData(posts)} />
       <main>
         <header className="px-8 md:px-12 pt-16 md:pt-24 pb-12 md:pb-16 border-b" style={{ borderColor: colors.border }}>
-          <p className="text-xs tracking-[0.25em] uppercase mb-5" style={{ color: colors.muted }}>
+          <p className="text-xs font-mono tracking-[0.14em] uppercase mb-5" style={{ color: colors.muted }}>
             Builders Node Blog
           </p>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight leading-[1.05] max-w-4xl">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-normal tracking-[-0.025em] leading-[1.05] max-w-4xl">
             Coliving, Próspera and building abroad
           </h1>
           <p className="mt-6 text-lg md:text-xl font-light leading-relaxed max-w-2xl" style={{ color: colors.muted }}>
@@ -38,7 +38,7 @@ export default function BlogIndex() {
 
         {rest.length ? (
           <section aria-label="All posts" className="px-8 md:px-12 pb-24 border-t pt-14" style={{ borderColor: colors.border }}>
-            <h2 className="text-xs tracking-[0.25em] uppercase mb-6" style={{ color: colors.muted }}>
+            <h2 className="text-xs font-mono tracking-[0.14em] uppercase mb-6" style={{ color: colors.muted }}>
               Latest
             </h2>
             <BlogExplorer posts={rest}>

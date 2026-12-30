@@ -31,9 +31,9 @@ const advantages = [
   { num: "/11", icon: Sparkles, title: "Cleaning Service", tags: "HOUSEKEEPING, MAINTENANCE", image: advRoom, description: "Regular housekeeping and cleaning services included with your stay. Focus on your work while we handle the upkeep of your living space." },
 ];
 
-const textDark = "hsl(0 0% 10%)";
-const textMuted = "hsl(0 0% 36%)";
-const borderLight = "hsl(0 0% 10% / 0.12)";
+const textDark = "hsl(22 43% 10%)";
+const textMuted = "hsl(27 9% 40%)";
+const borderLight = "hsl(22 43% 10% / 0.12)";
 
 type AdvantagesSectionProps = {
   /**
@@ -64,14 +64,14 @@ const AdvantagesSection = ({ only, rename }: AdvantagesSectionProps = {}) => {
       <div>
         {/* Header */}
         <div className="mb-16">
-          <p className="text-xs tracking-[0.25em] uppercase mb-4" style={{ color: textMuted }}>
+          <p className="text-xs font-mono tracking-[0.14em] uppercase mb-4" style={{ color: textMuted }}>
             Advantages
           </p>
           {/* Not rendered until the price is in. The animation splits this
               text into per-character spans on mount and can never re-split, so
               a heading rendered early would keep the fallback price forever. */}
           {priceSettled ? (
-            <h2 ref={titleRef} className="text-4xl md:text-6xl font-light tracking-tight mb-5" style={{ color: textDark }}>
+            <h2 ref={titleRef} className="text-4xl md:text-6xl font-normal tracking-[-0.025em] mb-5" style={{ color: textDark }}>
               Starting at {startingPrice}/month
             </h2>
           ) : null}
@@ -103,17 +103,17 @@ const AdvantagesSection = ({ only, rename }: AdvantagesSectionProps = {}) => {
                     </span>
                     <Icon
                       className="w-5 h-5 transition-colors duration-300 hidden md:block"
-                      style={{ color: isOpen ? "hsl(16 90% 38%)" : "hsl(0 0% 30%)" }}
+                      style={{ color: isOpen ? "hsl(55 47% 43%)" : "hsl(0 0% 30%)" }}
                     />
                     <h3
                       className="text-xl md:text-2xl font-light transition-colors duration-300"
-                      style={{ color: isOpen ? "hsl(16 90% 38%)" : textDark }}
+                      style={{ color: isOpen ? "hsl(55 47% 43%)" : textDark }}
                     >
                       {item.title}
                     </h3>
                   </div>
                   <span
-                    className="text-[11px] tracking-[0.2em] uppercase hidden md:block"
+                    className="text-[11px] font-mono tracking-[0.14em] uppercase hidden md:block"
                     style={{ color: textMuted }}
                   >
                     {item.tags}

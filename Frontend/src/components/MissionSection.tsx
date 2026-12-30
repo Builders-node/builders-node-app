@@ -9,9 +9,9 @@ import govSupport from "@/assets/governance-support.jpg";
 import govSecurity from "@/assets/governance-security.jpg";
 import govAccess from "@/assets/governance-access.jpg";
 
-const textDark = "hsl(0 0% 10%)";
-const textMuted = "hsl(0 0% 36%)";
-const borderLight = "hsl(0 0% 10% / 0.12)";
+const textDark = "hsl(22 43% 10%)";
+const textMuted = "hsl(27 9% 40%)";
+const borderLight = "hsl(22 43% 10% / 0.12)";
 
 const governanceItems = [
   { icon: FileText, title: "Start your business faster", desc: "Register and launch your business in as little as 40 minutes using Próspera's regulatory sandbox.\n\nNo complex bureaucracy - just a clear, streamlined path from idea to operation.", image: govClarity },
@@ -121,7 +121,7 @@ const MissionSection = ({
           </div>
           <h2
             ref={title1Ref}
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light tracking-tight leading-[1.1] max-w-4xl mb-16"
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-normal tracking-[-0.025em] leading-[1.1] max-w-4xl mb-16"
             style={{ color: textDark }}
           >
             We build a community
@@ -133,7 +133,7 @@ const MissionSection = ({
             </p>
           </div>
 
-          <div className="w-full h-[50vh] rounded-2xl overflow-hidden">
+          <div className="w-full h-[50vh] rounded-none overflow-hidden">
             <img loading="lazy" decoding="async"
               src={communityImg1}
               alt="Community collaboration"
@@ -154,7 +154,7 @@ const MissionSection = ({
               {showCommunity ? (
                 <span className="text-xs tracking-[0.15em] block mb-4" style={{ color: textMuted }}>/02</span>
               ) : null}
-              <h2 ref={title2Ref} className="text-4xl md:text-6xl font-light tracking-tight mb-6" style={{ color: textDark }}>
+              <h2 ref={title2Ref} className="text-4xl md:text-6xl font-normal tracking-[-0.025em] mb-6" style={{ color: textDark }}>
                 Designed for builders to connect, create, and grow
               </h2>
               <div className="max-w-lg">
@@ -170,7 +170,7 @@ const MissionSection = ({
               <button
                 aria-label="Scroll left"
                 onClick={() => scroll("left")}
-                className="w-10 h-10 rounded-full border flex items-center justify-center transition-all duration-300 hover:bg-[hsl(0_0%_10%)] hover:text-white"
+                className="w-10 h-10 rounded-none border flex items-center justify-center transition-all duration-300 hover:bg-[hsl(0_0%_10%)] hover:text-white"
                 style={{
                   borderColor: borderLight,
                   color: canScrollLeft ? textDark : "hsl(0 0% 80%)",
@@ -182,7 +182,7 @@ const MissionSection = ({
               <button
                 aria-label="Scroll right"
                 onClick={() => scroll("right")}
-                className="w-10 h-10 rounded-full border flex items-center justify-center transition-all duration-300 hover:bg-[hsl(0_0%_10%)] hover:text-white"
+                className="w-10 h-10 rounded-none border flex items-center justify-center transition-all duration-300 hover:bg-[hsl(0_0%_10%)] hover:text-white"
                 style={{
                   borderColor: borderLight,
                   color: canScrollRight ? textDark : "hsl(0 0% 80%)",
@@ -211,11 +211,11 @@ const MissionSection = ({
             return (
               <div
                 key={item.title}
-                className="group relative rounded-2xl overflow-hidden cursor-default flex flex-col justify-between flex-shrink-0"
+                className="group relative rounded-none overflow-hidden cursor-default flex flex-col justify-between flex-shrink-0"
                 style={{
                   background: i % 2 === 0
-                    ? "linear-gradient(180deg, hsl(0 0% 8%) 0%, hsl(8 80% 30%) 50%, hsl(16 90% 38%) 100%)"
-                    : "linear-gradient(180deg, hsl(0 0% 8%) 0%, hsl(12 85% 35%) 60%, hsl(25 95% 55%) 100%)",
+                    ? "#3A2116"
+                    : "#A0973A",
                   width: "min(420px, 75vw)",
                   height: `${governanceCardHeight}px`,
                 }}
@@ -258,7 +258,7 @@ const MissionSection = ({
           <div className="flex items-end justify-between pb-6 mb-8">
             <div>
               <span className="text-xs tracking-[0.15em] block mb-4" style={{ color: textMuted }}>/03</span>
-              <h2 ref={title3Ref} className="text-4xl md:text-6xl font-light tracking-tight" style={{ color: textDark }}>
+              <h2 ref={title3Ref} className="text-4xl md:text-6xl font-normal tracking-[-0.025em]" style={{ color: textDark }}>
                 Which leads to startups, ideas, and real opportunities
               </h2>
             </div>
@@ -266,7 +266,7 @@ const MissionSection = ({
               <button
                 aria-label="Scroll left"
                 onClick={() => scroll2("left")}
-                className="w-10 h-10 rounded-full border flex items-center justify-center transition-all duration-300 hover:bg-[hsl(0_0%_10%)] hover:text-white"
+                className="w-10 h-10 rounded-none border flex items-center justify-center transition-all duration-300 hover:bg-[hsl(0_0%_10%)] hover:text-white"
                 style={{
                   borderColor: borderLight,
                   color: canScroll2Left ? textDark : "hsl(0 0% 80%)",
@@ -278,7 +278,7 @@ const MissionSection = ({
               <button
                 aria-label="Scroll right"
                 onClick={() => scroll2("right")}
-                className="w-10 h-10 rounded-full border flex items-center justify-center transition-all duration-300 hover:bg-[hsl(0_0%_10%)] hover:text-white"
+                className="w-10 h-10 rounded-none border flex items-center justify-center transition-all duration-300 hover:bg-[hsl(0_0%_10%)] hover:text-white"
                 style={{
                   borderColor: borderLight,
                   color: canScroll2Right ? textDark : "hsl(0 0% 80%)",
@@ -309,11 +309,11 @@ const MissionSection = ({
               <Wrapper
                 key={item.name}
                 {...linkProps}
-                className={`group relative rounded-2xl overflow-hidden flex flex-col justify-between flex-shrink-0 ${item.url ? 'cursor-pointer' : 'cursor-default'}`}
+                className={`group relative rounded-none overflow-hidden flex flex-col justify-between flex-shrink-0 ${item.url ? 'cursor-pointer' : 'cursor-default'}`}
                 style={{
                   background: i % 2 === 0
-                    ? "linear-gradient(180deg, hsl(0 0% 8%) 0%, hsl(8 80% 30%) 50%, hsl(16 90% 38%) 100%)"
-                    : "linear-gradient(180deg, hsl(0 0% 8%) 0%, hsl(12 85% 35%) 60%, hsl(25 95% 55%) 100%)",
+                    ? "#3A2116"
+                    : "#A0973A",
                   width: "min(420px, 75vw)",
                   height: "520px",
                 }}

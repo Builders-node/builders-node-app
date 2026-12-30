@@ -376,13 +376,13 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
 
   if (step === "password") {
     return (
-      <div className="w-full" style={{ color: "hsl(0 0% 10%)" }}>
+      <div className="w-full" style={{ color: "hsl(22 43% 10%)" }}>
         <div className="max-w-md mx-auto text-center py-4">
-          <div className="mx-auto mb-6 flex items-center justify-center rounded-full" style={{ width: 56, height: 56, background: "#FBE3D3", color: "#EA5404" }}>
+          <div className="mx-auto mb-6 flex items-center justify-center rounded-full" style={{ width: 56, height: 56, background: "#DCDACB", color: "#3A2116" }}>
             <User className="w-6 h-6" />
           </div>
-          <h2 className="text-2xl sm:text-3xl font-light tracking-tight">Create your password</h2>
-          <p className="mt-3 text-sm sm:text-base" style={{ color: "hsl(0 0% 36%)" }}>
+          <h2 className="text-2xl sm:text-3xl font-normal tracking-[-0.025em]">Create your password</h2>
+          <p className="mt-3 text-sm sm:text-base" style={{ color: "hsl(27 9% 40%)" }}>
             Email confirmed. Set a password to finish and access your Builders Node account.
           </p>
 
@@ -395,7 +395,7 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
           >
             <input type="email" value={email} readOnly hidden autoComplete="username" />
             <div className="space-y-2">
-              <Label className="text-sm font-medium" style={{ color: "hsl(0 0% 10%)" }}>Password</Label>
+              <Label className="text-sm font-medium" style={{ color: "hsl(22 43% 10%)" }}>Password</Label>
               <Input
                 type="password"
                 autoComplete="new-password"
@@ -404,11 +404,11 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
                 autoFocus
                 onChange={(e) => setPassword(e.target.value)}
                 className="border-0 bg-white shadow-sm focus-visible:ring-1"
-                style={{ color: "hsl(0 0% 10%)" }}
+                style={{ color: "hsl(22 43% 10%)" }}
               />
             </div>
             <div className="space-y-2">
-              <Label className="text-sm font-medium" style={{ color: "hsl(0 0% 10%)" }}>Confirm password</Label>
+              <Label className="text-sm font-medium" style={{ color: "hsl(22 43% 10%)" }}>Confirm password</Label>
               <Input
                 type="password"
                 autoComplete="new-password"
@@ -416,15 +416,15 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 className="border-0 bg-white shadow-sm focus-visible:ring-1"
-                style={{ color: "hsl(0 0% 10%)" }}
+                style={{ color: "hsl(22 43% 10%)" }}
               />
             </div>
 
             <Button
               type="submit"
               disabled={isCreatingAccount}
-              className="w-full h-12 text-xs tracking-[0.25em] uppercase font-semibold rounded-full transition-all duration-300 hover:scale-[1.02]"
-              style={{ backgroundColor: "hsl(0 0% 10%)", color: "hsl(30 30% 93%)" }}
+              className="w-full h-12 text-xs font-mono tracking-[0.14em] uppercase font-normal rounded-none transition-all duration-300 hover:scale-[1.02]"
+              style={{ backgroundColor: "hsl(22 43% 10%)", color: "hsl(48 47% 96%)" }}
             >
               {isCreatingAccount ? (
                 <>
@@ -443,13 +443,13 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
 
   if (step === "code") {
     return (
-      <div className="w-full" style={{ color: "hsl(0 0% 10%)" }}>
+      <div className="w-full" style={{ color: "hsl(22 43% 10%)" }}>
         <div className="max-w-md mx-auto text-center py-4">
-          <div className="mx-auto mb-6 flex items-center justify-center rounded-full" style={{ width: 56, height: 56, background: "#FBE3D3", color: "#EA5404" }}>
+          <div className="mx-auto mb-6 flex items-center justify-center rounded-full" style={{ width: 56, height: 56, background: "#DCDACB", color: "#3A2116" }}>
             <Mail className="w-6 h-6" />
           </div>
-          <h2 className="text-2xl sm:text-3xl font-light tracking-tight">Confirm your email</h2>
-          <p className="mt-3 text-sm sm:text-base" style={{ color: "hsl(0 0% 36%)" }}>
+          <h2 className="text-2xl sm:text-3xl font-normal tracking-[-0.025em]">Confirm your email</h2>
+          <p className="mt-3 text-sm sm:text-base" style={{ color: "hsl(27 9% 40%)" }}>
             We sent a 6-digit code to <strong style={{ color: "hsl(0 0% 15%)" }}>{email}</strong>.
             Enter it below to submit your application.
           </p>
@@ -471,14 +471,14 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
               autoFocus
               onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
               className="mx-auto w-full max-w-[16rem] h-16 text-center border-0 bg-white shadow-sm focus-visible:ring-1"
-              style={{ fontSize: "2rem", letterSpacing: "0.5rem", fontWeight: 600, color: "hsl(0 0% 10%)" }}
+              style={{ fontSize: "2rem", letterSpacing: "0.5rem", fontWeight: 600, color: "hsl(22 43% 10%)" }}
             />
 
             <Button
               type="submit"
               disabled={isVerifying || code.length !== 6}
-              className="w-full h-12 text-xs tracking-[0.25em] uppercase font-semibold rounded-full transition-all duration-300 hover:scale-[1.02]"
-              style={{ backgroundColor: "hsl(0 0% 10%)", color: "hsl(30 30% 93%)" }}
+              className="w-full h-12 text-xs font-mono tracking-[0.14em] uppercase font-normal rounded-none transition-all duration-300 hover:scale-[1.02]"
+              style={{ backgroundColor: "hsl(22 43% 10%)", color: "hsl(48 47% 96%)" }}
             >
               {isVerifying ? (
                 <>
@@ -494,7 +494,7 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
           {/* A resumed application's code came in the reminder email, and
               resending needs the form this tab never saw. */}
           {resumeEmail ? null : (
-          <div className="mt-6 text-sm" style={{ color: "hsl(0 0% 36%)" }}>
+          <div className="mt-6 text-sm" style={{ color: "hsl(27 9% 40%)" }}>
             Didn&apos;t get it?{" "}
             <button
               type="button"
@@ -512,7 +512,7 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
             type="button"
             onClick={() => setStep("form")}
             className="mt-6 inline-flex items-center gap-2 text-sm"
-            style={{ color: "hsl(0 0% 36%)" }}
+            style={{ color: "hsl(27 9% 40%)" }}
           >
             <ArrowLeft className="w-4 h-4" />
             Use a different email
@@ -523,16 +523,16 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
   }
 
   return (
-    <div className="w-full" style={{ color: "hsl(0 0% 10%)" }}>
+    <div className="w-full" style={{ color: "hsl(22 43% 10%)" }}>
         <form className="space-y-8" onSubmit={handleSubmit}>
           {/* Email & Full Name */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div className="space-y-2">
-              <Label htmlFor="email" className="text-sm font-medium" style={{ color: "hsl(0 0% 10%)" }}>
+              <Label htmlFor="email" className="text-sm font-medium" style={{ color: "hsl(22 43% 10%)" }}>
                 Email <span className="text-red-500">*</span>
               </Label>
               <div className="relative">
-                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "hsl(0 0% 36%)" }} />
+                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "hsl(27 9% 40%)" }} />
                 <Input
                   id="email"
                   type="email"
@@ -542,16 +542,16 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="pl-10 border-0 bg-white shadow-sm focus-visible:ring-1"
-                  style={{ borderColor: "hsl(0 0% 80%)", color: "hsl(0 0% 10%)" }}
+                  style={{ borderColor: "hsl(0 0% 80%)", color: "hsl(22 43% 10%)" }}
                 />
               </div>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="fullname" className="text-sm font-medium" style={{ color: "hsl(0 0% 10%)" }}>
+              <Label htmlFor="fullname" className="text-sm font-medium" style={{ color: "hsl(22 43% 10%)" }}>
                 Full name <span className="text-red-500">*</span>
               </Label>
               <div className="relative">
-                <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "hsl(0 0% 36%)" }} />
+                <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "hsl(27 9% 40%)" }} />
                 <Input
                   id="fullname"
                   type="text"
@@ -561,7 +561,7 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   className="pl-10 border-0 bg-white shadow-sm focus-visible:ring-1"
-                  style={{ borderColor: "hsl(0 0% 80%)", color: "hsl(0 0% 10%)" }}
+                  style={{ borderColor: "hsl(0 0% 80%)", color: "hsl(22 43% 10%)" }}
                 />
               </div>
             </div>
@@ -569,11 +569,11 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
 
           {/* WhatsApp */}
           <div className="space-y-2">
-            <Label htmlFor="whatsapp" className="text-sm font-medium" style={{ color: "hsl(0 0% 10%)" }}>
+            <Label htmlFor="whatsapp" className="text-sm font-medium" style={{ color: "hsl(22 43% 10%)" }}>
               WhatsApp number <span className="text-red-500">*</span>
             </Label>
             <div className="relative">
-              <MessageCircle className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "hsl(0 0% 36%)" }} />
+              <MessageCircle className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "hsl(27 9% 40%)" }} />
               {/* type="tel" rather than a pattern: people write +504 9999-9999,
                   00504…, or with spaces, and a browser-level rejection would
                   block the form on a number we can read perfectly well. */}
@@ -587,17 +587,17 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
                 value={whatsapp}
                 onChange={(e) => setWhatsapp(e.target.value)}
                 className="pl-10 border-0 bg-white shadow-sm focus-visible:ring-1"
-                style={{ borderColor: "hsl(0 0% 80%)", color: "hsl(0 0% 10%)" }}
+                style={{ borderColor: "hsl(0 0% 80%)", color: "hsl(22 43% 10%)" }}
               />
             </div>
-            <p className="text-xs" style={{ color: "hsl(0 0% 36%)" }}>
+            <p className="text-xs" style={{ color: "hsl(27 9% 40%)" }}>
               Include your country code — this is how we reach you about your call.
             </p>
           </div>
 
           {/* When: a plain date picker, any day */}
           <div className="space-y-2">
-            <Label htmlFor="arrival" className="text-sm font-medium" style={{ color: "hsl(0 0% 10%)" }}>
+            <Label htmlFor="arrival" className="text-sm font-medium" style={{ color: "hsl(22 43% 10%)" }}>
               When do you arrive? <span className="text-red-500">*</span>
             </Label>
             <Input
@@ -608,17 +608,17 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
               value={visitDate}
               onChange={(e) => setVisitDate(e.target.value)}
               className="border-0 bg-white shadow-sm focus-visible:ring-1"
-              style={{ borderColor: "hsl(0 0% 80%)", color: "hsl(0 0% 10%)" }}
+              style={{ borderColor: "hsl(0 0% 80%)", color: "hsl(22 43% 10%)" }}
             />
           </div>
 
           {/* How long */}
           <div className="space-y-2">
-            <Label className="text-sm font-medium" style={{ color: "hsl(0 0% 10%)" }}>
+            <Label className="text-sm font-medium" style={{ color: "hsl(22 43% 10%)" }}>
               How long do you want to stay? <span className="text-red-500">*</span>
             </Label>
             <Select value={stayDuration} onValueChange={setStayDuration}>
-              <SelectTrigger aria-label="How long do you want to stay?" className="border-0 bg-white shadow-sm" style={{ borderColor: "hsl(0 0% 80%)", color: "hsl(0 0% 10%)" }}>
+              <SelectTrigger aria-label="How long do you want to stay?" className="border-0 bg-white shadow-sm" style={{ borderColor: "hsl(0 0% 80%)", color: "hsl(22 43% 10%)" }}>
                 <SelectValue placeholder="Select..." />
               </SelectTrigger>
               <SelectContent>
@@ -627,43 +627,43 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
                 ))}
               </SelectContent>
             </Select>
-            <p className="text-xs" style={{ color: "hsl(0 0% 36%)" }}>The minimum stay is one month.</p>
+            <p className="text-xs" style={{ color: "hsl(27 9% 40%)" }}>The minimum stay is one month.</p>
           </div>
 
           {/* Gender */}
           <div className="space-y-3">
-            <Label className="text-sm font-medium" style={{ color: "hsl(0 0% 10%)" }}>
+            <Label className="text-sm font-medium" style={{ color: "hsl(22 43% 10%)" }}>
               Gender <span className="text-red-500">*</span>
             </Label>
             <RadioGroup value={gender} onValueChange={setGender} className="flex gap-6">
               <div className="flex items-center gap-2">
                 <RadioGroupItem value="male" id="male" />
-                <Label htmlFor="male" className="cursor-pointer" style={{ color: "hsl(0 0% 10%)" }}>Male</Label>
+                <Label htmlFor="male" className="cursor-pointer" style={{ color: "hsl(22 43% 10%)" }}>Male</Label>
               </div>
               <div className="flex items-center gap-2">
                 <RadioGroupItem value="female" id="female" />
-                <Label htmlFor="female" className="cursor-pointer" style={{ color: "hsl(0 0% 10%)" }}>Female</Label>
+                <Label htmlFor="female" className="cursor-pointer" style={{ color: "hsl(22 43% 10%)" }}>Female</Label>
               </div>
             </RadioGroup>
           </div>
 
           {/* Room info */}
           <div className="space-y-3">
-            <Label className="text-sm font-medium" style={{ color: "hsl(0 0% 10%)" }}>
+            <Label className="text-sm font-medium" style={{ color: "hsl(22 43% 10%)" }}>
               Membership plan <span className="text-red-500">*</span>
             </Label>
             <RadioGroup value={selectedPlan?.id ?? ""} onValueChange={setPlan} className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {plansLoading ? <p className="text-xs" style={{ color: "hsl(0 0% 36%)" }}>Loading plans…</p> : null}
+              {plansLoading ? <p className="text-xs" style={{ color: "hsl(27 9% 40%)" }}>Loading plans…</p> : null}
               {plans.map((option) => (
                 <label
                   key={option.id}
                   htmlFor={`plan-${option.id}`}
-                  className={`rounded-lg p-4 bg-white cursor-pointer border transition-colors ${selectedPlan?.id === option.id ? "border-black" : "border-transparent"}`}
+                  className={`rounded-none p-4 bg-white cursor-pointer border transition-colors ${selectedPlan?.id === option.id ? "border-black" : "border-transparent"}`}
                 >
                   <div className="flex items-start gap-3">
                     <RadioGroupItem value={option.id} id={`plan-${option.id}`} className="mt-1" />
                     <div>
-                      <p className="text-lg font-medium" style={{ color: "hsl(0 0% 10%)" }}>${priceOf(option).toLocaleString()}/month</p>
+                      <p className="text-lg font-medium" style={{ color: "hsl(22 43% 10%)" }}>${priceOf(option).toLocaleString()}/month</p>
                       <p className="text-xs mt-1" style={{ color: "hsl(0 0% 35%)" }}>
                         {option.name} · {option.occupancy} {option.occupancy === 1 ? "person" : "people"}
                       </p>
@@ -679,10 +679,10 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
 
           {/* Social links */}
           <div className="space-y-3">
-            <Label className="text-sm font-medium" style={{ color: "hsl(0 0% 10%)" }}>
+            <Label className="text-sm font-medium" style={{ color: "hsl(22 43% 10%)" }}>
               Your socials
             </Label>
-            <p className="text-xs" style={{ color: "hsl(0 0% 36%)" }}>
+            <p className="text-xs" style={{ color: "hsl(27 9% 40%)" }}>
               Optional — they help us get to know you faster.
             </p>
             {/* Plain text, not type="url": the browser refuses to submit a form
@@ -697,7 +697,7 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
                 value={social1}
                 onChange={(e) => setSocial1(e.target.value)}
                 className="border-0 bg-white shadow-sm focus-visible:ring-1"
-                style={{ borderColor: "hsl(0 0% 80%)", color: "hsl(0 0% 10%)" }}
+                style={{ borderColor: "hsl(0 0% 80%)", color: "hsl(22 43% 10%)" }}
               />
               <Input
                 type="text"
@@ -706,18 +706,18 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
                 value={social2}
                 onChange={(e) => setSocial2(e.target.value)}
                 className="border-0 bg-white shadow-sm focus-visible:ring-1"
-                style={{ borderColor: "hsl(0 0% 80%)", color: "hsl(0 0% 10%)" }}
+                style={{ borderColor: "hsl(0 0% 80%)", color: "hsl(22 43% 10%)" }}
               />
             </div>
           </div>
 
           {/* How did you hear about us */}
           <div className="space-y-2">
-            <Label className="text-sm font-medium" style={{ color: "hsl(0 0% 10%)" }}>
+            <Label className="text-sm font-medium" style={{ color: "hsl(22 43% 10%)" }}>
               How did you hear about us?
             </Label>
             <Select value={referralSource} onValueChange={setReferralSource}>
-              <SelectTrigger aria-label="How did you hear about us?" className="border-0 bg-white shadow-sm" style={{ borderColor: "hsl(0 0% 80%)", color: "hsl(0 0% 10%)" }}>
+              <SelectTrigger aria-label="How did you hear about us?" className="border-0 bg-white shadow-sm" style={{ borderColor: "hsl(0 0% 80%)", color: "hsl(22 43% 10%)" }}>
                 <SelectValue placeholder="Select..." />
               </SelectTrigger>
               <SelectContent>
@@ -730,7 +730,7 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
 
           {/* Referral Code */}
           <div className="space-y-2">
-            <Label htmlFor="referral-code" className="text-sm font-medium" style={{ color: "hsl(0 0% 10%)" }}>
+            <Label htmlFor="referral-code" className="text-sm font-medium" style={{ color: "hsl(22 43% 10%)" }}>
               Referral code
             </Label>
             <Input
@@ -740,12 +740,12 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
               value={referralCode}
               onChange={(e) => setReferralCode(e.target.value)}
               className="border-0 bg-white shadow-sm focus-visible:ring-1"
-              style={{ borderColor: "hsl(0 0% 80%)", color: "hsl(0 0% 10%)" }}
+              style={{ borderColor: "hsl(0 0% 80%)", color: "hsl(22 43% 10%)" }}
             />
             {/* Say where it came from, so a filled-in field doesn't look like
                 something they typed and forgot. */}
             {arrivedWithReferral ? (
-              <p className="text-xs" style={{ color: "hsl(0 0% 36%)" }}>
+              <p className="text-xs" style={{ color: "hsl(27 9% 40%)" }}>
                 Filled in from the invite link you followed.
               </p>
             ) : null}
@@ -754,7 +754,7 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
 
           {/* Tell us about yourself */}
           <div className="space-y-2">
-            <Label className="text-sm font-medium" style={{ color: "hsl(0 0% 10%)" }}>
+            <Label className="text-sm font-medium" style={{ color: "hsl(22 43% 10%)" }}>
               Tell us about yourself <span className="text-red-500">*</span>
             </Label>
             <Textarea
@@ -764,9 +764,9 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
               value={aboutText}
               onChange={(e) => setAboutText(e.target.value)}
               className="min-h-[120px] border-0 bg-white shadow-sm focus-visible:ring-1 resize-none"
-              style={{ borderColor: "hsl(0 0% 80%)", color: "hsl(0 0% 10%)" }}
+              style={{ borderColor: "hsl(0 0% 80%)", color: "hsl(22 43% 10%)" }}
             />
-            <p className="text-xs text-right" style={{ color: "hsl(0 0% 36%)" }}>
+            <p className="text-xs text-right" style={{ color: "hsl(27 9% 40%)" }}>
               {maxChars - aboutText.length} characters left
             </p>
           </div>
@@ -775,8 +775,8 @@ const ApplyForm = ({ onClose, onSuccess, onAuthenticated, initialEmail, initialF
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="w-full h-12 text-xs tracking-[0.25em] uppercase font-semibold rounded-full transition-all duration-300 hover:scale-[1.02]"
-            style={{ backgroundColor: "hsl(0 0% 10%)", color: "hsl(30 30% 93%)" }}
+            className="w-full h-12 text-xs font-mono tracking-[0.14em] uppercase font-normal rounded-none transition-all duration-300 hover:scale-[1.02]"
+            style={{ backgroundColor: "hsl(22 43% 10%)", color: "hsl(48 47% 96%)" }}
           >
             {isSubmitting ? (
               <>

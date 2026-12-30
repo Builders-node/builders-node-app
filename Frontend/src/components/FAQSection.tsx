@@ -46,9 +46,9 @@ const faqsFor = (firstArrival: string) => [
   },
 ];
 
-const textDark = "hsl(0 0% 10%)";
-const textMuted = "hsl(0 0% 36%)";
-const borderLight = "hsl(0 0% 10% / 0.12)";
+const textDark = "hsl(22 43% 10%)";
+const textMuted = "hsl(27 9% 40%)";
+const borderLight = "hsl(22 43% 10% / 0.12)";
 
 export type FAQ = { q: string; a: string };
 
@@ -64,7 +64,7 @@ const FAQSection = ({ items }: { items?: FAQ[] } = {}) => {
       <div>
         {/* Header */}
         <div className="mb-12">
-          <h2 ref={titleRef} className="text-5xl md:text-7xl font-light tracking-tight" style={{ color: textDark }}>
+          <h2 ref={titleRef} className="text-5xl md:text-7xl font-normal tracking-[-0.025em]" style={{ color: textDark }}>
             FAQ
           </h2>
         </div>
@@ -87,7 +87,7 @@ const FAQSection = ({ items }: { items?: FAQ[] } = {}) => {
                     </span>
                     <h3
                       className="text-lg md:text-xl font-light transition-colors duration-300"
-                      style={{ color: isOpen ? "hsl(16 90% 38%)" : textDark }}
+                      style={{ color: isOpen ? "hsl(55 47% 43%)" : textDark }}
                     >
                       {faq.q}
                     </h3>
