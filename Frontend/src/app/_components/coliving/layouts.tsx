@@ -52,12 +52,8 @@ export function EditorialLayout({ page }: Props) {
 
       {/* Measured stats: a label, the lead as the heading, then numbered rows. */}
       <section id="read" className="px-8 md:px-12 py-24 md:py-32">
-        <div className="grid gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-4"><Marker label="In numbers" /></div>
-          <div className="lg:col-span-8">
-            <h2 className="m-0 text-3xl md:text-5xl font-light tracking-tight leading-[1.1]">{lead.h}</h2>
-          </div>
-        </div>
+        <Marker label="In numbers" />
+        <h2 className="mt-6 mb-0 max-w-3xl text-3xl md:text-5xl font-light tracking-tight leading-[1.1]">{lead.h}</h2>
         <dl className="mt-16 m-0 border-t" style={{ borderColor: colors.border }}>
           {STATS.map((s, i) => (
             <div
@@ -133,13 +129,13 @@ export function EditorialLayout({ page }: Props) {
 function EditorialRow({ section, n, photo }: { section: Section; n: number; photo?: Photo }) {
   return (
     <section className="px-8 md:px-12">
-      <div className="grid gap-6 lg:grid-cols-12 border-t py-12 md:py-16" style={{ borderColor: colors.border }}>
-        <div className="lg:col-span-4">
-          <span className="text-xs tracking-[0.15em]" style={{ color: colors.muted }}>{pad2(n)}</span>
+      <div className="grid gap-6 lg:gap-16 lg:grid-cols-12 border-t py-12 md:py-16" style={{ borderColor: colors.border }}>
+        <div className="lg:col-span-5">
+          <span className="block text-xs tracking-[0.15em]" style={{ color: colors.accentDark }}>{pad2(n)}</span>
+          <h2 className="mt-4 mb-0 text-3xl md:text-4xl font-light tracking-tight leading-[1.1]">{section.h}</h2>
         </div>
-        <div className="lg:col-span-8">
-          <h2 className="m-0 text-3xl md:text-4xl font-light tracking-tight leading-[1.1]">{section.h}</h2>
-          <div className="mt-6 max-w-3xl"><Paras section={section} /></div>
+        <div className="lg:col-span-7">
+          <Paras section={section} />
           {section.list ? <DotList items={section.list} /> : null}
           {photo ? <Img photo={photo} className="mt-10 w-full aspect-[16/9] rounded-2xl" /> : null}
         </div>
