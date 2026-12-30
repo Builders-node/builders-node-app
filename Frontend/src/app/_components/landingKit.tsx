@@ -14,14 +14,14 @@ export const STATS = [
 ];
 
 export const PILL =
-  'inline-flex items-center justify-center rounded-md px-8 py-4 text-xs font-mono tracking-normal font-normal transition-all duration-300 hover:scale-105';
+  'inline-flex items-center justify-center rounded-md px-8 py-4 text-xs tracking-normal font-normal transition-all duration-300 hover:scale-105';
 
 export const H2 = 'text-4xl md:text-6xl font-normal tracking-[-0.025em] leading-[1.05]';
 
 /** Section eyebrow: a short label in the accent colour, no numbering. */
 export function Marker({ label, light = false }: { n?: string; label: string; light?: boolean }) {
   return (
-    <p className="text-xs font-mono tracking-normal font-normal m-0" style={{ color: light ? colors.accent : colors.accentDark }}>
+    <p className="text-xs tracking-normal font-normal m-0" style={{ color: light ? colors.accent : colors.accentDark }}>
       {label}
     </p>
   );
@@ -53,7 +53,7 @@ export function PhotoHero({
           style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.5) 50%, rgba(0,0,0,0.4) 100%)' }}
         />
         <div className="relative px-8 md:px-12 py-16 max-w-4xl text-white text-center flex flex-col items-center">
-          <p className="text-xs font-mono tracking-normal font-normal" style={{ color: 'hsl(0 0% 100% / 0.75)' }}>{eyebrow}</p>
+          <p className="text-xs tracking-normal font-normal" style={{ color: 'hsl(0 0% 100% / 0.75)' }}>{eyebrow}</p>
           <h1 className="mt-6 text-5xl sm:text-6xl md:text-7xl font-normal tracking-[-0.025em] leading-[1.02]">{title}</h1>
           <p className="mt-6 text-lg md:text-xl font-light leading-relaxed max-w-2xl mx-auto" style={{ color: 'hsl(0 0% 100% / 0.85)' }}>
             {intro}

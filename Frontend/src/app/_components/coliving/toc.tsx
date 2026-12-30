@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 
-const MONO = 'font-mono text-[10px] md:text-[11px] tracking-normal';
+const MONO = 'text-[12px] md:text-[13px] tracking-normal';
 const TEXT = '#26170F';
 const MUTED = '#6F655D';
 const LINE = 'rgba(38,23,15,0.12)';

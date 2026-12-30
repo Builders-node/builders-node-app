@@ -37,7 +37,7 @@ const AboutSection = ({ label, statement = DEFAULT_STATEMENT, body, showLearnMor
       {/* Top large statement */}
       <div className="max-w-4xl mb-20 md:mb-32">
         {label ? (
-          <p className="text-xs font-mono tracking-normal mb-6" style={{ color: "hsl(0 0% 40%)" }}>
+          <p className="text-xs tracking-normal mb-6" style={{ color: "hsl(0 0% 40%)" }}>
             {label}
           </p>
         ) : null}
@@ -55,7 +55,7 @@ const AboutSection = ({ label, statement = DEFAULT_STATEMENT, body, showLearnMor
         {/* Left column - label + photos */}
         <div>
           <p
-            className="text-xs font-mono tracking-normal mb-8"
+            className="text-xs tracking-normal mb-8"
             style={{ color: "hsl(0 0% 40%)" }}
           >
             Our Community

@@ -59,7 +59,7 @@ export function ConsentBanner() {
         boxShadow: '0 24px 60px rgba(0, 0, 0, 0.18)',
       }}
     >
-      <p className="m-0 text-xs font-mono tracking-normal font-normal" style={{ color: '#3A2116' }}>
+      <p className="m-0 text-xs tracking-normal font-normal" style={{ color: '#3A2116' }}>
         Cookies
       </p>
       <p className="mt-3 mb-0 text-sm font-light leading-relaxed" style={{ color: 'hsl(27 9% 40%)' }}>
@@ -74,7 +74,7 @@ export function ConsentBanner() {
         <button
           type="button"
           onClick={() => choose(true)}
-          className="cursor-pointer rounded-md px-7 py-3 text-xs font-mono tracking-normal font-normal text-white transition-all duration-300 hover:scale-105"
+          className="cursor-pointer rounded-md px-7 py-3 text-xs tracking-normal font-normal text-white transition-all duration-300 hover:scale-105"
           style={{ backgroundColor: '#EA5404', border: 'none' }}
         >
           Accept
@@ -82,7 +82,7 @@ export function ConsentBanner() {
         <button
           type="button"
           onClick={() => choose(false)}
-          className="cursor-pointer rounded-md px-7 py-3 text-xs font-mono tracking-normal font-normal transition-all duration-300 hover:scale-105 bg-transparent hover:bg-white"
+          className="cursor-pointer rounded-md px-7 py-3 text-xs tracking-normal font-normal transition-all duration-300 hover:scale-105 bg-transparent hover:bg-white"
           style={{ border: '1px solid hsl(22 43% 10% / 0.12)', color: 'hsl(22 43% 10%)' }}
         >
           Decline

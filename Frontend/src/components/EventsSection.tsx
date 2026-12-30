@@ -73,7 +73,7 @@ const EventCard = ({ event }: { event: EventType }) => (
     <div className="flex items-start justify-between mt-3 gap-2">
       <div>
         <h3 className="text-lg md:text-xl font-light leading-tight" style={{ color: "hsl(22 43% 10%)" }}>{event.title}</h3>
-        <span className="text-xs font-mono tracking-normal mt-1 block" style={{ color: "hsl(0 0% 40%)" }}>{event.category}</span>
+        <span className="text-xs tracking-normal mt-1 block" style={{ color: "hsl(0 0% 40%)" }}>{event.category}</span>
         <span className="text-[11px] tracking-wide mt-1 block" style={{ color: "hsl(27 9% 40%)" }}>{event.date}{event.location ? ` · ${event.location}` : ""}</span>
         <p className="text-xs font-light mt-2 line-clamp-3" style={{ color: "hsl(27 9% 40%)" }}>{event.description}</p>
       </div>
@@ -112,7 +112,7 @@ const EventsSection = () => {
             <button
               key={tab}
               onClick={() => handleTabChange(tab)}
-              className="text-xs font-mono tracking-normal pb-1 transition-all border-b-2"
+              className="text-xs tracking-normal pb-1 transition-all border-b-2"
               style={{
                 color: activeTab === tab ? "hsl(22 43% 10%)" : "hsl(27 9% 40%)",
                 borderColor: activeTab === tab ? "hsl(22 43% 10%)" : "transparent",

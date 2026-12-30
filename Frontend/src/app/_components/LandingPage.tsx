@@ -84,20 +84,20 @@ export function LandingPage({ page }: { page: Landing }) {
           <header className="px-8 md:px-12 pt-10 md:pt-14">
             <Breadcrumbs trail={crumbs} />
             <div className="max-w-4xl">
-              <p className="mt-8 text-xs font-mono tracking-normal font-normal" style={{ color: colors.accentDark }}>{page.eyebrow}</p>
+              <p className="mt-8 text-xs tracking-normal font-normal" style={{ color: colors.accentDark }}>{page.eyebrow}</p>
               <h1 className="mt-4 text-4xl sm:text-5xl md:text-6xl font-normal tracking-[-0.025em] leading-[1.05]">{page.h1}</h1>
               <p className="mt-6 text-lg md:text-xl font-light leading-relaxed max-w-3xl" style={{ color: colors.muted }}>{page.intro}</p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
                   href="/apply"
-                  className="rounded-md px-7 py-3.5 text-xs font-mono tracking-normal font-normal text-white transition-transform hover:scale-105"
+                  className="rounded-md px-7 py-3.5 text-xs tracking-normal font-normal text-white transition-transform hover:scale-105"
                   style={{ backgroundColor: '#EA5404' }}
                 >
                   Apply
                 </Link>
                 <Link
                   href={hub.href}
-                  className="rounded-md px-7 py-3.5 text-xs font-mono tracking-normal font-normal border transition-colors hover:bg-white"
+                  className="rounded-md px-7 py-3.5 text-xs tracking-normal font-normal border transition-colors hover:bg-white"
                   style={{ borderColor: colors.border, color: colors.text }}
                 >
                   {hub.label}
@@ -180,14 +180,14 @@ export function LandingPage({ page }: { page: Landing }) {
                   <p className="mt-2 text-sm font-light opacity-90">Your own apartment, coworking, pool and gym. Stays of 1+ month.</p>
                   <Link
                     href="/apply"
-                    className="mt-5 inline-block rounded-md px-5 py-2.5 text-[11px] font-mono tracking-normal font-normal transition-transform hover:scale-105"
+                    className="mt-5 inline-block rounded-md px-5 py-2.5 text-[11px] tracking-normal font-normal transition-transform hover:scale-105"
                     style={{ backgroundColor: 'hsl(22 43% 10%)', color: '#fff' }}
                   >
                     Apply
                   </Link>
                 </div>
                 <nav aria-label="Related pages">
-                  <p className="text-xs font-mono tracking-normal font-normal" style={{ color: colors.muted }}>Related</p>
+                  <p className="text-xs tracking-normal font-normal" style={{ color: colors.muted }}>Related</p>
                   <ul className="mt-4 space-y-3 list-none p-0 text-sm">
                     {related.slice(0, 6).map((link) => (
                       <li key={link.href}>

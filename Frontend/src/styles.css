@@ -6149,7 +6149,7 @@ body:has(.modal-overlay) .onboarding-toast { display: none; }
   color: var(--muted);
   cursor: pointer;
   display: flex;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: inherit;
   font-size: 0.76rem;
   gap: 8px;
   padding: 0;
@@ -6265,7 +6265,7 @@ body:has(.modal-overlay) .onboarding-toast { display: none; }
   border: 1px solid var(--border, #e6e6e8);
   border-radius: 12px;
   flex: 1 1 260px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: inherit;
   font-size: 0.86rem;
   min-width: 0;
   padding: 12px 14px;

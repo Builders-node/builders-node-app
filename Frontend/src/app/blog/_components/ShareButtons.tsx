@@ -26,7 +26,7 @@ export function ShareButtons({ url, title }: { url: string; title: string }) {
 
   return (
     <div>
-      <p className="text-[11px] font-mono tracking-normal font-normal mb-3" style={{ color: colors.muted }}>
+      <p className="text-[11px] tracking-normal font-normal mb-3" style={{ color: colors.muted }}>
         Share
       </p>
       <div className="flex gap-2">

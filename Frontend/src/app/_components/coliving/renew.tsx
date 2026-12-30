@@ -7,7 +7,7 @@ import { Img, P, type Photo } from './kit';
 
 /**
  * The look of the coliving pages: a warm cream page, brown-black text,
- * orange / periwinkle / brown / sage tiles, tiny monospace labels, square
+ * orange / periwinkle / brown / sage tiles, small Inter labels, square
  * buttons and square photos, thin rules between rows.
  */
 
@@ -25,7 +25,7 @@ export const R = {
 };
 
 export const PAD = 'px-6 md:px-12 lg:px-16';
-export const MONO = 'font-mono text-[10px] md:text-[11px] tracking-normal';
+export const MONO = 'text-[12px] md:text-[13px] tracking-normal';
 export const H2 = 'text-3xl md:text-[2.6rem] font-normal tracking-[-0.025em] leading-[1.1]';
 export const TEXT = 'text-[15px] md:text-base leading-relaxed';
 

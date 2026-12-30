@@ -63,7 +63,7 @@ const WhereYouLiveSection = () => {
         />
         {/* Over the map, not part of it: the embed can't label its marker. */}
         <div
-          className="absolute top-3 left-3 inline-flex items-center gap-2 rounded-md px-4 py-2 text-[11px] font-mono tracking-normal font-normal pointer-events-none"
+          className="absolute top-3 left-3 inline-flex items-center gap-2 rounded-md px-4 py-2 text-[11px] tracking-normal font-normal pointer-events-none"
           style={{ backgroundColor: textDark, color: "#fff" }}
         >
           <span className="inline-block w-2 h-2 rounded-full" style={{ backgroundColor: accent }} aria-hidden="true" />

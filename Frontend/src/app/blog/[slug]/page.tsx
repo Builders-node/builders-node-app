@@ -35,7 +35,7 @@ function ApplyCard() {
       <p className="mt-2 text-sm font-light opacity-90">Your own apartment, coworking, pool and gym. Stays of 1+ month.</p>
       <Link
         href="/apply"
-        className="mt-5 inline-block rounded-md px-5 py-2.5 text-[11px] font-mono tracking-normal font-normal transition-transform hover:scale-105"
+        className="mt-5 inline-block rounded-md px-5 py-2.5 text-[11px] tracking-normal font-normal transition-transform hover:scale-105"
         style={{ backgroundColor: 'hsl(22 43% 10%)', color: '#fff' }}
       >
         Apply

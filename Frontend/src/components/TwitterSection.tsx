@@ -197,7 +197,7 @@ const TwitterSection = ({ hide = [] }: { hide?: string[] } = {}) => {
     <section className="py-24 md:py-32">
       {/* Header */}
       <div className="px-8 md:px-12 mb-16">
-        <p className="text-xs font-mono tracking-normal mb-4" style={{ color: "hsl(27 9% 40%)" }}>
+        <p className="text-xs tracking-normal mb-4" style={{ color: "hsl(27 9% 40%)" }}>
           Community
         </p>
         <h2

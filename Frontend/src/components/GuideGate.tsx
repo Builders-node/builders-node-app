@@ -211,13 +211,13 @@ export function GuideGate({ site, homeHref, applyHref }: GuideGateProps) {
                   value={key}
                   onChange={(e) => { setKey(e.target.value); setError(null); }}
                   className="pl-10 border-0 bg-white shadow-sm focus-visible:ring-1"
-                  style={{ color: textDark, fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace' }}
+                  style={{ color: textDark }}
                 />
               </div>
               <Button
                 type="submit"
                 disabled={isChecking || !key.trim()}
-                className="h-12 text-xs font-mono tracking-normal font-normal rounded-md"
+                className="h-12 text-xs tracking-normal font-normal rounded-md"
                 style={{ backgroundColor: textDark, color: 'hsl(46 27% 91%)' }}
               >
                 {isChecking ? (
@@ -238,7 +238,7 @@ export function GuideGate({ site, homeHref, applyHref }: GuideGateProps) {
 
             <div className="my-10 flex items-center gap-4">
               <span className="h-px flex-1" style={{ backgroundColor: 'hsl(22 43% 10% / 0.12)' }} />
-              <span className="text-xs font-mono tracking-normal" style={{ color: textMuted }}>
+              <span className="text-xs tracking-normal" style={{ color: textMuted }}>
                 No key?
               </span>
               <span className="h-px flex-1" style={{ backgroundColor: 'hsl(22 43% 10% / 0.12)' }} />
@@ -279,7 +279,7 @@ export function GuideGate({ site, homeHref, applyHref }: GuideGateProps) {
                 <Button
                   type="submit"
                   disabled={isSending}
-                  className="h-12 text-xs font-mono tracking-normal font-normal rounded-md border"
+                  className="h-12 text-xs tracking-normal font-normal rounded-md border"
                   style={{ backgroundColor: 'transparent', borderColor: 'hsl(22 43% 10% / 0.25)', color: textDark }}
                 >
                   {isSending ? (

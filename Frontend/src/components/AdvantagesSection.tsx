@@ -64,7 +64,7 @@ const AdvantagesSection = ({ only, rename }: AdvantagesSectionProps = {}) => {
       <div>
         {/* Header */}
         <div className="mb-16">
-          <p className="text-xs font-mono tracking-normal mb-4" style={{ color: textMuted }}>
+          <p className="text-xs tracking-normal mb-4" style={{ color: textMuted }}>
             Advantages
           </p>
           {/* Not rendered until the price is in. The animation splits this
@@ -113,7 +113,7 @@ const AdvantagesSection = ({ only, rename }: AdvantagesSectionProps = {}) => {
                     </h3>
                   </div>
                   <span
-                    className="text-[11px] font-mono tracking-normal hidden md:block"
+                    className="text-[11px] tracking-normal hidden md:block"
                     style={{ color: textMuted }}
                   >
                     {item.tags}

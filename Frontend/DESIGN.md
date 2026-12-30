@@ -2,7 +2,7 @@
 
 The look of buildersnode.com: warm, calm and editorial, with a little bit of
 play. It is based on two references. The first is a quiet Renew-style
-system: cream, brown, monospace labels, ruled lists, colour tiles. The second
+system: cream, brown, small Inter labels, ruled lists, colour tiles. The second
 is a brighter one: a yellow card beside a photo, a big statement line, and
 photos cut into shapes. Orange is the brand accent and appears in small
 amounts.
@@ -54,11 +54,11 @@ Rules:
   - H2: `text-3xl md:text-[2.6rem]`, `tracking-[-0.025em]`, `leading-[1.1]` (the `H2` constant)
   - Statement line: `text-3xl → md:text-6xl`, `leading-[1.12]`
   - Body: `text-[15px] md:text-base leading-relaxed`, in `muted` (the `TEXT` constant)
-- **Mono labels**: every eyebrow, tag, button label and small caption.
-  `font-mono text-[10px] md:text-[11px] tracking-normal` (the `MONO` constant, sentence case,
+- **Small labels**: every eyebrow, tag, button label and small caption.
+  `text-[12px] md:text-[13px] tracking-normal` in Inter (the `MONO` constant keeps its old name; sentence case, no monospace,
   rendered by `<Label>`).
 - **Yellow hero card only**: `font-semibold tracking-[-0.045em]` for a bolder, playful H1.
-- Section headings use a mono label above a sans heading, e.g. `MEASURED STATS` /
+- Section headings use a small label above a heading, e.g. `Measured stats` /
   "Coliving built around the work, not the trip."
 
 ## 3. Shape and spacing
@@ -83,13 +83,13 @@ All live in `coliving/renew.tsx` unless noted.
 
 | Component | What it is |
 | --- | --- |
-| `Btn` | `rounded-md` mono button. Variants: `dark` (orange primary, default), `light` (cream on photos), `outline` (white line on photos), `line` (brown line on light or yellow surfaces) |
-| `Label` | Mono sentence-case eyebrow |
+| `Btn` | `rounded-md` Inter button. Variants: `dark` (orange primary, default), `light` (cream on photos), `outline` (white line on photos), `line` (brown line on light or yellow surfaces) |
+| `Label` | Small sentence-case eyebrow |
 | `Text` | Paragraphs in muted body type |
 | `Rows` | Ruled list with a small orange square marker |
 | `StatRows` | Numbers as ruled rows. Row 2 opens on `band` with a brown card, a big value and Apply |
 | `CategoryList` | Icon, label and arrow rows. The second row is tinted |
-| `Tiles` | Four colour tiles (orange, blue, brown, sage), each with a small mono tag, a big value, a title and a note |
+| `Tiles` | Four colour tiles (orange, blue, brown, sage), each with a small tag, a big value, a title and a note |
 | `PriceCard` | `band` section with a cream card: `$999/mo`, the included `Rows`, Apply, and the room photo |
 | `RenewFaq` | Ruled FAQ. The first item is open, and `+` rotates when an item opens |
 | `RenewLinks` | The "Keep exploring" ruled link grid. `LinkGrid` uses it on every content page |
@@ -123,7 +123,7 @@ All live in `coliving/renew.tsx` unless noted.
 ## 7. Do and don't
 
 Do:
-- Start a section with a mono label.
+- Start a section with a small label. One typeface only: Inter. No monospace, no caps.
 - Use rules and bands to group content.
 - Keep one orange moment per screen.
 - Use real photos of the place.

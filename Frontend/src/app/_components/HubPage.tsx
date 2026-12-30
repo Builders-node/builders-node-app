@@ -46,7 +46,7 @@ export function HubPage({
 
         {groups.map((group) => (
           <section key={group.title} className="px-8 md:px-12 py-12" aria-label={group.title}>
-            <h2 className="text-xs font-mono tracking-normal font-normal" style={{ color: colors.muted }}>{group.title}</h2>
+            <h2 className="text-xs tracking-normal font-normal" style={{ color: colors.muted }}>{group.title}</h2>
             <div className="mt-8 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
               {group.pages.map((page) => (
                 <Link key={page.slug} href={landingPath(page)} className="group block" style={{ color: colors.text }}>
